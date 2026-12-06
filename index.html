@@ -530,11 +530,11 @@
     </button>
     <button class="sidebar-nav-btn" data-nav-target="tab-warrants" onclick="switchMainSection('tab-warrants')">
       <i class="bi bi-list-check"></i>
-      <span>Senarai dan Kemaskini Waran</span>
+      <span>Kemaskini Status Perbelanjaan</span>
     </button>
     <button class="sidebar-nav-btn" data-nav-target="tab-audit" onclick="switchMainSection('tab-audit')">
       <i class="bi bi-clock-history"></i>
-      <span>Rekod Sejarah dan Log Audit</span>
+      <span>Log Penggunaan</span>
     </button>
 
     <hr class="my-1 border-secondary-subtle">
@@ -580,11 +580,11 @@
 <nav id="mobileBottomNav" class="mobile-bottom-nav d-none">
   <button class="mobile-bottom-btn active" data-nav-target="tab-overview" onclick="switchMainSection('tab-overview')">
     <i class="bi bi-grid-1x2"></i>
-    <span>Ringkasan<br>DOF</span>
+    <span>Ringkasan<br>Eksekutif</span>
   </button>
   <button class="mobile-bottom-btn" data-nav-target="tab-warrants" onclick="switchMainSection('tab-warrants')">
     <i class="bi bi-list-check"></i>
-    <span>Waran<br>DOF</span>
+    <span>Status<br>Perbelanjaan</span>
   </button>
   <button class="mobile-bottom-btn is-kpkm" data-nav-target="tab-agrimatch" onclick="switchMainSection('tab-agrimatch')">
     <i class="bi bi-building-check" style="color:#6d28d9;"></i>
@@ -592,7 +592,7 @@
   </button>
   <button class="mobile-bottom-btn" data-nav-target="tab-audit" onclick="switchMainSection('tab-audit')">
     <i class="bi bi-clock-history"></i>
-    <span>Log<br>Audit</span>
+    <span>Log<br>Penggunaan</span>
   </button>
   <button id="mobileReportNavBtn" class="mobile-bottom-btn d-none" data-bs-toggle="modal" data-bs-target="#mobileReportModal">
     <i class="bi bi-file-earmark-spreadsheet text-success"></i>
@@ -627,7 +627,7 @@
           </div>
 
           <button class="btn btn-primary w-100 fw-semibold py-2 fs-6" onclick="handleLogin()">
-            Teruskan ke Portal <i class="bi bi-arrow-right ms-1"></i>
+            LOG MASUK <i class="bi bi-arrow-right ms-1"></i>
           </button>
         </div>
 
@@ -1037,7 +1037,7 @@
     </div>
 
     <!-- ===================================================================
-         SEKSYEN 2: SENARAI DAN KEMASKINI WARAN (PERUNTUKAN DOF SAHAJA)
+         SEKSYEN 2: KEMASKINI STATUS PERBELANJAAN (PERUNTUKAN DOF SAHAJA)
          =================================================================== -->
     <div id="sec-tab-warrants" class="main-section-pane d-none">
       <div class="pro-card p-3 mb-4">
@@ -1090,13 +1090,13 @@
     </div>
 
     <!-- ===================================================================
-         SEKSYEN 3: REKOD SEJARAH DAN LOG AUDIT
+         SEKSYEN 3: LOG PENGGUNAAN
          =================================================================== -->
     <div id="sec-tab-audit" class="main-section-pane d-none">
       <div class="pro-card overflow-hidden">
         <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
           <div>
-            <h6 class="fw-bold mb-0">Jejak Audit dan Sejarah Kemaskini Data</h6>
+            <h6 class="fw-bold mb-0">Log Penggunaan dan Sejarah Kemaskini Data</h6>
             <small class="text-secondary">Setiap kemaskini akan menimpa rekod semasa sambil menyimpan sejarah perubahan di sini (klik tajuk lajur untuk susun)</small>
           </div>
           <span class="badge bg-dark" id="auditCountBadge">0 rekod sejarah</span>
@@ -1341,14 +1341,14 @@
         </div>
 
         <div id="tanggungWarningBox" class="alert alert-danger py-2 small d-none mb-3">
-          <i class="bi bi-x-octagon-fill me-1"></i> <strong>Tidak Dibenarkan:</strong> Pilihan <em>"Projek Ini Telah Selesai Sepenuhnya"</em> hanya boleh ditandakan apabila ruang <strong>Tanggungan Terkini</strong> dikosongkan atau disifarkan (RM 0.00). Sila selesaikan atau sifarkan tanggungan terlebih dahulu.
+          <i class="bi bi-x-octagon-fill me-1"></i> <strong>Tidak Dibenarkan:</strong> Pilihan <em>"Waran Ini Telah Selesai Sepenuhnya"</em> hanya boleh ditandakan apabila ruang <strong>Tanggungan Terkini</strong> dikosongkan atau disifarkan (RM 0.00). Sila selesaikan atau sifarkan tanggungan terlebih dahulu.
         </div>
 
         <div class="p-3 rounded-3 mb-3" style="background:#f8fafc; border:1px solid #cbd5e1;">
           <div class="form-check form-switch mb-1">
             <input class="form-check-input" type="checkbox" id="editSelesai" onchange="handleSelesaiToggle()">
             <label class="form-check-label fw-bold text-dark" for="editSelesai">
-              Projek Ini Telah Selesai Sepenuhnya
+              Waran Ini Telah Selesai Sepenuhnya
             </label>
           </div>
           <div class="small" id="statusRuleHint"></div>
@@ -1579,7 +1579,7 @@
       const res = await callApi('loginUser', { negeri: negeri, kodAkses: kodAkses });
       if (!res.authorized) {
         showLoader(false);
-        errBox.textContent = 'Kata Laluan tidak sah bagi ' + negeri + '. Sila semak semula.';
+        errBox.textContent = 'Kata Laluan tidak sah bagi ' + negeri + '. Sila semak semula dengan Pegawai Pembangunan Akuakultur HQ';
         errBox.classList.remove('d-none');
         return;
       }
@@ -1808,7 +1808,7 @@
     if (isAdminUser) {
       if (nonCompliant.length > 0) {
         banner.classList.remove('d-none');
-        bannerText.innerHTML = `PERHATIAN ADMIN: Terdapat <strong>${nonCompliant.length} pusat tanggungjawab</strong> belum mengemaskini laporan DOF minggu semasa (${nonCompliant.map(x => x.negeri).join(', ')}).`;
+        bannerText.innerHTML = `PERHATIAN ADMIN: Terdapat <strong>${nonCompliant.length} PTJ</strong> belum mengemaskini laporan pembangunan, minggu semasa (${nonCompliant.map(x => x.negeri).join(', ')}).`;
       } else {
         banner.classList.add('d-none');
       }
@@ -2773,7 +2773,7 @@
     updateSortIcons('audit', st.key, st.dir);
 
     if (sortedLogs.length === 0) {
-      body.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-4">Belum ada rekod kemaskini dalam Log Audit.</td></tr>`;
+      body.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-4">Belum ada rekod kemaskini dalam Log Penggunaan.</td></tr>`;
       return;
     }
 
@@ -2874,9 +2874,9 @@
     const pct = peruntukan > 0 ? (belanja / peruntukan) * 100 : 0;
 
     if (isSelesai) {
-      hint.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Lajur STATUS WAREN akan direkodkan sebagai <strong>SELESAI</strong> (Prestasi semasa: ${pct.toFixed(1)}%).</span>`;
+      hint.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Waran akan direkodkan sebagai <strong>SELESAI</strong> (Prestasi semasa: ${pct.toFixed(1)}%).</span>`;
     } else {
-      hint.innerHTML = `<span class="text-primary">Lajur STATUS WAREN akan direkodkan sebagai <strong>BELUM SELESAI</strong>. Kosongkan Tanggungan Terkini (RM 0.00) untuk menandakan projek selesai.</span>`;
+      hint.innerHTML = `<span class="text-primary">Waran akan direkodkan sebagai <strong>BELUM SELESAI</strong>. Kosongkan Tanggungan Terkini (RM 0.00) untuk menandakan waran selesai.</span>`;
     }
   }
 
