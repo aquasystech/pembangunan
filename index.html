@@ -19,12 +19,14 @@
       --text-primary: #0f172a;
       --text-secondary: #64748b;
       --accent-navy: #0f172a;
+      --sidebar-width: 265px;
     }
 
     body {
       background-color: var(--bg-canvas);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-primary);
+      overflow-x: hidden;
     }
 
     .top-navbar {
@@ -34,16 +36,166 @@
       border-bottom: 1px solid rgba(255,255,255,0.14);
       margin-bottom: 1.25rem;
       box-shadow: 0 4px 14px rgba(30, 58, 138, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 1030;
     }
 
     .dof-logo-nav {
-      height: 50px;
+      height: 48px;
       width: auto;
       object-fit: contain;
       background: transparent;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
     }
 
+    /* =====================================================================
+       NAVIGASI SISI KIRI (DESKTOP: BOLEH HIDE / UNHIDE)
+       ===================================================================== */
+    .desktop-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: #ffffff;
+      border-right: 1px solid var(--border-subtle);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
+      z-index: 1045;
+      padding: 1.1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .desktop-sidebar.is-hidden {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: all 0.18s ease;
+    }
+    .sidebar-nav-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .sidebar-nav-btn.active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+      font-weight: 700;
+    }
+    .sidebar-nav-btn i {
+      font-size: 1.08rem;
+    }
+
+    /* Tab Terapung di Tepi Kiri untuk Unhide Pantas Bila Sidebar Disembunyikan */
+    .sidebar-reopen-tab {
+      position: fixed;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1040;
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 0 10px 10px 0;
+      padding: 0.65rem 0.5rem;
+      box-shadow: 2px 4px 12px rgba(15, 23, 42, 0.2);
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .sidebar-reopen-tab:hover {
+      background: #1d4ed8;
+      padding-left: 0.7rem;
+    }
+
+    /* Pelarasan Ruang Utama Desktop Apabila Sidebar Dibuka */
+    @media (min-width: 992px) {
+      body.has-sidebar-open main.app-main-container {
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+        max-width: none;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      main.app-main-container {
+        transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .mobile-bottom-nav {
+        display: none !important;
+      }
+    }
+
+    /* =====================================================================
+       BAR NAVIGASI BAWAH (SMARTPHONE < 992px)
+       ===================================================================== */
+    @media (max-width: 991.98px) {
+      .desktop-sidebar,
+      .sidebar-reopen-tab,
+      #desktopSidebarToggleBtn {
+        display: none !important;
+      }
+      body.logged-in-mobile {
+        padding-bottom: 76px;
+      }
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 66px;
+        background: #ffffff;
+        border-top: 1px solid #cbd5e1;
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+        z-index: 1045;
+        display: flex;
+        justify-content: space-around;
+        align-items: stretch;
+        padding: 4px 6px;
+      }
+      .mobile-bottom-btn {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: #64748b;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        border-radius: 10px;
+        padding: 4px 2px;
+        font-size: 0.67rem;
+        font-weight: 600;
+        line-height: 1.15;
+        text-align: center;
+      }
+      .mobile-bottom-btn i {
+        font-size: 1.18rem;
+      }
+      .mobile-bottom-btn.active {
+        color: #1d4ed8;
+        background: #eff6ff;
+        font-weight: 700;
+      }
+    }
+
+    /* =====================================================================
+       SKRIN LOG MASUK
+       ===================================================================== */
     .login-wrapper-90 {
       width: 90%;
       max-width: 1500px;
@@ -68,8 +220,8 @@
     }
     .login-hero-overlay {
       width: 100%;
-      padding: 2.25rem;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.38) 55%, rgba(15, 23, 42, 0.04) 100%);
+      padding: 2rem;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.15) 45%, rgba(15, 23, 42, 0) 100%);
       color: #ffffff;
     }
 
@@ -184,28 +336,6 @@
       flex-shrink: 0;
     }
 
-    .segmented-nav {
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 10px;
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .segmented-nav .nav-link {
-      color: #475569;
-      font-weight: 600;
-      font-size: 0.85rem;
-      border-radius: 8px;
-      padding: 0.45rem 0.9rem;
-      border: none;
-    }
-    .segmented-nav .nav-link.active {
-      background: #ffffff;
-      color: #0f172a;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
     .table-pro {
       width: 100%;
       table-layout: fixed;
@@ -282,7 +412,7 @@
         min-height: auto;
       }
       .login-hero-side {
-        min-height: 260px;
+        min-height: 240px;
       }
     }
 
@@ -342,20 +472,29 @@
   </div>
 </div>
 
-<!-- NAVBAR DENGAN LOGO DOF TANPA BACKGROUND & HEADER KEBIRUAN KEMERAHAN -->
+<!-- NAVBAR UTAMA (TANPA SARIKATA 'PORTAL PENGURUSAN PERUNTUKAN DAN PERBELANJAAN') -->
 <header class="top-navbar">
-  <div class="container-fluid px-3 px-lg-5">
+  <div class="container-fluid px-3 px-lg-4">
     <div class="row align-items-center g-2">
-      <div class="col-12 col-lg-3 d-none d-lg-block"></div>
+      <!-- Kiri: Butang Hide/Unhide Sidebar untuk Komputer -->
+      <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-start align-items-center">
+        <button id="desktopSidebarToggleBtn" class="btn btn-sm btn-outline-light fw-semibold d-none" onclick="toggleDesktopSidebar()" title="Sembunyi / Papar Menu Navigasi">
+          <i class="bi bi-layout-sidebar-inset me-1"></i> Menu Navigasi
+        </button>
+      </div>
+
+      <!-- Tengah: Logo DOF + Tajuk Sistem -->
       <div class="col-12 col-lg-6 text-center">
         <div class="d-inline-flex align-items-center justify-content-center gap-3">
           <img src="https://raw.githubusercontent.com/usopdrahman/logbookdof/main/LOGO%20JABATAN%20PERIKANAN%20MALAYSIA.png" alt="Logo Jabatan Perikanan Malaysia" class="dof-logo-nav">
           <div class="text-start text-sm-center">
             <h5 class="mb-0 fw-bold" style="font-size: 1.12rem;">Sistem Pelaporan Pembangunan Akuakultur</h5>
-            <div class="small text-white-50" id="headerSubtitle">Portal Pengurusan Peruntukan dan Perbelanjaan</div>
+            <div class="small text-white-50 d-none" id="headerSubtitle"></div>
           </div>
         </div>
       </div>
+
+      <!-- Kanan: Notifikasi, Muat Semula, Log Keluar -->
       <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-end align-items-center gap-2">
         <button id="notifBellBtn" class="btn btn-sm btn-outline-light position-relative d-none" data-bs-toggle="modal" data-bs-target="#notifModal" title="Notifikasi Kepatuhan Mingguan">
           <i class="bi bi-bell-fill bell-animate"></i>
@@ -372,7 +511,61 @@
   </div>
 </header>
 
-<!-- SKRIN LOG MASUK (90% LEBAR PAPARAN, TANPA LOGO DOF DI ATAS LOG MASUK) -->
+<!-- PANEL NAVIGASI SISI KIRI UNTUK KOMPUTER (BOLEH HIDE / UNHIDE BILA-BILA MASA) -->
+<aside id="desktopSidebar" class="desktop-sidebar is-hidden d-none">
+  <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-compass-fill text-primary"></i>
+      <span class="fw-bold small text-uppercase text-secondary" style="letter-spacing:0.04em;">Navigasi Portal</span>
+    </div>
+    <button class="btn btn-sm btn-light border" onclick="toggleDesktopSidebar()" title="Sembunyikan Menu">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+  </div>
+
+  <div class="d-flex flex-column gap-2 flex-grow-1">
+    <button class="sidebar-nav-btn active" data-nav-target="tab-overview" onclick="switchMainSection('tab-overview')">
+      <i class="bi bi-grid-1x2"></i>
+      <span>Ringkasan Eksekutif</span>
+    </button>
+    <button class="sidebar-nav-btn" data-nav-target="tab-warrants" onclick="switchMainSection('tab-warrants')">
+      <i class="bi bi-list-check"></i>
+      <span>Senarai dan Kemaskini Waran</span>
+    </button>
+    <button class="sidebar-nav-btn" data-nav-target="tab-audit" onclick="switchMainSection('tab-audit')">
+      <i class="bi bi-clock-history"></i>
+      <span>Rekod Sejarah dan Log Audit</span>
+    </button>
+  </div>
+
+  <div class="pt-3 border-top small text-secondary">
+    <div class="fw-bold text-dark" id="sidebarUserLabel">-</div>
+    <div style="font-size:0.72rem;">Bahagian Akuakultur (DOF)</div>
+  </div>
+</aside>
+
+<!-- BUTANG TERAPUNG DI TEPI KIRI UNTUK UNHIDE MENU PADA KOMPUTER -->
+<button id="sidebarReopenTab" class="sidebar-reopen-tab d-none" onclick="toggleDesktopSidebar()" title="Buka Menu Navigasi">
+  <i class="bi bi-chevron-right fs-6"></i>
+</button>
+
+<!-- BAR NAVIGASI BAWAH UNTUK SMARTPHONE (< 992px) -->
+<nav id="mobileBottomNav" class="mobile-bottom-nav d-none">
+  <button class="mobile-bottom-btn active" data-nav-target="tab-overview" onclick="switchMainSection('tab-overview')">
+    <i class="bi bi-grid-1x2"></i>
+    <span>Ringkasan<br>Eksekutif</span>
+  </button>
+  <button class="mobile-bottom-btn" data-nav-target="tab-warrants" onclick="switchMainSection('tab-warrants')">
+    <i class="bi bi-list-check"></i>
+    <span>Kemaskini<br>Waran</span>
+  </button>
+  <button class="mobile-bottom-btn" data-nav-target="tab-audit" onclick="switchMainSection('tab-audit')">
+    <i class="bi bi-clock-history"></i>
+    <span>Log Audit<br>&amp; Sejarah</span>
+  </button>
+</nav>
+
+<!-- SKRIN LOG MASUK (TANPA LOGO DOF DI ATAS LOG MASUK & TANPA TEKS PENERANGAN PANJANG) -->
 <section id="loginSection" class="py-2 mb-5">
   <div class="login-wrapper-90">
     <div class="login-split-card">
@@ -406,9 +599,7 @@
         <!-- Bahagian Kanan: Gambar Latar -->
         <div class="col-12 col-md-7 col-lg-8 login-hero-side">
           <div class="login-hero-overlay">
-            <span class="badge bg-primary mb-2 px-3 py-1">Jabatan Perikanan Malaysia</span>
-            <h4 class="fw-bold mb-1">Pemantauan Peruntukan Pembangunan Akuakultur</h4>
-            <p class="small text-white-50 mb-0">Pelaporan prestasi kewangan mingguan yang telus dan bersepadu bagi seluruh PTJ Negeri, HQ dan IPP.</p>
+            <span class="badge bg-primary px-3 py-1">Jabatan Perikanan Malaysia</span>
           </div>
         </div>
       </div>
@@ -416,7 +607,7 @@
   </div>
 </section>
 
-<main class="container-xl mb-5">
+<main class="container-xl app-main-container mb-5">
   <!-- DASHBOARD UTAMA -->
   <div id="dashboardSection" class="d-none">
 
@@ -428,55 +619,32 @@
           <div class="small fw-semibold" id="pulseReminderText"></div>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-sm btn-danger fw-semibold" onclick="document.getElementById('tab-warrants-btn').click()">
+          <button class="btn btn-sm btn-danger fw-semibold" onclick="switchMainSection('tab-warrants')">
             Kemaskini Sekarang
           </button>
-          <button type="button" class="btn-close" aria-label="Tutup Notifikasi" onclick="dismissReminderBanner()" title="Tutup Sementara (Akan muncul semula pada log masuk berikutnya sehingga tindakan diambil)"></button>
+          <button type="button" class="btn-close" aria-label="Tutup Notifikasi" onclick="dismissReminderBanner()" title="Tutup Sementara"></button>
         </div>
       </div>
     </div>
 
-    <!-- BARIS SEBARIS: NAVIGASI RINGKASAN EKSEKUTIF + PENJANA LAPORAN RASMI (ADMIN) -->
-    <div class="row g-3 align-items-center mb-3">
-      <div class="col-12 col-xl-auto">
-        <ul class="nav segmented-nav" id="mainTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="tab-overview-btn" data-bs-toggle="pill" data-bs-target="#tab-overview" type="button">
-              <i class="bi bi-grid-1x2 me-1"></i> Ringkasan Eksekutif
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-warrants-btn" data-bs-toggle="pill" data-bs-target="#tab-warrants" type="button">
-              <i class="bi bi-list-check me-1"></i> Senarai dan Kemaskini Waran
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="tab-audit-btn" data-bs-toggle="pill" data-bs-target="#tab-audit" type="button">
-              <i class="bi bi-clock-history me-1"></i> Rekod Sejarah dan Log Audit
-            </button>
-          </li>
-        </ul>
-      </div>
-
-      <!-- KAD RINGKAS PENJANA LAPORAN RASMI (ADMIN SAHAJA) -->
-      <div class="col-12 col-xl d-none" id="adminReportInlineCard">
-        <div class="pro-card px-3 py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div class="small fw-bold text-dark">
-            <i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Penjana Laporan Rasmi
-          </div>
-          <div class="d-flex align-items-center gap-2 flex-wrap">
-            <select id="repTahun" class="form-select form-select-sm" style="width: auto;">
-              <option value="2026">Tahun 2026</option>
-              <option value="2027">Tahun 2027</option>
-              <option value="SEMUA">Semua Tahun</option>
-            </select>
-            <select id="repProjek" class="form-select form-select-sm" style="width: auto;">
-              <option value="SEMUA">Semua Projek</option>
-            </select>
-            <button class="btn btn-sm btn-success fw-semibold" onclick="janaLaporanExcel()">
-              <i class="bi bi-plus-lg me-1"></i> Jana Tab
-            </button>
-          </div>
+    <!-- KAD PENJANA LAPORAN RASMI (ADMIN SAHAJA) -->
+    <div class="mb-3 d-none" id="adminReportInlineCard">
+      <div class="pro-card px-3 py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="small fw-bold text-dark">
+          <i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Penjana Laporan Rasmi (Admin HQ)
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <select id="repTahun" class="form-select form-select-sm" style="width: auto;">
+            <option value="2026">Tahun 2026</option>
+            <option value="2027">Tahun 2027</option>
+            <option value="SEMUA">Semua Tahun</option>
+          </select>
+          <select id="repProjek" class="form-select form-select-sm" style="width: auto;">
+            <option value="SEMUA">Semua Projek</option>
+          </select>
+          <button class="btn btn-sm btn-success fw-semibold" onclick="janaLaporanExcel()">
+            <i class="bi bi-plus-lg me-1"></i> Jana Tab
+          </button>
         </div>
       </div>
     </div>
@@ -484,442 +652,466 @@
     <!-- Notis Hasil Penjanaan Tab Laporan Admin -->
     <div id="reportResultAlert" class="alert alert-success mb-3 py-2 small d-none"></div>
 
-    <div class="tab-content">
-      <!-- TAB 1: RINGKASAN EKSEKUTIF -->
-      <div class="tab-pane fade show active" id="tab-overview">
+    <!-- ===================================================================
+         SEKSYEN 1: RINGKASAN EKSEKUTIF
+         =================================================================== -->
+    <div id="sec-tab-overview" class="main-section-pane">
 
-        <!-- Bar Penapis Utama Dashboard -->
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-          <div class="small fw-bold text-secondary">
-            <i class="bi bi-funnel me-1"></i> Tapis Paparan Analisis:
-          </div>
-          <div class="d-flex align-items-center gap-2 flex-wrap">
-            <select id="dashFilterTahun" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 130px;" onchange="handleMainFilterChange()">
-              <option value="SEMUA">Semua Tahun</option>
-            </select>
-            <select id="dashFilterNegeri" class="form-select form-select-sm d-none" style="width: auto; min-width: 195px;" onchange="handleMainFilterChange()">
-              <option value="SEMUA">Semua Negeri / HQ / IPP</option>
-            </select>
-            <select id="dashFilterProjek" class="form-select form-select-sm d-none" style="width: auto; min-width: 155px;" onchange="handleMainFilterChange()">
-              <option value="SEMUA">Semua Projek</option>
-            </select>
-          </div>
+      <!-- Bar Penapis Utama Dashboard (Termasuk Penapis Jenis Waran) -->
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div class="small fw-bold text-secondary">
+          <i class="bi bi-funnel me-1"></i> Tapis Paparan Analisis:
         </div>
-
-        <!-- BARIS KAD KPI PADAT 1 BARIS -->
-        <div class="row g-2 mb-3">
-          <div class="col-12 col-sm-6 col-md-4 col-xl d-none" id="kpiDiberiCol">
-            <div class="stat-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div>
-                    <div class="stat-label">PERUNTUKAN DIBERI</div>
-                    <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
-                  </div>
-                  <div class="stat-icon text-dark" style="background:#e2e8f0;"><i class="bi bi-award"></i></div>
-                </div>
-                <div class="stat-amount text-dark" id="kpiPeruntukanDiberi">RM 0.00</div>
-              </div>
-              <div class="mt-1">
-                <span class="stat-pill bg-danger bg-opacity-10 text-danger" id="kpiBakiTidakDibelanja">Baki: RM 0.00</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="stat-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div>
-                    <div class="stat-label">PERUNTUKAN DITERIMA</div>
-                    <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
-                  </div>
-                  <div class="stat-icon text-dark" style="background:#f1f5f9;"><i class="bi bi-bank"></i></div>
-                </div>
-                <div class="stat-amount" id="kpiPeruntukan">RM 0.00</div>
-              </div>
-              <div class="mt-1">
-                <span class="stat-pill bg-light text-secondary border" id="kpiBilWaran">0 rekod waran</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="stat-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div>
-                    <div class="stat-label">STATUS WARAN</div>
-                    <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
-                  </div>
-                  <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-clipboard2-check"></i></div>
-                </div>
-                <div class="d-flex align-items-baseline gap-1 flex-wrap mt-1">
-                  <span class="stat-amount text-success" id="kpiSelesaiBig">0</span>
-                  <span style="font-size:0.64rem;" class="fw-bold text-success">Selesai</span>
-                  <span class="text-muted mx-1">|</span>
-                  <span class="stat-amount text-primary" id="kpiBelumSelesaiBig">0</span>
-                  <span style="font-size:0.64rem;" class="fw-bold text-primary">Belum</span>
-                </div>
-              </div>
-              <div class="mt-1">
-                <span class="stat-pill bg-success bg-opacity-10 text-success" id="kpiKadarSelesai">Siap: 0.0%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="stat-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div>
-                    <div class="stat-label">PERBELANJAAN</div>
-                    <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
-                  </div>
-                  <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-cash-stack"></i></div>
-                </div>
-                <div class="stat-amount text-primary" id="kpiBelanja">RM 0.00</div>
-              </div>
-              <div class="mt-1">
-                <span class="stat-pill bg-primary bg-opacity-10 text-primary" id="kpiPrestasi">Prestasi: 0.0%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="stat-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div>
-                    <div class="stat-label">TANGGUNG SEMASA</div>
-                    <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
-                  </div>
-                  <div class="stat-icon bg-warning bg-opacity-10 text-warning-emphasis"><i class="bi bi-hourglass-split"></i></div>
-                </div>
-                <div class="stat-amount" style="color:#b45309;" id="kpiTanggung">RM 0.00</div>
-              </div>
-              <div class="mt-1">
-                <span class="stat-pill bg-warning bg-opacity-10 text-warning-emphasis" id="kpiBelanjaTanggung">Komitmen: 0.0%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="stat-card">
-              <div>
-                <div class="d-flex justify-content-between align-items-start gap-1">
-                  <div>
-                    <div class="stat-label">BAKI WARAN</div>
-                    <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
-                  </div>
-                  <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check2-circle"></i></div>
-                </div>
-                <div class="stat-amount text-success" id="kpiBaki">RM 0.00</div>
-              </div>
-              <div class="mt-1">
-                <span class="stat-pill bg-light text-secondary border">Baki Selepas LO</span>
-              </div>
-            </div>
-          </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <select id="dashFilterTahun" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 125px;" onchange="handleMainFilterChange()">
+            <option value="SEMUA">Semua Tahun</option>
+          </select>
+          <select id="dashFilterJenis" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 165px;" onchange="handleMainFilterChange()">
+            <option value="SEMUA">Semua Jenis Waran</option>
+            <option value="PO">PO</option>
+            <option value="QT">QT</option>
+            <option value="SPEKS">Waran SPEKS (Kod 91)</option>
+            <option value="EFT">Waran EFT (Kod 12)</option>
+            <option value="OTHER">Lain-lain</option>
+          </select>
+          <select id="dashFilterNegeri" class="form-select form-select-sm d-none" style="width: auto; min-width: 185px;" onchange="handleMainFilterChange()">
+            <option value="SEMUA">Semua Negeri / HQ / IPP</option>
+          </select>
+          <select id="dashFilterProjek" class="form-select form-select-sm d-none" style="width: auto; min-width: 145px;" onchange="handleMainFilterChange()">
+            <option value="SEMUA">Semua Projek</option>
+          </select>
         </div>
+      </div>
 
-        <!-- BARIS GRAF BAR (KIRI) + CARTA DONAT MINI PO / QT / WARAN SPEKS / WARAN EFT (KANAN) -->
-        <div class="row g-3 mb-4">
-          <!-- Graf Bar Kewangan Mengikut Projek -->
-          <div class="col-12 col-lg-8">
-            <div class="pro-card p-3 h-100">
-              <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+      <!-- BARIS KAD KPI PADAT 1 BARIS -->
+      <div class="row g-2 mb-3">
+        <div class="col-12 col-sm-6 col-md-4 col-xl d-none" id="kpiDiberiCol">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
                 <div>
-                  <h6 class="fw-bold mb-0" id="chartTitle">Graf Bar Perbandingan Kewangan Mengikut Projek (Semua Tahun)</h6>
-                  <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung</small>
+                  <div class="stat-label">PERUNTUKAN DIBERI</div>
+                  <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
                 </div>
-                <span class="badge bg-light text-secondary border" id="chartYearBadge">Semua Tahun</span>
+                <div class="stat-icon text-dark" style="background:#e2e8f0;"><i class="bi bi-award"></i></div>
               </div>
-              <div style="height: 295px; width: 100%;">
-                <canvas id="financeBarChart"></canvas>
-              </div>
+              <div class="stat-amount text-dark" id="kpiPeruntukanDiberi">RM 0.00</div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-danger bg-opacity-10 text-danger" id="kpiBakiTidakDibelanja">Baki: RM 0.00</span>
             </div>
           </div>
+        </div>
 
-          <!-- Carta Donat Mini + Ringkasan PO, QT, Waran SPEKS (91) dan Waran EFT (12) -->
-          <div class="col-12 col-lg-4">
-            <div class="pro-card p-3 h-100 d-flex flex-column justify-content-between">
-              <div class="d-flex justify-content-between align-items-center mb-1">
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
                 <div>
-                  <h6 class="fw-bold mb-0" style="font-size: 0.88rem;">Pecahan Jenis Waran</h6>
-                  <small class="text-secondary" style="font-size: 0.7rem;">PO, QT, Waran SPEKS (91) &amp; EFT (12)</small>
+                  <div class="stat-label">PERUNTUKAN DITERIMA</div>
+                  <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
                 </div>
-                <span class="badge bg-light text-secondary border" id="donutYearBadge">Semua Tahun</span>
+                <div class="stat-icon text-dark" style="background:#f1f5f9;"><i class="bi bi-bank"></i></div>
               </div>
-
-              <div style="height: 112px; width: 100%; position: relative;" class="my-1">
-                <canvas id="warrantTypeDonutChart"></canvas>
-              </div>
-
-              <!-- Ringkasan Kategori (Bilangan & Nilai) -->
-              <div class="d-flex flex-column gap-1 mt-1">
-                <div class="type-row-item">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="type-dot" style="background:#2563eb;"></span>
-                    <div>
-                      <div class="fw-bold text-dark" style="font-size:0.73rem;">PO <span class="text-secondary fw-normal" id="typePoCount">(0)</span></div>
-                      <div style="font-size:0.63rem;" class="text-secondary" id="typePoBelanja">Belanja: RM 0.00</div>
-                    </div>
-                  </div>
-                  <div class="text-end fw-bold text-primary" style="font-size:0.75rem;" id="typePoVal">RM 0.00</div>
-                </div>
-
-                <div class="type-row-item">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="type-dot" style="background:#f59e0b;"></span>
-                    <div>
-                      <div class="fw-bold text-dark" style="font-size:0.73rem;">QT <span class="text-secondary fw-normal" id="typeQtCount">(0)</span></div>
-                      <div style="font-size:0.63rem;" class="text-secondary" id="typeQtBelanja">Belanja: RM 0.00</div>
-                    </div>
-                  </div>
-                  <div class="text-end fw-bold" style="font-size:0.75rem; color:#b45309;" id="typeQtVal">RM 0.00</div>
-                </div>
-
-                <div class="type-row-item">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="type-dot" style="background:#7c3aed;"></span>
-                    <div>
-                      <div class="fw-bold text-dark" style="font-size:0.73rem;">Waran SPEKS (91) <span class="text-secondary fw-normal" id="typeSpeksCount">(0)</span></div>
-                      <div style="font-size:0.63rem;" class="text-secondary" id="typeSpeksBelanja">Belanja: RM 0.00</div>
-                    </div>
-                  </div>
-                  <div class="text-end fw-bold" style="font-size:0.75rem; color:#6d28d9;" id="typeSpeksVal">RM 0.00</div>
-                </div>
-
-                <div class="type-row-item">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="type-dot" style="background:#10b981;"></span>
-                    <div>
-                      <div class="fw-bold text-dark" style="font-size:0.73rem;">Waran EFT (12) <span class="text-secondary fw-normal" id="typeEftCount">(0)</span></div>
-                      <div style="font-size:0.63rem;" class="text-secondary" id="typeEftBelanja">Belanja: RM 0.00</div>
-                    </div>
-                  </div>
-                  <div class="text-end fw-bold text-success" style="font-size:0.75rem;" id="typeEftVal">RM 0.00</div>
-                </div>
-
-                <div class="type-row-item d-none" id="typeOtherRow">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="type-dot" style="background:#64748b;"></span>
-                    <div>
-                      <div class="fw-bold text-dark" style="font-size:0.73rem;">Lain-lain <span class="text-secondary fw-normal" id="typeOtherCount">(0)</span></div>
-                      <div style="font-size:0.63rem;" class="text-secondary" id="typeOtherBelanja">Belanja: RM 0.00</div>
-                    </div>
-                  </div>
-                  <div class="text-end fw-bold text-secondary" style="font-size:0.75rem;" id="typeOtherVal">RM 0.00</div>
-                </div>
-              </div>
+              <div class="stat-amount" id="kpiPeruntukan">RM 0.00</div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-light text-secondary border" id="kpiBilWaran">0 rekod waran</span>
             </div>
           </div>
         </div>
 
-        <!-- 3 CARTA GARIS -->
-        <div class="row g-3 mb-4">
-          <div class="col-12 col-lg-4">
-            <div class="pro-card p-3 h-100">
-              <div class="mb-2">
-                <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineNegeriTitle">Prestasi Perbelanjaan Mengikut Negeri (Semua Tahun)</h6>
-                <select id="lineFilterNegeri" class="form-select form-select-sm" onchange="renderAllLineCharts()">
-                  <option value="SEMUA">Semua Negeri / HQ / IPP</option>
-                </select>
-              </div>
-              <div style="height: 245px; width: 100%;">
-                <canvas id="lineChartNegeri"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-4">
-            <div class="pro-card p-3 h-100">
-              <div class="mb-2">
-                <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineProjekTitle">Prestasi Perbelanjaan Mengikut Projek (Semua Tahun)</h6>
-                <select id="lineFilterProjek" class="form-select form-select-sm" onchange="renderAllLineCharts()">
-                  <option value="SEMUA">Semua Projek</option>
-                </select>
-              </div>
-              <div style="height: 245px; width: 100%;">
-                <canvas id="lineChartProjek"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-4">
-            <div class="pro-card p-3 h-100">
-              <div class="mb-2">
-                <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineWaranTitle">Prestasi Perbelanjaan Mengikut Waran (Semua Tahun)</h6>
-                <select id="lineFilterWaran" class="form-select form-select-sm" onchange="renderAllLineCharts()">
-                  <option value="SEMUA">Semua No. Waran</option>
-                </select>
-              </div>
-              <div style="height: 245px; width: 100%;">
-                <canvas id="lineChartWaran"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- JADUAL 1: PECAHAN PRESTASI MENGIKUT PROJEK -->
-        <div class="pro-card mb-4 overflow-hidden">
-          <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
             <div>
-              <h6 class="fw-bold mb-0" id="projTableTitle">Pecahan Prestasi Mengikut Projek (Semua Tahun)</h6>
-              <small class="text-secondary" style="font-size: 0.72rem;">Klik pada tajuk lajur untuk menyusun data</small>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">STATUS WARAN</div>
+                  <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-clipboard2-check"></i></div>
+              </div>
+              <div class="d-flex align-items-baseline gap-1 flex-wrap mt-1">
+                <span class="stat-amount text-success" id="kpiSelesaiBig">0</span>
+                <span style="font-size:0.64rem;" class="fw-bold text-success">Selesai</span>
+                <span class="text-muted mx-1">|</span>
+                <span class="stat-amount text-primary" id="kpiBelumSelesaiBig">0</span>
+                <span style="font-size:0.64rem;" class="fw-bold text-primary">Belum</span>
+              </div>
             </div>
-            <span class="badge bg-light text-secondary border" id="badgeTahunProj">Semua Tahun</span>
-          </div>
-          <div class="table-responsive">
-            <table class="table table-pro mb-0" id="tblProjectSummary">
-              <thead>
-                <tr>
-                  <th style="width: 14%;" onclick="sortTable('proj', 'project')">Projek <span class="sort-indicator" data-sort="proj-project">▲</span></th>
-                  <th class="text-center" style="width: 14%;" onclick="sortTable('proj', 'count')">Bil Waran &amp; Status <span class="sort-indicator" data-sort="proj-count">⇅</span></th>
-                  <th class="text-end" style="width: 15%;" onclick="sortTable('proj', 'peruntukan')">Peruntukan Diterima (RM) <span class="sort-indicator" data-sort="proj-peruntukan">⇅</span></th>
-                  <th class="text-end" style="width: 15%;" onclick="sortTable('proj', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="proj-belanja">⇅</span></th>
-                  <th class="text-end" style="width: 14%;" onclick="sortTable('proj', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="proj-tanggung">⇅</span></th>
-                  <th class="text-end" style="width: 14%;" onclick="sortTable('proj', 'baki')">Baki Waran (RM) <span class="sort-indicator" data-sort="proj-baki">⇅</span></th>
-                  <th style="width: 14%;" onclick="sortTable('proj', 'pct')">Prestasi % <span class="sort-indicator" data-sort="proj-pct">⇅</span></th>
-                </tr>
-              </thead>
-              <tbody id="projectSummaryBody"></tbody>
-              <tfoot id="projectSummaryFoot"></tfoot>
-            </table>
+            <div class="mt-1">
+              <span class="stat-pill bg-success bg-opacity-10 text-success" id="kpiKadarSelesai">Siap: 0.0%</span>
+            </div>
           </div>
         </div>
 
-        <!-- JADUAL 2: PERBANDINGAN PRESTASI SEMUA NEGERI / HQ / IPP (ADMIN SAHAJA) -->
-        <div class="pro-card mb-4 overflow-hidden d-none" id="stateSummaryCard">
-          <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
             <div>
-              <h6 class="fw-bold mb-0" id="stateBreakdownTitle">Perbandingan Prestasi Semua Negeri / HQ / IPP (Semua Tahun)</h6>
-              <small class="text-secondary" style="font-size: 0.72rem;">Klik pada tajuk lajur untuk menyusun data</small>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">PERBELANJAAN</div>
+                  <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-cash-stack"></i></div>
+              </div>
+              <div class="stat-amount text-primary" id="kpiBelanja">RM 0.00</div>
             </div>
-            <span class="badge bg-light text-secondary border" id="badgeTahunState">Semua Tahun</span>
-          </div>
-          <div class="table-responsive">
-            <table class="table table-pro mb-0" id="tblStateSummary">
-              <thead>
-                <tr>
-                  <th style="width: 18%;" onclick="sortTable('state', 'negeri')">Negeri / HQ / IPP <span class="sort-indicator" data-sort="state-negeri">▲</span></th>
-                  <th class="text-center" style="width: 13%;" onclick="sortTable('state', 'count')">Bil Waran &amp; Status <span class="sort-indicator" data-sort="state-count">⇅</span></th>
-                  <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'peruntukan')">Peruntukan (RM) <span class="sort-indicator" data-sort="state-peruntukan">⇅</span></th>
-                  <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="state-belanja">⇅</span></th>
-                  <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="state-tanggung">⇅</span></th>
-                  <th class="text-end" style="width: 14%;" onclick="sortTable('state', 'baki')">Baki Sebenar (RM) <span class="sort-indicator" data-sort="state-baki">⇅</span></th>
-                  <th style="width: 16%;" onclick="sortTable('state', 'pct')">Prestasi Belanja % <span class="sort-indicator" data-sort="state-pct">⇅</span></th>
-                </tr>
-              </thead>
-              <tbody id="stateSummaryBody"></tbody>
-              <tfoot id="stateSummaryFoot"></tfoot>
-            </table>
+            <div class="mt-1">
+              <span class="stat-pill bg-primary bg-opacity-10 text-primary" id="kpiPrestasi">Prestasi: 0.0%</span>
+            </div>
           </div>
         </div>
 
-        <!-- JADUAL 3: PERBANDINGAN PRESTASI MENGIKUT WARAN -->
-        <div class="pro-card overflow-hidden">
-          <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
             <div>
-              <h6 class="fw-bold mb-0" id="warrantBreakdownTitle">Perbandingan Prestasi Mengikut Waran (Semua Tahun)</h6>
-              <small class="text-secondary" style="font-size: 0.72rem;">Klik pada tajuk lajur untuk menyusun data</small>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">TANGGUNG SEMASA</div>
+                  <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning-emphasis"><i class="bi bi-hourglass-split"></i></div>
+              </div>
+              <div class="stat-amount" style="color:#b45309;" id="kpiTanggung">RM 0.00</div>
             </div>
-            <span class="badge bg-light text-secondary border" id="badgeTahunWarrant">Semua Tahun</span>
+            <div class="mt-1">
+              <span class="stat-pill bg-warning bg-opacity-10 text-warning-emphasis" id="kpiBelanjaTanggung">Komitmen: 0.0%</span>
+            </div>
           </div>
-          <div class="table-responsive">
-            <table class="table table-pro mb-0" id="tblWarrantSummary">
-              <thead>
-                <tr>
-                  <th style="width: 15%;" onclick="sortTable('warrant', 'noWaran')">No. Waran <span class="sort-indicator" data-sort="warrant-noWaran">⇅</span></th>
-                  <th style="width: 9%;" onclick="sortTable('warrant', 'project')">Projek <span class="sort-indicator" data-sort="warrant-project">▲</span></th>
-                  <th style="width: 13%;" onclick="sortTable('warrant', 'negeri')">Negeri / PTJ <span class="sort-indicator" data-sort="warrant-negeri">⇅</span></th>
-                  <th style="width: 17%;" onclick="sortTable('warrant', 'tajuk')">Tajuk Waran <span class="sort-indicator" data-sort="warrant-tajuk">⇅</span></th>
-                  <th class="text-end" style="width: 10%;" onclick="sortTable('warrant', 'peruntukan')">Peruntukan (RM) <span class="sort-indicator" data-sort="warrant-peruntukan">⇅</span></th>
-                  <th class="text-end" style="width: 10%;" onclick="sortTable('warrant', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="warrant-belanja">⇅</span></th>
-                  <th class="text-end" style="width: 9%;" onclick="sortTable('warrant', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="warrant-tanggung">⇅</span></th>
-                  <th class="text-end" style="width: 9%;" onclick="sortTable('warrant', 'bakiSebenar')">Baki Sebenar (RM) <span class="sort-indicator" data-sort="warrant-bakiSebenar">⇅</span></th>
-                  <th style="width: 8%;" onclick="sortTable('warrant', 'prestasiPct')">Prestasi % <span class="sort-indicator" data-sort="warrant-prestasiPct">⇅</span></th>
-                </tr>
-              </thead>
-              <tbody id="warrantSummaryBody"></tbody>
-              <tfoot id="warrantSummaryFoot"></tfoot>
-            </table>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">BAKI WARAN</div>
+                  <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check2-circle"></i></div>
+              </div>
+              <div class="stat-amount text-success" id="kpiBaki">RM 0.00</div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-light text-secondary border">Baki Selepas LO</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: SENARAI DAN KEMASKINI WARAN -->
-      <div class="tab-pane fade" id="tab-warrants">
-        <div class="pro-card p-3 mb-4">
-          <div class="row g-2 align-items-end">
-            <div class="col-12 col-md-3">
-              <label class="form-label small fw-bold text-secondary">Carian Pantas</label>
-              <input type="text" id="listSearchInput" class="form-control" placeholder="No. Waran / Tajuk..." oninput="renderWarrantCards()">
+      <!-- BARIS GRAF BAR (KIRI) + CARTA DONAT MINI PO / QT / WARAN SPEKS (KOD 91) / WARAN EFT (KOD 12) (KANAN) -->
+      <div class="row g-3 mb-4">
+        <!-- Graf Bar Kewangan Mengikut Projek -->
+        <div class="col-12 col-lg-8">
+          <div class="pro-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+              <div>
+                <h6 class="fw-bold mb-0" id="chartTitle">Graf Bar Perbandingan Kewangan Mengikut Projek (Semua Tahun)</h6>
+                <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung</small>
+              </div>
+              <span class="badge bg-light text-secondary border" id="chartYearBadge">Semua Tahun</span>
             </div>
-            <div class="col-6 col-md-2">
-              <label class="form-label small fw-bold text-secondary">Tahun</label>
-              <select id="listFilterTahun" class="form-select" onchange="renderWarrantCards()">
-                <option value="SEMUA">Semua Tahun</option>
+            <div style="height: 295px; width: 100%;">
+              <canvas id="financeBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta Donat Mini + Ringkasan PO, QT, Waran SPEKS (Kod 91) dan Waran EFT (Kod 12) -->
+        <div class="col-12 col-lg-4">
+          <div class="pro-card p-3 h-100 d-flex flex-column justify-content-between">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <div>
+                <h6 class="fw-bold mb-0" style="font-size: 0.88rem;">Pecahan Jenis Waran</h6>
+                <small class="text-secondary" style="font-size: 0.69rem;">PO, QT, Waran SPEKS (Kod 91) &amp; Waran EFT (Kod 12)</small>
+              </div>
+              <span class="badge bg-light text-secondary border" id="donutYearBadge">Semua Tahun</span>
+            </div>
+
+            <div style="height: 112px; width: 100%; position: relative;" class="my-1">
+              <canvas id="warrantTypeDonutChart"></canvas>
+            </div>
+
+            <!-- Ringkasan Kategori (Bilangan & Nilai) -->
+            <div class="d-flex flex-column gap-1 mt-1">
+              <div class="type-row-item">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="type-dot" style="background:#2563eb;"></span>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size:0.73rem;">PO <span class="text-secondary fw-normal" id="typePoCount">(0)</span></div>
+                    <div style="font-size:0.63rem;" class="text-secondary" id="typePoBelanja">Belanja: RM 0.00</div>
+                  </div>
+                </div>
+                <div class="text-end fw-bold text-primary" style="font-size:0.75rem;" id="typePoVal">RM 0.00</div>
+              </div>
+
+              <div class="type-row-item">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="type-dot" style="background:#f59e0b;"></span>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size:0.73rem;">QT <span class="text-secondary fw-normal" id="typeQtCount">(0)</span></div>
+                    <div style="font-size:0.63rem;" class="text-secondary" id="typeQtBelanja">Belanja: RM 0.00</div>
+                  </div>
+                </div>
+                <div class="text-end fw-bold" style="font-size:0.75rem; color:#b45309;" id="typeQtVal">RM 0.00</div>
+              </div>
+
+              <div class="type-row-item">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="type-dot" style="background:#7c3aed;"></span>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size:0.73rem;">Waran SPEKS (Kod 91) <span class="text-secondary fw-normal" id="typeSpeksCount">(0)</span></div>
+                    <div style="font-size:0.63rem;" class="text-secondary" id="typeSpeksBelanja">Belanja: RM 0.00</div>
+                  </div>
+                </div>
+                <div class="text-end fw-bold" style="font-size:0.75rem; color:#6d28d9;" id="typeSpeksVal">RM 0.00</div>
+              </div>
+
+              <div class="type-row-item">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="type-dot" style="background:#10b981;"></span>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size:0.73rem;">Waran EFT (Kod 12) <span class="text-secondary fw-normal" id="typeEftCount">(0)</span></div>
+                    <div style="font-size:0.63rem;" class="text-secondary" id="typeEftBelanja">Belanja: RM 0.00</div>
+                  </div>
+                </div>
+                <div class="text-end fw-bold text-success" style="font-size:0.75rem;" id="typeEftVal">RM 0.00</div>
+              </div>
+
+              <div class="type-row-item d-none" id="typeOtherRow">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="type-dot" style="background:#64748b;"></span>
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size:0.73rem;">Lain-lain <span class="text-secondary fw-normal" id="typeOtherCount">(0)</span></div>
+                    <div style="font-size:0.63rem;" class="text-secondary" id="typeOtherBelanja">Belanja: RM 0.00</div>
+                  </div>
+                </div>
+                <div class="text-end fw-bold text-secondary" style="font-size:0.75rem;" id="typeOtherVal">RM 0.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 CARTA GARIS -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-4">
+          <div class="pro-card p-3 h-100">
+            <div class="mb-2">
+              <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineNegeriTitle">Prestasi Perbelanjaan Mengikut Negeri (Semua Tahun)</h6>
+              <select id="lineFilterNegeri" class="form-select form-select-sm" onchange="renderAllLineCharts()">
+                <option value="SEMUA">Semua Negeri / HQ / IPP</option>
               </select>
             </div>
-            <div class="col-6 col-md-2">
-              <label class="form-label small fw-bold text-secondary">Projek</label>
-              <select id="listFilterProjek" class="form-select" onchange="renderWarrantCards()">
+            <div style="height: 245px; width: 100%;">
+              <canvas id="lineChartNegeri"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <div class="pro-card p-3 h-100">
+            <div class="mb-2">
+              <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineProjekTitle">Prestasi Perbelanjaan Mengikut Projek (Semua Tahun)</h6>
+              <select id="lineFilterProjek" class="form-select form-select-sm" onchange="renderAllLineCharts()">
                 <option value="SEMUA">Semua Projek</option>
               </select>
             </div>
-            <div class="col-6 col-md-2" id="listNegeriFilterCol">
-              <label class="form-label small fw-bold text-secondary">Negeri / HQ / IPP</label>
-              <select id="listFilterNegeri" class="form-select" onchange="renderWarrantCards()">
-                <option value="SEMUA">Semua Negeri</option>
-              </select>
-            </div>
-            <div class="col-6 col-md-3">
-              <label class="form-label small fw-bold text-secondary">Status Waran</label>
-              <select id="listFilterStatus" class="form-select" onchange="renderWarrantCards()">
-                <option value="SEMUA">Semua Status</option>
-                <option value="BELUM_SELESAI">Belum Selesai</option>
-                <option value="SELESAI">Selesai</option>
-              </select>
+            <div style="height: 245px; width: 100%;">
+              <canvas id="lineChartProjek"></canvas>
             </div>
           </div>
         </div>
 
-        <div id="warrantList"></div>
+        <div class="col-12 col-lg-4">
+          <div class="pro-card p-3 h-100">
+            <div class="mb-2">
+              <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineWaranTitle">Prestasi Perbelanjaan Mengikut Waran (Semua Tahun)</h6>
+              <select id="lineFilterWaran" class="form-select form-select-sm" onchange="renderAllLineCharts()">
+                <option value="SEMUA">Semua No. Waran</option>
+              </select>
+            </div>
+            <div style="height: 245px; width: 100%;">
+              <canvas id="lineChartWaran"></canvas>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- TAB 3: REKOD SEJARAH DAN LOG AUDIT -->
-      <div class="tab-pane fade" id="tab-audit">
-        <div class="pro-card overflow-hidden">
-          <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div>
-              <h6 class="fw-bold mb-0">Jejak Audit dan Sejarah Kemaskini Data</h6>
-              <small class="text-secondary">Setiap kemaskini akan menimpa rekod semasa sambil menyimpan sejarah perubahan di sini (klik tajuk lajur untuk susun)</small>
-            </div>
-            <span class="badge bg-dark" id="auditCountBadge">0 rekod sejarah</span>
+      <!-- JADUAL 1: PECAHAN PRESTASI MENGIKUT PROJEK -->
+      <div class="pro-card mb-4 overflow-hidden">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold mb-0" id="projTableTitle">Pecahan Prestasi Mengikut Projek (Semua Tahun)</h6>
+            <small class="text-secondary" style="font-size: 0.72rem;">Klik pada tajuk lajur untuk menyusun data</small>
           </div>
-          <div class="table-responsive">
-            <table class="table table-pro mb-0" id="tblAuditLog">
-              <thead>
-                <tr>
-                  <th style="width: 13%;" onclick="sortTable('audit', 'tarikhMasa')">Tarikh dan Masa <span class="sort-indicator" data-sort="audit-tarikhMasa">▼</span></th>
-                  <th style="width: 13%;" onclick="sortTable('audit', 'pengguna')">Pengguna <span class="sort-indicator" data-sort="audit-pengguna">⇅</span></th>
-                  <th style="width: 15%;" onclick="sortTable('audit', 'projek')">Projek / No. Waran <span class="sort-indicator" data-sort="audit-projek">⇅</span></th>
-                  <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'belanjaLama')">Belanja Lama <span class="sort-indicator" data-sort="audit-belanjaLama">⇅</span></th>
-                  <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'belanjaBaru')">Belanja Baharu <span class="sort-indicator" data-sort="audit-belanjaBaru">⇅</span></th>
-                  <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'tanggungLama')">Tanggung Lama <span class="sort-indicator" data-sort="audit-tanggungLama">⇅</span></th>
-                  <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'tanggungBaru')">Tanggung Baharu <span class="sort-indicator" data-sort="audit-tanggungBaru">⇅</span></th>
-                  <th style="width: 9%;" onclick="sortTable('audit', 'statusBaru')">Status <span class="sort-indicator" data-sort="audit-statusBaru">⇅</span></th>
-                  <th style="width: 10%;" onclick="sortTable('audit', 'catatanBaru')">Catatan <span class="sort-indicator" data-sort="audit-catatanBaru">⇅</span></th>
-                </tr>
-              </thead>
-              <tbody id="auditLogBody"></tbody>
-            </table>
+          <span class="badge bg-light text-secondary border" id="badgeTahunProj">Semua Tahun</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-pro mb-0" id="tblProjectSummary">
+            <thead>
+              <tr>
+                <th style="width: 14%;" onclick="sortTable('proj', 'project')">Projek <span class="sort-indicator" data-sort="proj-project">▲</span></th>
+                <th class="text-center" style="width: 14%;" onclick="sortTable('proj', 'count')">Bil Waran &amp; Status <span class="sort-indicator" data-sort="proj-count">⇅</span></th>
+                <th class="text-end" style="width: 15%;" onclick="sortTable('proj', 'peruntukan')">Peruntukan Diterima (RM) <span class="sort-indicator" data-sort="proj-peruntukan">⇅</span></th>
+                <th class="text-end" style="width: 15%;" onclick="sortTable('proj', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="proj-belanja">⇅</span></th>
+                <th class="text-end" style="width: 14%;" onclick="sortTable('proj', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="proj-tanggung">⇅</span></th>
+                <th class="text-end" style="width: 14%;" onclick="sortTable('proj', 'baki')">Baki Waran (RM) <span class="sort-indicator" data-sort="proj-baki">⇅</span></th>
+                <th style="width: 14%;" onclick="sortTable('proj', 'pct')">Prestasi % <span class="sort-indicator" data-sort="proj-pct">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="projectSummaryBody"></tbody>
+            <tfoot id="projectSummaryFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- JADUAL 2: PERBANDINGAN PRESTASI SEMUA NEGERI / HQ / IPP (ADMIN SAHAJA) -->
+      <div class="pro-card mb-4 overflow-hidden d-none" id="stateSummaryCard">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold mb-0" id="stateBreakdownTitle">Perbandingan Prestasi Semua Negeri / HQ / IPP (Semua Tahun)</h6>
+            <small class="text-secondary" style="font-size: 0.72rem;">Klik pada tajuk lajur untuk menyusun data</small>
           </div>
+          <span class="badge bg-light text-secondary border" id="badgeTahunState">Semua Tahun</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-pro mb-0" id="tblStateSummary">
+            <thead>
+              <tr>
+                <th style="width: 18%;" onclick="sortTable('state', 'negeri')">Negeri / HQ / IPP <span class="sort-indicator" data-sort="state-negeri">▲</span></th>
+                <th class="text-center" style="width: 13%;" onclick="sortTable('state', 'count')">Bil Waran &amp; Status <span class="sort-indicator" data-sort="state-count">⇅</span></th>
+                <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'peruntukan')">Peruntukan (RM) <span class="sort-indicator" data-sort="state-peruntukan">⇅</span></th>
+                <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="state-belanja">⇅</span></th>
+                <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="state-tanggung">⇅</span></th>
+                <th class="text-end" style="width: 14%;" onclick="sortTable('state', 'baki')">Baki Sebenar (RM) <span class="sort-indicator" data-sort="state-baki">⇅</span></th>
+                <th style="width: 16%;" onclick="sortTable('state', 'pct')">Prestasi Belanja % <span class="sort-indicator" data-sort="state-pct">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="stateSummaryBody"></tbody>
+            <tfoot id="stateSummaryFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- JADUAL 3: PERBANDINGAN PRESTASI MENGIKUT WARAN -->
+      <div class="pro-card overflow-hidden">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold mb-0" id="warrantBreakdownTitle">Perbandingan Prestasi Mengikut Waran (Semua Tahun)</h6>
+            <small class="text-secondary" style="font-size: 0.72rem;">Klik pada tajuk lajur untuk menyusun data</small>
+          </div>
+          <span class="badge bg-light text-secondary border" id="badgeTahunWarrant">Semua Tahun</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-pro mb-0" id="tblWarrantSummary">
+            <thead>
+              <tr>
+                <th style="width: 15%;" onclick="sortTable('warrant', 'noWaran')">No. Waran <span class="sort-indicator" data-sort="warrant-noWaran">⇅</span></th>
+                <th style="width: 9%;" onclick="sortTable('warrant', 'project')">Projek <span class="sort-indicator" data-sort="warrant-project">▲</span></th>
+                <th style="width: 13%;" onclick="sortTable('warrant', 'negeri')">Negeri / PTJ <span class="sort-indicator" data-sort="warrant-negeri">⇅</span></th>
+                <th style="width: 17%;" onclick="sortTable('warrant', 'tajuk')">Tajuk Waran <span class="sort-indicator" data-sort="warrant-tajuk">⇅</span></th>
+                <th class="text-end" style="width: 10%;" onclick="sortTable('warrant', 'peruntukan')">Peruntukan (RM) <span class="sort-indicator" data-sort="warrant-peruntukan">⇅</span></th>
+                <th class="text-end" style="width: 10%;" onclick="sortTable('warrant', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="warrant-belanja">⇅</span></th>
+                <th class="text-end" style="width: 9%;" onclick="sortTable('warrant', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="warrant-tanggung">⇅</span></th>
+                <th class="text-end" style="width: 9%;" onclick="sortTable('warrant', 'bakiSebenar')">Baki Sebenar (RM) <span class="sort-indicator" data-sort="warrant-bakiSebenar">⇅</span></th>
+                <th style="width: 8%;" onclick="sortTable('warrant', 'prestasiPct')">Prestasi % <span class="sort-indicator" data-sort="warrant-prestasiPct">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="warrantSummaryBody"></tbody>
+            <tfoot id="warrantSummaryFoot"></tfoot>
+          </table>
         </div>
       </div>
     </div>
+
+    <!-- ===================================================================
+         SEKSYEN 2: SENARAI DAN KEMASKINI WARAN
+         =================================================================== -->
+    <div id="sec-tab-warrants" class="main-section-pane d-none">
+      <div class="pro-card p-3 mb-4">
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-md-3">
+            <label class="form-label small fw-bold text-secondary">Carian Pantas</label>
+            <input type="text" id="listSearchInput" class="form-control" placeholder="No. Waran / Tajuk..." oninput="renderWarrantCards()">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label small fw-bold text-secondary">Tahun</label>
+            <select id="listFilterTahun" class="form-select" onchange="renderWarrantCards()">
+              <option value="SEMUA">Semua Tahun</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label small fw-bold text-secondary">Jenis Waran</label>
+            <select id="listFilterJenis" class="form-select" onchange="renderWarrantCards()">
+              <option value="SEMUA">Semua Jenis</option>
+              <option value="PO">PO</option>
+              <option value="QT">QT</option>
+              <option value="SPEKS">Waran SPEKS (Kod 91)</option>
+              <option value="EFT">Waran EFT (Kod 12)</option>
+              <option value="OTHER">Lain-lain</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label small fw-bold text-secondary">Projek</label>
+            <select id="listFilterProjek" class="form-select" onchange="renderWarrantCards()">
+              <option value="SEMUA">Semua Projek</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3" id="listNegeriFilterCol">
+            <label class="form-label small fw-bold text-secondary">Negeri / HQ / IPP</label>
+            <select id="listFilterNegeri" class="form-select" onchange="renderWarrantCards()">
+              <option value="SEMUA">Semua Negeri</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label small fw-bold text-secondary">Status Waran</label>
+            <select id="listFilterStatus" class="form-select" onchange="renderWarrantCards()">
+              <option value="SEMUA">Semua Status</option>
+              <option value="BELUM_SELESAI">Belum Selesai</option>
+              <option value="SELESAI">Selesai</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="warrantList"></div>
+    </div>
+
+    <!-- ===================================================================
+         SEKSYEN 3: REKOD SEJARAH DAN LOG AUDIT
+         =================================================================== -->
+    <div id="sec-tab-audit" class="main-section-pane d-none">
+      <div class="pro-card overflow-hidden">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold mb-0">Jejak Audit dan Sejarah Kemaskini Data</h6>
+            <small class="text-secondary">Setiap kemaskini akan menimpa rekod semasa sambil menyimpan sejarah perubahan di sini (klik tajuk lajur untuk susun)</small>
+          </div>
+          <span class="badge bg-dark" id="auditCountBadge">0 rekod sejarah</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-pro mb-0" id="tblAuditLog">
+            <thead>
+              <tr>
+                <th style="width: 13%;" onclick="sortTable('audit', 'tarikhMasa')">Tarikh dan Masa <span class="sort-indicator" data-sort="audit-tarikhMasa">▼</span></th>
+                <th style="width: 13%;" onclick="sortTable('audit', 'pengguna')">Pengguna <span class="sort-indicator" data-sort="audit-pengguna">⇅</span></th>
+                <th style="width: 15%;" onclick="sortTable('audit', 'projek')">Projek / No. Waran <span class="sort-indicator" data-sort="audit-projek">⇅</span></th>
+                <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'belanjaLama')">Belanja Lama <span class="sort-indicator" data-sort="audit-belanjaLama">⇅</span></th>
+                <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'belanjaBaru')">Belanja Baharu <span class="sort-indicator" data-sort="audit-belanjaBaru">⇅</span></th>
+                <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'tanggungLama')">Tanggung Lama <span class="sort-indicator" data-sort="audit-tanggungLama">⇅</span></th>
+                <th class="text-end" style="width: 10%;" onclick="sortTable('audit', 'tanggungBaru')">Tanggung Baharu <span class="sort-indicator" data-sort="audit-tanggungBaru">⇅</span></th>
+                <th style="width: 9%;" onclick="sortTable('audit', 'statusBaru')">Status <span class="sort-indicator" data-sort="audit-statusBaru">⇅</span></th>
+                <th style="width: 10%;" onclick="sortTable('audit', 'catatanBaru')">Catatan <span class="sort-indicator" data-sort="audit-catatanBaru">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="auditLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
   </div>
 </main>
 
@@ -1024,6 +1216,7 @@
   let loginNegeri = '';
   let loginKodAkses = '';
   let isAdminUser = false;
+  let isDesktopSidebarOpen = false;
   let allocatedBudgetsMap = {};
   let allRecords = [];
   let allAuditLogs = [];
@@ -1048,6 +1241,64 @@
     '#e11d48', '#4f46e5', '#0d9488', '#ca8a04', '#7c3aed',
     '#0284c7', '#15803d', '#b45309', '#be123c', '#334155'
   ];
+
+  // Pembantu Pengelasan Jenis Waran (PO, QT, SPEKS Kod 91, EFT Kod 12, Lain-lain)
+  function getWarrantCategory(noWaran) {
+    const nw = (noWaran || '').trim().toUpperCase();
+    if (nw.startsWith('PO')) return 'PO';
+    if (nw.startsWith('QT')) return 'QT';
+    if (nw.startsWith('91')) return 'SPEKS';
+    if (nw.startsWith('12')) return 'EFT';
+    return 'OTHER';
+  }
+
+  function getWarrantCategoryLabel(cat) {
+    if (cat === 'PO') return 'PO';
+    if (cat === 'QT') return 'QT';
+    if (cat === 'SPEKS') return 'Waran SPEKS (Kod 91)';
+    if (cat === 'EFT') return 'Waran EFT (Kod 12)';
+    return 'Lain-lain';
+  }
+
+  // Penukaran Seksyen Utama (Desktop Sidebar + Smartphone Bottom Navigation)
+  function switchMainSection(targetId) {
+    document.querySelectorAll('.main-section-pane').forEach(pane => {
+      pane.classList.add('d-none');
+    });
+    const activePane = document.getElementById('sec-' + targetId);
+    if (activePane) activePane.classList.remove('d-none');
+
+    document.querySelectorAll('[data-nav-target]').forEach(btn => {
+      if (btn.getAttribute('data-nav-target') === targetId) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Hide / Unhide Navigasi Sisi Kiri untuk Paparan Komputer
+  function toggleDesktopSidebar(forceState) {
+    const sidebar = document.getElementById('desktopSidebar');
+    const reopenTab = document.getElementById('sidebarReopenTab');
+    if (typeof forceState === 'boolean') {
+      isDesktopSidebarOpen = forceState;
+    } else {
+      isDesktopSidebarOpen = !isDesktopSidebarOpen;
+    }
+
+    if (isDesktopSidebarOpen) {
+      sidebar.classList.remove('is-hidden');
+      reopenTab.classList.add('d-none');
+      document.body.classList.add('has-sidebar-open');
+    } else {
+      sidebar.classList.add('is-hidden');
+      reopenTab.classList.remove('d-none');
+      document.body.classList.remove('has-sidebar-open');
+    }
+  }
 
   async function callApi(action, payload = {}) {
     const response = await fetch(GAS_API_URL, {
@@ -1153,13 +1404,17 @@
         });
       });
 
+      const subEl = document.getElementById('headerSubtitle');
+      subEl.classList.remove('d-none');
+
       if (isAdminUser) {
         document.getElementById('adminReportInlineCard').classList.remove('d-none');
         document.getElementById('dashFilterNegeri').classList.remove('d-none');
         document.getElementById('dashFilterProjek').classList.remove('d-none');
         document.getElementById('listNegeriFilterCol').classList.remove('d-none');
         document.getElementById('stateSummaryCard').classList.remove('d-none');
-        document.getElementById('headerSubtitle').textContent = 'Akses Eksekutif: ADMIN (HQ)';
+        subEl.textContent = 'Akses Eksekutif: ADMIN (HQ)';
+        document.getElementById('sidebarUserLabel').textContent = 'ADMIN (HQ)';
       } else {
         document.getElementById('adminReportInlineCard').classList.add('d-none');
         document.getElementById('dashFilterNegeri').classList.add('d-none');
@@ -1167,7 +1422,8 @@
         document.getElementById('listNegeriFilterCol').classList.add('d-none');
         document.getElementById('stateSummaryCard').classList.add('d-none');
         document.getElementById('kpiDiberiCol').classList.add('d-none');
-        document.getElementById('headerSubtitle').textContent = `Pusat Tanggungjawab: ${loginNegeri}`;
+        subEl.textContent = `Pusat Tanggungjawab: ${loginNegeri}`;
+        document.getElementById('sidebarUserLabel').textContent = loginNegeri;
       }
 
       document.getElementById('loginSection').classList.add('d-none');
@@ -1176,6 +1432,14 @@
       document.getElementById('refreshBtn').classList.remove('d-none');
       document.getElementById('notifBellBtn').classList.remove('d-none');
 
+      // Aktifkan Navigasi Sisi (Desktop) dan Navigasi Bawah (Smartphone)
+      document.getElementById('desktopSidebarToggleBtn').classList.remove('d-none');
+      document.getElementById('desktopSidebar').classList.remove('d-none');
+      document.getElementById('mobileBottomNav').classList.remove('d-none');
+      document.body.classList.add('logged-in-mobile');
+      toggleDesktopSidebar(false); // Mula dalam keadaan tersembunyi (hide) dan boleh unhide bila-bila masa
+
+      switchMainSection('tab-overview');
       await loadAllDashboardData(true);
     } catch (err) {
       showLoader(false);
@@ -1236,14 +1500,16 @@
 
   function syncLineChartDropdowns() {
     const fTahun = document.getElementById('dashFilterTahun').value;
+    const fJenis = document.getElementById('dashFilterJenis').value;
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
     const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
 
     const scopedRecords = allRecords.filter(r => {
       const mT = (fTahun === 'SEMUA' || r.tahun === fTahun);
+      const mJ = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
       const mN = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
       const mP = (fProjek === 'SEMUA' || r.project === fProjek);
-      return mT && mN && mP;
+      return mT && mJ && mN && mP;
     });
 
     const lineNegSel = document.getElementById('lineFilterNegeri');
@@ -1400,39 +1666,43 @@
 
   function renderDashboard() {
     const fTahun = document.getElementById('dashFilterTahun').value;
+    const fJenis = document.getElementById('dashFilterJenis').value;
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
     const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
 
     const labelTahun = (fTahun === 'SEMUA') ? 'Semua Tahun' : `Tahun ${fTahun}`;
+    const labelJenis = (fJenis === 'SEMUA') ? '' : ` • ${getWarrantCategoryLabel(fJenis)}`;
+    const badgeGabungan = `${labelTahun}${labelJenis}`;
 
     document.querySelectorAll('.kpi-year-badge').forEach(el => {
-      el.textContent = labelTahun;
+      el.textContent = badgeGabungan;
     });
 
-    document.getElementById('chartTitle').textContent = `Graf Bar Perbandingan Kewangan Mengikut Projek (${labelTahun})`;
-    document.getElementById('chartYearBadge').textContent = labelTahun;
-    document.getElementById('donutYearBadge').textContent = labelTahun;
-    document.getElementById('lineNegeriTitle').textContent = `Prestasi Perbelanjaan Mengikut Negeri (${labelTahun})`;
-    document.getElementById('lineProjekTitle').textContent = `Prestasi Perbelanjaan Mengikut Projek (${labelTahun})`;
-    document.getElementById('lineWaranTitle').textContent = `Prestasi Perbelanjaan Mengikut Waran (${labelTahun})`;
-    document.getElementById('projTableTitle').textContent = `Pecahan Prestasi Mengikut Projek (${labelTahun})`;
-    document.getElementById('badgeTahunProj').textContent = labelTahun;
-    document.getElementById('badgeTahunState').textContent = labelTahun;
-    document.getElementById('warrantBreakdownTitle').textContent = `Perbandingan Prestasi Mengikut Waran (${labelTahun})`;
-    document.getElementById('badgeTahunWarrant').textContent = labelTahun;
-    document.getElementById('stateBreakdownTitle').textContent = `Perbandingan Prestasi Semua Negeri / HQ / IPP (${labelTahun})`;
+    document.getElementById('chartTitle').textContent = `Graf Bar Perbandingan Kewangan Mengikut Projek (${badgeGabungan})`;
+    document.getElementById('chartYearBadge').textContent = badgeGabungan;
+    document.getElementById('donutYearBadge').textContent = badgeGabungan;
+    document.getElementById('lineNegeriTitle').textContent = `Prestasi Perbelanjaan Mengikut Negeri (${badgeGabungan})`;
+    document.getElementById('lineProjekTitle').textContent = `Prestasi Perbelanjaan Mengikut Projek (${badgeGabungan})`;
+    document.getElementById('lineWaranTitle').textContent = `Prestasi Perbelanjaan Mengikut Waran (${badgeGabungan})`;
+    document.getElementById('projTableTitle').textContent = `Pecahan Prestasi Mengikut Projek (${badgeGabungan})`;
+    document.getElementById('badgeTahunProj').textContent = badgeGabungan;
+    document.getElementById('badgeTahunState').textContent = badgeGabungan;
+    document.getElementById('warrantBreakdownTitle').textContent = `Perbandingan Prestasi Mengikut Waran (${badgeGabungan})`;
+    document.getElementById('badgeTahunWarrant').textContent = badgeGabungan;
+    document.getElementById('stateBreakdownTitle').textContent = `Perbandingan Prestasi Semua Negeri / HQ / IPP (${badgeGabungan})`;
 
     const data = allRecords.filter(r => {
       const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
+      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
       const matchNegeri = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
       const matchProjek = (fProjek === 'SEMUA' || r.project === fProjek);
-      return matchTahun && matchNegeri && matchProjek;
+      return matchTahun && matchJenis && matchNegeri && matchProjek;
     });
 
     let totPeruntukan = 0, totBelanja = 0, totTanggung = 0, totBaki = 0;
     let countSelesai = 0, countBelumSelesai = 0;
 
-    // Pengiraan kategori: PO, QT, Waran SPEKS (mula 91), Waran EFT (mula 12), dan Lain-lain
+    // Pengiraan kategori: PO, QT, Waran SPEKS (Kod 91), Waran EFT (Kod 12), dan Lain-lain
     const typeStats = {
       PO: { count: 0, peruntukan: 0, belanja: 0 },
       QT: { count: 0, peruntukan: 0, belanja: 0 },
@@ -1449,31 +1719,13 @@
       if (r.kategoriStatus === 'SELESAI') countSelesai++;
       else countBelumSelesai++;
 
-      const nwUpper = (r.noWaran || '').trim().toUpperCase();
-      if (nwUpper.startsWith('PO')) {
-        typeStats.PO.count++;
-        typeStats.PO.peruntukan += r.peruntukan;
-        typeStats.PO.belanja += r.belanja;
-      } else if (nwUpper.startsWith('QT')) {
-        typeStats.QT.count++;
-        typeStats.QT.peruntukan += r.peruntukan;
-        typeStats.QT.belanja += r.belanja;
-      } else if (nwUpper.startsWith('91')) {
-        typeStats.SPEKS.count++;
-        typeStats.SPEKS.peruntukan += r.peruntukan;
-        typeStats.SPEKS.belanja += r.belanja;
-      } else if (nwUpper.startsWith('12')) {
-        typeStats.EFT.count++;
-        typeStats.EFT.peruntukan += r.peruntukan;
-        typeStats.EFT.belanja += r.belanja;
-      } else {
-        typeStats.OTHER.count++;
-        typeStats.OTHER.peruntukan += r.peruntukan;
-        typeStats.OTHER.belanja += r.belanja;
-      }
+      const cat = getWarrantCategory(r.noWaran);
+      typeStats[cat].count++;
+      typeStats[cat].peruntukan += r.peruntukan;
+      typeStats[cat].belanja += r.belanja;
     });
 
-    // Kemas kini ringkasan teks & carta donat PO / QT / Waran SPEKS / Waran EFT
+    // Kemas kini ringkasan teks & carta donat
     document.getElementById('typePoCount').textContent = `(${typeStats.PO.count})`;
     document.getElementById('typePoVal').textContent = formatRM(typeStats.PO.peruntukan);
     document.getElementById('typePoBelanja').textContent = `Belanja: ${formatRM(typeStats.PO.belanja)}`;
@@ -1503,7 +1755,7 @@
     renderWarrantTypeDonut(typeStats);
 
     const kpiDiberiCol = document.getElementById('kpiDiberiCol');
-    if (isAdminUser && fNegeri === 'SEMUA') {
+    if (isAdminUser && fNegeri === 'SEMUA' && fJenis === 'SEMUA') {
       kpiDiberiCol.classList.remove('d-none');
       let totDiberi = 0;
       if (fProjek === 'SEMUA') {
@@ -1534,7 +1786,7 @@
     document.getElementById('kpiBaki').textContent = formatRM(totBaki);
 
     const projMap = {};
-    if (isAdminUser && fNegeri === 'SEMUA') {
+    if (isAdminUser && fNegeri === 'SEMUA' && fJenis === 'SEMUA') {
       Object.keys(allocatedBudgetsMap).forEach(k => {
         if (fProjek === 'SEMUA' || fProjek === k) {
           projMap[k] = { project: k, count: 0, selesai: 0, belum: 0, peruntukan: 0, belanja: 0, tanggung: 0, baki: 0, pct: 0 };
@@ -1607,7 +1859,7 @@
     const ctx = document.getElementById('warrantTypeDonutChart').getContext('2d');
     if (typeDonutInstance) typeDonutInstance.destroy();
 
-    const labels = ['PO', 'QT', 'Waran SPEKS', 'Waran EFT'];
+    const labels = ['PO', 'QT', 'Waran SPEKS (Kod 91)', 'Waran EFT (Kod 12)'];
     const values = [
       typeStats.PO.peruntukan,
       typeStats.QT.peruntukan,
@@ -1652,7 +1904,7 @@
             labels: {
               usePointStyle: true,
               boxWidth: 7,
-              padding: 6,
+              padding: 5,
               font: { family: 'Plus Jakarta Sans', size: 10, weight: '600' }
             }
           },
@@ -1891,11 +2143,13 @@
 
   function buildMultiLineConfig(groupByField, selectedEntityValue) {
     const fTahun = document.getElementById('dashFilterTahun').value;
+    const fJenis = document.getElementById('dashFilterJenis').value;
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
     const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
 
     const matchingRecords = allRecords.filter(r => {
       if (fTahun !== 'SEMUA' && r.tahun !== fTahun) return false;
+      if (fJenis !== 'SEMUA' && getWarrantCategory(r.noWaran) !== fJenis) return false;
       if (fNegeri !== 'SEMUA' && r.negeri !== fNegeri) return false;
       if (fProjek !== 'SEMUA' && r.project !== fProjek) return false;
 
@@ -2074,12 +2328,14 @@
   function renderWarrantCards() {
     const searchQuery = (document.getElementById('listSearchInput').value || '').toLowerCase().trim();
     const fTahun = document.getElementById('listFilterTahun').value;
+    const fJenis = document.getElementById('listFilterJenis').value;
     const fProjek = document.getElementById('listFilterProjek').value;
     const fNegeri = isAdminUser ? document.getElementById('listFilterNegeri').value : 'SEMUA';
     const fStatus = document.getElementById('listFilterStatus').value;
 
     filteredWarrants = allRecords.filter(r => {
       const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
+      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
       const matchProjek = (fProjek === 'SEMUA' || r.project === fProjek);
       const matchNegeri = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
       const matchStatus = (fStatus === 'SEMUA' || r.kategoriStatus === fStatus);
@@ -2087,7 +2343,7 @@
         (r.noWaran || '').toLowerCase().includes(searchQuery) ||
         (r.tajukWaran || '').toLowerCase().includes(searchQuery) ||
         (r.tajukProjek || '').toLowerCase().includes(searchQuery);
-      return matchTahun && matchProjek && matchNegeri && matchStatus && matchSearch;
+      return matchTahun && matchJenis && matchProjek && matchNegeri && matchStatus && matchSearch;
     });
 
     const container = document.getElementById('warrantList');
@@ -2102,6 +2358,7 @@
         ? '<span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Selesai</span>'
         : '<span class="badge bg-primary bg-opacity-10 text-primary">Belum Selesai</span>';
       const cardClass = isDone ? 'is-completed' : '';
+      const catLabel = getWarrantCategoryLabel(getWarrantCategory(w.noWaran));
 
       return `
         <div class="warrant-item ${cardClass}">
@@ -2111,6 +2368,7 @@
                 <span class="badge bg-secondary">Tahun ${w.tahun}</span>
                 <span class="badge bg-primary">${w.project}</span>
                 <span class="badge bg-light text-dark border">${w.negeri}</span>
+                <span class="badge bg-info bg-opacity-10 text-dark border">${catLabel}</span>
                 <span class="small text-secondary font-monospace">${w.noWaran || ''}</span>
                 ${badgeStatus}
               </div>
@@ -2376,8 +2634,18 @@
     document.getElementById('pulseReminderBox').classList.add('d-none');
     document.getElementById('kpiDiberiCol').classList.add('d-none');
     document.getElementById('stateSummaryCard').classList.add('d-none');
+
+    // Sembunyikan semula Navigasi Sisi & Bawah
+    document.getElementById('desktopSidebarToggleBtn').classList.add('d-none');
+    document.getElementById('desktopSidebar').classList.add('d-none');
+    document.getElementById('sidebarReopenTab').classList.add('d-none');
+    document.getElementById('mobileBottomNav').classList.add('d-none');
+    document.body.classList.remove('has-sidebar-open', 'logged-in-mobile');
+
     document.getElementById('loginSection').classList.remove('d-none');
-    document.getElementById('headerSubtitle').textContent = 'Portal Pengurusan Peruntukan dan Perbelanjaan';
+    const subEl = document.getElementById('headerSubtitle');
+    subEl.textContent = '';
+    subEl.classList.add('d-none');
   }
 
   function buildProgressBar(pct) {
