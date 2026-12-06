@@ -30,14 +30,14 @@
     .top-navbar {
       background: linear-gradient(135deg, #1e3a8a 0%, #3b286d 52%, #991b1b 100%);
       color: #ffffff;
-      padding: 1rem 0;
+      padding: 0.85rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.14);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       box-shadow: 0 4px 14px rgba(30, 58, 138, 0.18);
     }
 
     .dof-logo-nav {
-      height: 54px;
+      height: 50px;
       width: auto;
       object-fit: contain;
       background: transparent;
@@ -90,8 +90,8 @@
       border: 1px solid #fca5a5;
       color: #991b1b;
       border-radius: 12px;
-      padding: 0.85rem 1.15rem;
-      margin-bottom: 1.25rem;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.1rem;
       animation: pulseBanner 2.2s infinite ease-in-out;
     }
     .bell-animate {
@@ -106,62 +106,82 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
+    /* Kad KPI Dipadatkan Supaya Jimat Ruang */
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 0.85rem 0.9rem;
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .stat-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       flex-shrink: 0;
     }
     .stat-label {
-      font-size: 0.63rem;
+      font-size: 0.6rem;
       font-weight: 700;
       color: var(--text-secondary);
       letter-spacing: 0.01em;
-      line-height: 1.2;
+      line-height: 1.15;
     }
     .kpi-year-tag {
       display: inline-block;
-      font-size: 0.58rem;
+      font-size: 0.54rem;
       font-weight: 700;
       color: #475569;
       background-color: #f1f5f9;
       border: 1px solid #e2e8f0;
-      padding: 1px 5px;
+      padding: 0px 4px;
       border-radius: 4px;
-      margin-top: 2px;
+      margin-top: 1px;
     }
     .stat-amount {
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-top: 4px;
+      line-height: 1.2;
+      margin-top: 3px;
     }
     .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      font-size: 0.64rem;
+      font-size: 0.61rem;
       font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
       line-height: 1.2;
+    }
+
+    /* Item Ringkasan Kategori PO / QT / Waran Lain */
+    .type-row-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 0.45rem 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .type-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .segmented-nav {
@@ -177,7 +197,7 @@
       font-weight: 600;
       font-size: 0.85rem;
       border-radius: 8px;
-      padding: 0.48rem 0.95rem;
+      padding: 0.45rem 0.9rem;
       border: none;
     }
     .segmented-nav .nav-link.active {
@@ -417,7 +437,7 @@
     </div>
 
     <!-- BARIS SEBARIS: NAVIGASI RINGKASAN EKSEKUTIF + PENJANA LAPORAN RASMI (ADMIN) -->
-    <div class="row g-3 align-items-center mb-4">
+    <div class="row g-3 align-items-center mb-3">
       <div class="col-12 col-xl-auto">
         <ul class="nav segmented-nav" id="mainTabs" role="tablist">
           <li class="nav-item" role="presentation">
@@ -462,7 +482,7 @@
     </div>
 
     <!-- Notis Hasil Penjanaan Tab Laporan Admin -->
-    <div id="reportResultAlert" class="alert alert-success mb-4 py-2 small d-none"></div>
+    <div id="reportResultAlert" class="alert alert-success mb-3 py-2 small d-none"></div>
 
     <div class="tab-content">
       <!-- TAB 1: RINGKASAN EKSEKUTIF -->
@@ -486,8 +506,8 @@
           </div>
         </div>
 
-        <!-- BARIS KAD KPI PADAT 1 BARIS -->
-        <div class="row g-2 mb-4">
+        <!-- BARIS KAD KPI PADAT 1 BARIS (KECIL & RINGKAS) -->
+        <div class="row g-2 mb-3">
           <div class="col-12 col-sm-6 col-md-4 col-xl d-none" id="kpiDiberiCol">
             <div class="stat-card">
               <div>
@@ -500,7 +520,7 @@
                 </div>
                 <div class="stat-amount text-dark" id="kpiPeruntukanDiberi">RM 0.00</div>
               </div>
-              <div class="mt-2">
+              <div class="mt-1">
                 <span class="stat-pill bg-danger bg-opacity-10 text-danger" id="kpiBakiTidakDibelanja">Baki: RM 0.00</span>
               </div>
             </div>
@@ -518,7 +538,7 @@
                 </div>
                 <div class="stat-amount" id="kpiPeruntukan">RM 0.00</div>
               </div>
-              <div class="mt-2">
+              <div class="mt-1">
                 <span class="stat-pill bg-light text-secondary border" id="kpiBilWaran">0 rekod waran</span>
               </div>
             </div>
@@ -536,13 +556,13 @@
                 </div>
                 <div class="d-flex align-items-baseline gap-1 flex-wrap mt-1">
                   <span class="stat-amount text-success" id="kpiSelesaiBig">0</span>
-                  <span style="font-size:0.68rem;" class="fw-bold text-success">Selesai</span>
+                  <span style="font-size:0.64rem;" class="fw-bold text-success">Selesai</span>
                   <span class="text-muted mx-1">|</span>
                   <span class="stat-amount text-primary" id="kpiBelumSelesaiBig">0</span>
-                  <span style="font-size:0.68rem;" class="fw-bold text-primary">Belum</span>
+                  <span style="font-size:0.64rem;" class="fw-bold text-primary">Belum</span>
                 </div>
               </div>
-              <div class="mt-2">
+              <div class="mt-1">
                 <span class="stat-pill bg-success bg-opacity-10 text-success" id="kpiKadarSelesai">Siap: 0.0%</span>
               </div>
             </div>
@@ -560,7 +580,7 @@
                 </div>
                 <div class="stat-amount text-primary" id="kpiBelanja">RM 0.00</div>
               </div>
-              <div class="mt-2">
+              <div class="mt-1">
                 <span class="stat-pill bg-primary bg-opacity-10 text-primary" id="kpiPrestasi">Prestasi: 0.0%</span>
               </div>
             </div>
@@ -578,7 +598,7 @@
                 </div>
                 <div class="stat-amount" style="color:#b45309;" id="kpiTanggung">RM 0.00</div>
               </div>
-              <div class="mt-2">
+              <div class="mt-1">
                 <span class="stat-pill bg-warning bg-opacity-10 text-warning-emphasis" id="kpiBelanjaTanggung">Komitmen: 0.0%</span>
               </div>
             </div>
@@ -596,24 +616,82 @@
                 </div>
                 <div class="stat-amount text-success" id="kpiBaki">RM 0.00</div>
               </div>
-              <div class="mt-2">
+              <div class="mt-1">
                 <span class="stat-pill bg-light text-secondary border">Baki Selepas LO</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- GRAF BAR (BAR CHART) -->
-        <div class="pro-card p-3 mb-4">
-          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-            <div>
-              <h6 class="fw-bold mb-0" id="chartTitle">Graf Bar Perbandingan Kewangan Mengikut Projek (Semua Tahun)</h6>
-              <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung</small>
+        <!-- BARIS GRAF BAR (KIRI) + CARTA DONAT MINI PO / QT / WARAN LAIN / EFT (KANAN) -->
+        <div class="row g-3 mb-4">
+          <!-- Graf Bar Kewangan Mengikut Projek -->
+          <div class="col-12 col-lg-8">
+            <div class="pro-card p-3 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                <div>
+                  <h6 class="fw-bold mb-0" id="chartTitle">Graf Bar Perbandingan Kewangan Mengikut Projek (Semua Tahun)</h6>
+                  <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung</small>
+                </div>
+                <span class="badge bg-light text-secondary border" id="chartYearBadge">Semua Tahun</span>
+              </div>
+              <div style="height: 270px; width: 100%;">
+                <canvas id="financeBarChart"></canvas>
+              </div>
             </div>
-            <span class="badge bg-light text-secondary border" id="chartYearBadge">Semua Tahun</span>
           </div>
-          <div style="height: 280px; width: 100%;">
-            <canvas id="financeBarChart"></canvas>
+
+          <!-- Carta Donat Mini + Ringkasan PO, QT dan Waran Lain / EFT -->
+          <div class="col-12 col-lg-4">
+            <div class="pro-card p-3 h-100 d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <h6 class="fw-bold mb-0" style="font-size: 0.9rem;">Pecahan Jenis Waran (PO / QT / EFT)</h6>
+                  <small class="text-secondary" style="font-size: 0.72rem;">Nisbah Bilangan &amp; Nilai Peruntukan</small>
+                </div>
+                <span class="badge bg-light text-secondary border" id="donutYearBadge">Semua Tahun</span>
+              </div>
+
+              <div style="height: 125px; width: 100%; position: relative;" class="my-1">
+                <canvas id="warrantTypeDonutChart"></canvas>
+              </div>
+
+              <!-- Ringkasan 3 Kategori (Bilangan & Nilai) -->
+              <div class="d-flex flex-column gap-1 mt-2">
+                <div class="type-row-item">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="type-dot" style="background:#2563eb;"></span>
+                    <div>
+                      <div class="fw-bold text-dark" style="font-size:0.75rem;">PO <span class="text-secondary fw-normal" id="typePoCount">(0 rekod)</span></div>
+                      <div style="font-size:0.65rem;" class="text-secondary" id="typePoBelanja">Belanja: RM 0.00</div>
+                    </div>
+                  </div>
+                  <div class="text-end fw-bold text-primary" style="font-size:0.78rem;" id="typePoVal">RM 0.00</div>
+                </div>
+
+                <div class="type-row-item">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="type-dot" style="background:#f59e0b;"></span>
+                    <div>
+                      <div class="fw-bold text-dark" style="font-size:0.75rem;">QT <span class="text-secondary fw-normal" id="typeQtCount">(0 rekod)</span></div>
+                      <div style="font-size:0.65rem;" class="text-secondary" id="typeQtBelanja">Belanja: RM 0.00</div>
+                    </div>
+                  </div>
+                  <div class="text-end fw-bold" style="font-size:0.78rem; color:#b45309;" id="typeQtVal">RM 0.00</div>
+                </div>
+
+                <div class="type-row-item">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="type-dot" style="background:#10b981;"></span>
+                    <div>
+                      <div class="fw-bold text-dark" style="font-size:0.75rem;">Waran Lain / EFT <span class="text-secondary fw-normal" id="typeOtherCount">(0 rekod)</span></div>
+                      <div style="font-size:0.65rem;" class="text-secondary" id="typeOtherBelanja">Belanja: RM 0.00</div>
+                    </div>
+                  </div>
+                  <div class="text-end fw-bold text-success" style="font-size:0.78rem;" id="typeOtherVal">RM 0.00</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -919,7 +997,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyac6hiQ159uD6fk736G2N-A_7hRGRuNt-kACSjgdzpsRoCpk8lf2o9o6N3dJkF8wVF/exec';
+  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyac6hiQ159uD6fk736G2N-A_7hRGRuNt-kACSjgdzpsRoCpk8lf2o9o6N3dJk8wVF/exec';
 
   let loginNegeri = '';
   let loginKodAkses = '';
@@ -929,7 +1007,7 @@
   let allAuditLogs = [];
   let complianceList = [];
   let filteredWarrants = [];
-  let editModal, historyModal, barChartInstance;
+  let editModal, historyModal, barChartInstance, typeDonutInstance;
   let lineChartNegeriInst, lineChartProjekInst, lineChartWaranInst;
 
   const sortState = {
@@ -949,7 +1027,6 @@
     '#0284c7', '#15803d', '#b45309', '#be123c', '#334155'
   ];
 
-  // Fungsi penghubung API POST ke Google Apps Script
   async function callApi(action, payload = {}) {
     const response = await fetch(GAS_API_URL, {
       method: 'POST',
@@ -979,7 +1056,6 @@
     historyModal = new bootstrap.Modal(document.getElementById('historyModal'));
     showLoader(true);
     try {
-      // Gunakan GET terus untuk menarik senarai PTJ dengan pantas dan elak isu redirect POST
       const sep = GAS_API_URL.includes('?') ? '&' : '?';
       const resp = await fetch(`${GAS_API_URL}${sep}action=getStatesList`, {
         method: 'GET',
@@ -1313,6 +1389,7 @@
 
     document.getElementById('chartTitle').textContent = `Graf Bar Perbandingan Kewangan Mengikut Projek (${labelTahun})`;
     document.getElementById('chartYearBadge').textContent = labelTahun;
+    document.getElementById('donutYearBadge').textContent = labelTahun;
     document.getElementById('lineNegeriTitle').textContent = `Prestasi Perbelanjaan Mengikut Negeri (${labelTahun})`;
     document.getElementById('lineProjekTitle').textContent = `Prestasi Perbelanjaan Mengikut Projek (${labelTahun})`;
     document.getElementById('lineWaranTitle').textContent = `Prestasi Perbelanjaan Mengikut Waran (${labelTahun})`;
@@ -1333,6 +1410,13 @@
     let totPeruntukan = 0, totBelanja = 0, totTanggung = 0, totBaki = 0;
     let countSelesai = 0, countBelumSelesai = 0;
 
+    // Pengiraan kategori PO, QT, dan Waran Lain / EFT
+    const typeStats = {
+      PO: { count: 0, peruntukan: 0, belanja: 0 },
+      QT: { count: 0, peruntukan: 0, belanja: 0 },
+      OTHER: { count: 0, peruntukan: 0, belanja: 0 }
+    };
+
     data.forEach(r => {
       totPeruntukan += r.peruntukan;
       totBelanja += r.belanja;
@@ -1340,7 +1424,37 @@
       totBaki += r.bakiSebenar;
       if (r.kategoriStatus === 'SELESAI') countSelesai++;
       else countBelumSelesai++;
+
+      const nwUpper = (r.noWaran || '').trim().toUpperCase();
+      if (nwUpper.startsWith('PO')) {
+        typeStats.PO.count++;
+        typeStats.PO.peruntukan += r.peruntukan;
+        typeStats.PO.belanja += r.belanja;
+      } else if (nwUpper.startsWith('QT')) {
+        typeStats.QT.count++;
+        typeStats.QT.peruntukan += r.peruntukan;
+        typeStats.QT.belanja += r.belanja;
+      } else {
+        typeStats.OTHER.count++;
+        typeStats.OTHER.peruntukan += r.peruntukan;
+        typeStats.OTHER.belanja += r.belanja;
+      }
     });
+
+    // Kemas kini ringkasan teks & carta donat PO / QT / Waran Lain
+    document.getElementById('typePoCount').textContent = `(${typeStats.PO.count} rekod)`;
+    document.getElementById('typePoVal').textContent = formatRM(typeStats.PO.peruntukan);
+    document.getElementById('typePoBelanja').textContent = `Belanja: ${formatRM(typeStats.PO.belanja)}`;
+
+    document.getElementById('typeQtCount').textContent = `(${typeStats.QT.count} rekod)`;
+    document.getElementById('typeQtVal').textContent = formatRM(typeStats.QT.peruntukan);
+    document.getElementById('typeQtBelanja').textContent = `Belanja: ${formatRM(typeStats.QT.belanja)}`;
+
+    document.getElementById('typeOtherCount').textContent = `(${typeStats.OTHER.count} rekod)`;
+    document.getElementById('typeOtherVal').textContent = formatRM(typeStats.OTHER.peruntukan);
+    document.getElementById('typeOtherBelanja').textContent = `Belanja: ${formatRM(typeStats.OTHER.belanja)}`;
+
+    renderWarrantTypeDonut(typeStats);
 
     const kpiDiberiCol = document.getElementById('kpiDiberiCol');
     if (isAdminUser && fNegeri === 'SEMUA') {
@@ -1441,6 +1555,52 @@
     }));
 
     renderWarrantTableRows();
+  }
+
+  function renderWarrantTypeDonut(typeStats) {
+    const ctx = document.getElementById('warrantTypeDonutChart').getContext('2d');
+    if (typeDonutInstance) typeDonutInstance.destroy();
+
+    const values = [typeStats.PO.peruntukan, typeStats.QT.peruntukan, typeStats.OTHER.peruntukan];
+    const counts = [typeStats.PO.count, typeStats.QT.count, typeStats.OTHER.count];
+    const hasData = values.some(v => v > 0);
+
+    typeDonutInstance = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['PO', 'QT', 'Waran Lain / EFT'],
+        datasets: [{
+          data: hasData ? values : [1],
+          backgroundColor: hasData ? ['#2563eb', '#f59e0b', '#10b981'] : ['#e2e8f0'],
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '64%',
+        plugins: {
+          legend: {
+            position: 'right',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 8,
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
+            }
+          },
+          tooltip: {
+            enabled: hasData,
+            callbacks: {
+              label: function(ctx) {
+                const idx = ctx.dataIndex;
+                return `${ctx.label}: ${formatRM(ctx.parsed)} (${counts[idx]} rekod)`;
+              }
+            }
+          }
+        }
+      }
+    });
   }
 
   function renderProjectTableRows() {
@@ -1960,7 +2120,7 @@
       });
       showLoader(false);
       if (res.success) {
-        alertBox.className = 'alert alert-success mb-4 py-2 small d-flex justify-content-between align-items-center flex-wrap gap-2';
+        alertBox.className = 'alert alert-success mb-3 py-2 small d-flex justify-content-between align-items-center flex-wrap gap-2';
         alertBox.innerHTML = `
           <span><i class="bi bi-check-circle-fill me-1"></i> ${res.message}</span>
           <a href="${res.sheetUrl}" target="_blank" class="btn btn-sm btn-success fw-semibold">
@@ -1968,12 +2128,12 @@
           </a>
         `;
       } else {
-        alertBox.className = 'alert alert-danger mb-4 py-2 small';
+        alertBox.className = 'alert alert-danger mb-3 py-2 small';
         alertBox.textContent = res.message;
       }
     } catch (err) {
       showLoader(false);
-      alertBox.className = 'alert alert-danger mb-4 py-2 small';
+      alertBox.className = 'alert alert-danger mb-3 py-2 small';
       alertBox.textContent = err.message;
     }
   }
