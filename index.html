@@ -19,7 +19,7 @@
       --text-primary: #0f172a;
       --text-secondary: #64748b;
       --accent-navy: #0f172a;
-      --sidebar-width: 265px;
+      --sidebar-width: 275px;
     }
 
     body {
@@ -62,9 +62,10 @@
       border-right: 1px solid var(--border-subtle);
       box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
       z-index: 1045;
-      padding: 1.1rem 0.9rem;
+      padding: 1rem 0.9rem;
       display: flex;
       flex-direction: column;
+      overflow-y: auto;
       transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .desktop-sidebar.is-hidden {
@@ -83,7 +84,7 @@
       background: transparent;
       color: #475569;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       transition: all 0.18s ease;
     }
     .sidebar-nav-btn:hover {
@@ -97,28 +98,14 @@
       font-weight: 700;
     }
     .sidebar-nav-btn i {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
     }
 
-    /* Tab Terapung di Tepi Kiri untuk Unhide Pantas Bila Sidebar Disembunyikan */
-    .sidebar-reopen-tab {
-      position: fixed;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 1040;
-      background: #1e3a8a;
-      color: #ffffff;
-      border: none;
-      border-radius: 0 10px 10px 0;
-      padding: 0.65rem 0.5rem;
-      box-shadow: 2px 4px 12px rgba(15, 23, 42, 0.2);
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .sidebar-reopen-tab:hover {
-      background: #1d4ed8;
-      padding-left: 0.7rem;
+    .sidebar-report-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.85rem;
     }
 
     /* Pelarasan Ruang Utama Desktop Apabila Sidebar Dibuka */
@@ -144,7 +131,6 @@
        ===================================================================== */
     @media (max-width: 991.98px) {
       .desktop-sidebar,
-      .sidebar-reopen-tab,
       #desktopSidebarToggleBtn {
         display: none !important;
       }
@@ -178,13 +164,13 @@
         gap: 2px;
         border-radius: 10px;
         padding: 4px 2px;
-        font-size: 0.67rem;
+        font-size: 0.65rem;
         font-weight: 600;
         line-height: 1.15;
         text-align: center;
       }
       .mobile-bottom-btn i {
-        font-size: 1.18rem;
+        font-size: 1.15rem;
       }
       .mobile-bottom-btn.active {
         color: #1d4ed8;
@@ -472,11 +458,11 @@
   </div>
 </div>
 
-<!-- NAVBAR UTAMA (TANPA SARIKATA 'PORTAL PENGURUSAN PERUNTUKAN DAN PERBELANJAAN') -->
+<!-- NAVBAR UTAMA (BERSIH TANPA TEKS PUSAT TANGGUNGJAWAB) -->
 <header class="top-navbar">
   <div class="container-fluid px-3 px-lg-4">
     <div class="row align-items-center g-2">
-      <!-- Kiri: Butang Hide/Unhide Sidebar untuk Komputer -->
+      <!-- Kiri: Butang Hide/Unhide Menu Navigasi untuk Komputer -->
       <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-start align-items-center">
         <button id="desktopSidebarToggleBtn" class="btn btn-sm btn-outline-light fw-semibold d-none" onclick="toggleDesktopSidebar()" title="Sembunyi / Papar Menu Navigasi">
           <i class="bi bi-layout-sidebar-inset me-1"></i> Menu Navigasi
@@ -489,7 +475,6 @@
           <img src="https://raw.githubusercontent.com/usopdrahman/logbookdof/main/LOGO%20JABATAN%20PERIKANAN%20MALAYSIA.png" alt="Logo Jabatan Perikanan Malaysia" class="dof-logo-nav">
           <div class="text-start text-sm-center">
             <h5 class="mb-0 fw-bold" style="font-size: 1.12rem;">Sistem Pelaporan Pembangunan Akuakultur</h5>
-            <div class="small text-white-50 d-none" id="headerSubtitle"></div>
           </div>
         </div>
       </div>
@@ -511,19 +496,15 @@
   </div>
 </header>
 
-<!-- PANEL NAVIGASI SISI KIRI UNTUK KOMPUTER (BOLEH HIDE / UNHIDE BILA-BILA MASA) -->
+<!-- PANEL MENU NAVIGASI SISI KIRI (TANPA PERKATAAN 'NAVIGASI PORTAL' + PENJANA LAPORAN RASMI ADMIN) -->
 <aside id="desktopSidebar" class="desktop-sidebar is-hidden d-none">
-  <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
-    <div class="d-flex align-items-center gap-2">
-      <i class="bi bi-compass-fill text-primary"></i>
-      <span class="fw-bold small text-uppercase text-secondary" style="letter-spacing:0.04em;">Navigasi Portal</span>
-    </div>
+  <div class="d-flex justify-content-end align-items-center pb-2 mb-2 border-bottom">
     <button class="btn btn-sm btn-light border" onclick="toggleDesktopSidebar()" title="Sembunyikan Menu">
       <i class="bi bi-chevron-left"></i>
     </button>
   </div>
 
-  <div class="d-flex flex-column gap-2 flex-grow-1">
+  <div class="d-flex flex-column gap-2">
     <button class="sidebar-nav-btn active" data-nav-target="tab-overview" onclick="switchMainSection('tab-overview')">
       <i class="bi bi-grid-1x2"></i>
       <span>Ringkasan Eksekutif</span>
@@ -538,16 +519,35 @@
     </button>
   </div>
 
-  <div class="pt-3 border-top small text-secondary">
+  <!-- PENJANA LAPORAN RASMI DIPINDAHKAN KE DALAM MENU NAVIGASI (ADMIN SAHAJA) -->
+  <div id="sidebarReportBox" class="sidebar-report-box mt-4 d-none">
+    <div class="small fw-bold text-dark mb-2">
+      <i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Penjana Laporan Rasmi
+    </div>
+    <div class="mb-2">
+      <label class="form-label mb-1" style="font-size: 0.7rem; font-weight: 700; color: #64748b;">TAHUN</label>
+      <select id="repTahun" class="form-select form-select-sm">
+        <option value="2026">Tahun 2026</option>
+        <option value="2027">Tahun 2027</option>
+        <option value="SEMUA">Semua Tahun</option>
+      </select>
+    </div>
+    <div class="mb-2">
+      <label class="form-label mb-1" style="font-size: 0.7rem; font-weight: 700; color: #64748b;">PROJEK</label>
+      <select id="repProjek" class="form-select form-select-sm">
+        <option value="SEMUA">Semua Projek</option>
+      </select>
+    </div>
+    <button class="btn btn-sm btn-success fw-semibold w-100 mt-1" onclick="janaLaporanExcel()">
+      <i class="bi bi-plus-lg me-1"></i> Jana Tab Laporan
+    </button>
+  </div>
+
+  <div class="mt-auto pt-3 border-top small text-secondary">
     <div class="fw-bold text-dark" id="sidebarUserLabel">-</div>
     <div style="font-size:0.72rem;">Bahagian Akuakultur (DOF)</div>
   </div>
 </aside>
-
-<!-- BUTANG TERAPUNG DI TEPI KIRI UNTUK UNHIDE MENU PADA KOMPUTER -->
-<button id="sidebarReopenTab" class="sidebar-reopen-tab d-none" onclick="toggleDesktopSidebar()" title="Buka Menu Navigasi">
-  <i class="bi bi-chevron-right fs-6"></i>
-</button>
 
 <!-- BAR NAVIGASI BAWAH UNTUK SMARTPHONE (< 992px) -->
 <nav id="mobileBottomNav" class="mobile-bottom-nav d-none">
@@ -563,9 +563,13 @@
     <i class="bi bi-clock-history"></i>
     <span>Log Audit<br>&amp; Sejarah</span>
   </button>
+  <button id="mobileReportNavBtn" class="mobile-bottom-btn d-none" data-bs-toggle="modal" data-bs-target="#mobileReportModal">
+    <i class="bi bi-file-earmark-spreadsheet text-success"></i>
+    <span>Jana<br>Laporan</span>
+  </button>
 </nav>
 
-<!-- SKRIN LOG MASUK (TANPA LOGO DOF DI ATAS LOG MASUK & TANPA TEKS PENERANGAN PANJANG) -->
+<!-- SKRIN LOG MASUK -->
 <section id="loginSection" class="py-2 mb-5">
   <div class="login-wrapper-90">
     <div class="login-split-card">
@@ -623,28 +627,6 @@
             Kemaskini Sekarang
           </button>
           <button type="button" class="btn-close" aria-label="Tutup Notifikasi" onclick="dismissReminderBanner()" title="Tutup Sementara"></button>
-        </div>
-      </div>
-    </div>
-
-    <!-- KAD PENJANA LAPORAN RASMI (ADMIN SAHAJA) -->
-    <div class="mb-3 d-none" id="adminReportInlineCard">
-      <div class="pro-card px-3 py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div class="small fw-bold text-dark">
-          <i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Penjana Laporan Rasmi (Admin HQ)
-        </div>
-        <div class="d-flex align-items-center gap-2 flex-wrap">
-          <select id="repTahun" class="form-select form-select-sm" style="width: auto;">
-            <option value="2026">Tahun 2026</option>
-            <option value="2027">Tahun 2027</option>
-            <option value="SEMUA">Semua Tahun</option>
-          </select>
-          <select id="repProjek" class="form-select form-select-sm" style="width: auto;">
-            <option value="SEMUA">Semua Projek</option>
-          </select>
-          <button class="btn btn-sm btn-success fw-semibold" onclick="janaLaporanExcel()">
-            <i class="bi bi-plus-lg me-1"></i> Jana Tab
-          </button>
         </div>
       </div>
     </div>
@@ -1115,6 +1097,39 @@
   </div>
 </main>
 
+<!-- MODAL PENJANA LAPORAN RASMI UNTUK PAPARAN SMARTPHONE (ADMIN SAHAJA) -->
+<div class="modal fade" id="mobileReportModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+      <div class="modal-header border-bottom px-4 py-3">
+        <h5 class="modal-title fw-bold mb-0">
+          <i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Penjana Laporan Rasmi
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-secondary">TAHUN</label>
+          <select id="mobRepTahun" class="form-select" onchange="document.getElementById('repTahun').value = this.value">
+            <option value="2026">Tahun 2026</option>
+            <option value="2027">Tahun 2027</option>
+            <option value="SEMUA">Semua Tahun</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="form-label small fw-bold text-secondary">PROJEK</label>
+          <select id="mobRepProjek" class="form-select" onchange="document.getElementById('repProjek').value = this.value">
+            <option value="SEMUA">Semua Projek</option>
+          </select>
+        </div>
+        <button class="btn btn-success fw-semibold w-100 py-2" data-bs-dismiss="modal" onclick="janaLaporanExcel()">
+          <i class="bi bi-plus-lg me-1"></i> Jana Tab Laporan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL KEMASKINI -->
 <div class="modal fade" id="editModal" tabindex="-1">
   <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -1211,7 +1226,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby835NpW09kPfg1_rtrT7A9thI0MS-uTwRmzvW_GKTMdEbWfWBVuTgL_JQbs3rwt8Kd/exec';
+  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyac6hiQ159uD6fk736G2N-A_7hRGRuNt-kACSjgdzpsRoCpk8lf2o9o6N3dJk8wVF/exec';
 
   let loginNegeri = '';
   let loginKodAkses = '';
@@ -1279,10 +1294,9 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Hide / Unhide Navigasi Sisi Kiri untuk Paparan Komputer
+  // Hide / Unhide Menu Navigasi Sisi Kiri untuk Paparan Komputer
   function toggleDesktopSidebar(forceState) {
     const sidebar = document.getElementById('desktopSidebar');
-    const reopenTab = document.getElementById('sidebarReopenTab');
     if (typeof forceState === 'boolean') {
       isDesktopSidebarOpen = forceState;
     } else {
@@ -1291,11 +1305,9 @@
 
     if (isDesktopSidebarOpen) {
       sidebar.classList.remove('is-hidden');
-      reopenTab.classList.add('d-none');
       document.body.classList.add('has-sidebar-open');
     } else {
       sidebar.classList.add('is-hidden');
-      reopenTab.classList.remove('d-none');
       document.body.classList.remove('has-sidebar-open');
     }
   }
@@ -1396,7 +1408,7 @@
       loginKodAkses = kodAkses;
       isAdminUser = (res.role === 'ADMIN');
 
-      ['dashFilterProjek', 'listFilterProjek', 'repProjek'].forEach(id => {
+      ['dashFilterProjek', 'listFilterProjek', 'repProjek', 'mobRepProjek'].forEach(id => {
         const sel = document.getElementById(id);
         sel.innerHTML = '<option value="SEMUA">Semua Projek</option>';
         res.projects.forEach(p => {
@@ -1404,25 +1416,22 @@
         });
       });
 
-      const subEl = document.getElementById('headerSubtitle');
-      subEl.classList.remove('d-none');
-
       if (isAdminUser) {
-        document.getElementById('adminReportInlineCard').classList.remove('d-none');
+        document.getElementById('sidebarReportBox').classList.remove('d-none');
+        document.getElementById('mobileReportNavBtn').classList.remove('d-none');
         document.getElementById('dashFilterNegeri').classList.remove('d-none');
         document.getElementById('dashFilterProjek').classList.remove('d-none');
         document.getElementById('listNegeriFilterCol').classList.remove('d-none');
         document.getElementById('stateSummaryCard').classList.remove('d-none');
-        subEl.textContent = 'Akses Eksekutif: ADMIN (HQ)';
         document.getElementById('sidebarUserLabel').textContent = 'ADMIN (HQ)';
       } else {
-        document.getElementById('adminReportInlineCard').classList.add('d-none');
+        document.getElementById('sidebarReportBox').classList.add('d-none');
+        document.getElementById('mobileReportNavBtn').classList.add('d-none');
         document.getElementById('dashFilterNegeri').classList.add('d-none');
         document.getElementById('dashFilterProjek').classList.add('d-none');
         document.getElementById('listNegeriFilterCol').classList.add('d-none');
         document.getElementById('stateSummaryCard').classList.add('d-none');
         document.getElementById('kpiDiberiCol').classList.add('d-none');
-        subEl.textContent = `Pusat Tanggungjawab: ${loginNegeri}`;
         document.getElementById('sidebarUserLabel').textContent = loginNegeri;
       }
 
@@ -1437,7 +1446,7 @@
       document.getElementById('desktopSidebar').classList.remove('d-none');
       document.getElementById('mobileBottomNav').classList.remove('d-none');
       document.body.classList.add('logged-in-mobile');
-      toggleDesktopSidebar(false); // Mula dalam keadaan tersembunyi (hide) dan boleh unhide bila-bila masa
+      toggleDesktopSidebar(false);
 
       switchMainSection('tab-overview');
       await loadAllDashboardData(true);
@@ -2638,14 +2647,12 @@
     // Sembunyikan semula Navigasi Sisi & Bawah
     document.getElementById('desktopSidebarToggleBtn').classList.add('d-none');
     document.getElementById('desktopSidebar').classList.add('d-none');
-    document.getElementById('sidebarReopenTab').classList.add('d-none');
     document.getElementById('mobileBottomNav').classList.add('d-none');
+    document.getElementById('sidebarReportBox').classList.add('d-none');
+    document.getElementById('mobileReportNavBtn').classList.add('d-none');
     document.body.classList.remove('has-sidebar-open', 'logged-in-mobile');
 
     document.getElementById('loginSection').classList.remove('d-none');
-    const subEl = document.getElementById('headerSubtitle');
-    subEl.textContent = '';
-    subEl.classList.add('d-none');
   }
 
   function buildProgressBar(pct) {
