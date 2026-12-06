@@ -97,6 +97,11 @@
       border-color: #bfdbfe;
       font-weight: 700;
     }
+    .sidebar-nav-btn.is-kpkm.active {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
     .sidebar-nav-btn i {
       font-size: 1.05rem;
     }
@@ -150,7 +155,7 @@
         display: flex;
         justify-content: space-around;
         align-items: stretch;
-        padding: 4px 6px;
+        padding: 4px 4px;
       }
       .mobile-bottom-btn {
         flex: 1;
@@ -164,18 +169,22 @@
         gap: 2px;
         border-radius: 10px;
         padding: 4px 2px;
-        font-size: 0.65rem;
+        font-size: 0.61rem;
         font-weight: 600;
-        line-height: 1.15;
+        line-height: 1.12;
         text-align: center;
       }
       .mobile-bottom-btn i {
-        font-size: 1.15rem;
+        font-size: 1.12rem;
       }
       .mobile-bottom-btn.active {
         color: #1d4ed8;
         background: #eff6ff;
         font-weight: 700;
+      }
+      .mobile-bottom-btn.is-kpkm.active {
+        color: #6d28d9;
+        background: #f5f3ff;
       }
     }
 
@@ -242,6 +251,16 @@
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Sepanduk Header Khas AGRIMATCH (KPKM) */
+    .kpkm-header-banner {
+      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.16);
     }
 
     /* Kad KPI Dipadatkan Supaya Jimat Ruang */
@@ -458,7 +477,7 @@
   </div>
 </div>
 
-<!-- NAVBAR UTAMA (BERSIH TANPA TEKS PUSAT TANGGUNGJAWAB) -->
+<!-- NAVBAR UTAMA -->
 <header class="top-navbar">
   <div class="container-fluid px-3 px-lg-4">
     <div class="row align-items-center g-2">
@@ -496,7 +515,7 @@
   </div>
 </header>
 
-<!-- PANEL MENU NAVIGASI SISI KIRI (TANPA PERKATAAN 'NAVIGASI PORTAL' + PENJANA LAPORAN RASMI ADMIN) -->
+<!-- PANEL MENU NAVIGASI SISI KIRI -->
 <aside id="desktopSidebar" class="desktop-sidebar is-hidden d-none">
   <div class="d-flex justify-content-end align-items-center pb-2 mb-2 border-bottom">
     <button class="btn btn-sm btn-light border" onclick="toggleDesktopSidebar()" title="Sembunyikan Menu">
@@ -517,9 +536,17 @@
       <i class="bi bi-clock-history"></i>
       <span>Rekod Sejarah dan Log Audit</span>
     </button>
+
+    <hr class="my-1 border-secondary-subtle">
+
+    <!-- BUTTON KHAS AGRIMATCH (KPKM) DI MENU NAVIGASI -->
+    <button class="sidebar-nav-btn is-kpkm" data-nav-target="tab-agrimatch" onclick="switchMainSection('tab-agrimatch')">
+      <i class="bi bi-building-check text-purple" style="color:#6d28d9;"></i>
+      <span>AGRIMATCH (KPKM)</span>
+    </button>
   </div>
 
-  <!-- PENJANA LAPORAN RASMI DIPINDAHKAN KE DALAM MENU NAVIGASI (ADMIN SAHAJA) -->
+  <!-- PENJANA LAPORAN RASMI (ADMIN SAHAJA) -->
   <div id="sidebarReportBox" class="sidebar-report-box mt-4 d-none">
     <div class="small fw-bold text-dark mb-2">
       <i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Penjana Laporan Rasmi
@@ -535,7 +562,7 @@
     <div class="mb-2">
       <label class="form-label mb-1" style="font-size: 0.7rem; font-weight: 700; color: #64748b;">PROJEK</label>
       <select id="repProjek" class="form-select form-select-sm">
-        <option value="SEMUA">Semua Projek</option>
+        <option value="SEMUA">Semua Projek DOF</option>
       </select>
     </div>
     <button class="btn btn-sm btn-success fw-semibold w-100 mt-1" onclick="janaLaporanExcel()">
@@ -553,15 +580,19 @@
 <nav id="mobileBottomNav" class="mobile-bottom-nav d-none">
   <button class="mobile-bottom-btn active" data-nav-target="tab-overview" onclick="switchMainSection('tab-overview')">
     <i class="bi bi-grid-1x2"></i>
-    <span>Ringkasan<br>Eksekutif</span>
+    <span>Ringkasan<br>DOF</span>
   </button>
   <button class="mobile-bottom-btn" data-nav-target="tab-warrants" onclick="switchMainSection('tab-warrants')">
     <i class="bi bi-list-check"></i>
-    <span>Kemaskini<br>Waran</span>
+    <span>Waran<br>DOF</span>
+  </button>
+  <button class="mobile-bottom-btn is-kpkm" data-nav-target="tab-agrimatch" onclick="switchMainSection('tab-agrimatch')">
+    <i class="bi bi-building-check" style="color:#6d28d9;"></i>
+    <span>AGRIMATCH<br>(KPKM)</span>
   </button>
   <button class="mobile-bottom-btn" data-nav-target="tab-audit" onclick="switchMainSection('tab-audit')">
     <i class="bi bi-clock-history"></i>
-    <span>Log Audit<br>&amp; Sejarah</span>
+    <span>Log<br>Audit</span>
   </button>
   <button id="mobileReportNavBtn" class="mobile-bottom-btn d-none" data-bs-toggle="modal" data-bs-target="#mobileReportModal">
     <i class="bi bi-file-earmark-spreadsheet text-success"></i>
@@ -615,7 +646,7 @@
   <!-- DASHBOARD UTAMA -->
   <div id="dashboardSection" class="d-none">
 
-    <!-- SEPANDUK PERINGATAN BERDENYUT -->
+    <!-- SEPANDUK PERINGATAN BERDENYUT (PERUNTUKAN DOF) -->
     <div id="pulseReminderBox" class="pulse-reminder-banner d-none">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
@@ -635,14 +666,14 @@
     <div id="reportResultAlert" class="alert alert-success mb-3 py-2 small d-none"></div>
 
     <!-- ===================================================================
-         SEKSYEN 1: RINGKASAN EKSEKUTIF
+         SEKSYEN 1: RINGKASAN EKSEKUTIF (PERUNTUKAN DOF SAHAJA)
          =================================================================== -->
     <div id="sec-tab-overview" class="main-section-pane">
 
-      <!-- Bar Penapis Utama Dashboard (Termasuk Penapis Jenis Waran) -->
+      <!-- Bar Penapis Utama Dashboard -->
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <div class="small fw-bold text-secondary">
-          <i class="bi bi-funnel me-1"></i> Tapis Paparan Analisis:
+          <i class="bi bi-funnel me-1"></i> Tapis Paparan Analisis (Peruntukan DOF):
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
           <select id="dashFilterTahun" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 125px;" onchange="handleMainFilterChange()">
@@ -660,12 +691,12 @@
             <option value="SEMUA">Semua Negeri / HQ / IPP</option>
           </select>
           <select id="dashFilterProjek" class="form-select form-select-sm d-none" style="width: auto; min-width: 145px;" onchange="handleMainFilterChange()">
-            <option value="SEMUA">Semua Projek</option>
+            <option value="SEMUA">Semua Projek DOF</option>
           </select>
         </div>
       </div>
 
-      <!-- BARIS KAD KPI PADAT 1 BARIS -->
+      <!-- BARIS KAD KPI PADAT 1 BARIS (DOF SAHAJA) -->
       <div class="row g-2 mb-3">
         <div class="col-12 col-sm-6 col-md-4 col-xl d-none" id="kpiDiberiCol">
           <div class="stat-card">
@@ -784,13 +815,12 @@
 
       <!-- BARIS GRAF BAR (KIRI) + CARTA DONAT MINI PO / QT / WARAN SPEKS (KOD 91) / WARAN EFT (KOD 12) (KANAN) -->
       <div class="row g-3 mb-4">
-        <!-- Graf Bar Kewangan Mengikut Projek -->
         <div class="col-12 col-lg-8">
           <div class="pro-card p-3 h-100">
             <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
               <div>
                 <h6 class="fw-bold mb-0" id="chartTitle">Graf Bar Perbandingan Kewangan Mengikut Projek (Semua Tahun)</h6>
-                <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung</small>
+                <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung (DOF)</small>
               </div>
               <span class="badge bg-light text-secondary border" id="chartYearBadge">Semua Tahun</span>
             </div>
@@ -800,7 +830,6 @@
           </div>
         </div>
 
-        <!-- Carta Donat Mini + Ringkasan PO, QT, Waran SPEKS (Kod 91) dan Waran EFT (Kod 12) -->
         <div class="col-12 col-lg-4">
           <div class="pro-card p-3 h-100 d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-between align-items-center mb-1">
@@ -815,7 +844,6 @@
               <canvas id="warrantTypeDonutChart"></canvas>
             </div>
 
-            <!-- Ringkasan Kategori (Bilangan & Nilai) -->
             <div class="d-flex flex-column gap-1 mt-1">
               <div class="type-row-item">
                 <div class="d-flex align-items-center gap-2">
@@ -897,7 +925,7 @@
             <div class="mb-2">
               <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineProjekTitle">Prestasi Perbelanjaan Mengikut Projek (Semua Tahun)</h6>
               <select id="lineFilterProjek" class="form-select form-select-sm" onchange="renderAllLineCharts()">
-                <option value="SEMUA">Semua Projek</option>
+                <option value="SEMUA">Semua Projek DOF</option>
               </select>
             </div>
             <div style="height: 245px; width: 100%;">
@@ -1009,7 +1037,7 @@
     </div>
 
     <!-- ===================================================================
-         SEKSYEN 2: SENARAI DAN KEMASKINI WARAN
+         SEKSYEN 2: SENARAI DAN KEMASKINI WARAN (PERUNTUKAN DOF SAHAJA)
          =================================================================== -->
     <div id="sec-tab-warrants" class="main-section-pane d-none">
       <div class="pro-card p-3 mb-4">
@@ -1038,7 +1066,7 @@
           <div class="col-6 col-md-2">
             <label class="form-label small fw-bold text-secondary">Projek</label>
             <select id="listFilterProjek" class="form-select" onchange="renderWarrantCards()">
-              <option value="SEMUA">Semua Projek</option>
+              <option value="SEMUA">Semua Projek DOF</option>
             </select>
           </div>
           <div class="col-6 col-md-3" id="listNegeriFilterCol">
@@ -1094,6 +1122,155 @@
       </div>
     </div>
 
+    <!-- ===================================================================
+         SEKSYEN 4: AGRIMATCH (KPKM) — DIASINGKAN SEPENUHNYA DARIPADA DOF
+         =================================================================== -->
+    <div id="sec-tab-agrimatch" class="main-section-pane d-none">
+      <div class="kpkm-header-banner d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <span class="badge bg-white text-dark fw-bold mb-1">PERUNTUKAN KPKM</span>
+          <h5 class="fw-bold mb-0">Pengurusan Peruntukan AGRIMATCH (KPKM)</h5>
+          <div class="small text-white-50">Rekod di bawah paparan ini diasingkan daripada jumlah peruntukan pembangunan DOF.</div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <select id="agriFilterTahun" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 125px;" onchange="renderAgrimatchSection()">
+            <option value="SEMUA">Semua Tahun</option>
+          </select>
+          <select id="agriFilterJenis" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 165px;" onchange="renderAgrimatchSection()">
+            <option value="SEMUA">Semua Jenis Waran</option>
+            <option value="PO">PO</option>
+            <option value="QT">QT</option>
+            <option value="SPEKS">Waran SPEKS (Kod 91)</option>
+            <option value="EFT">Waran EFT (Kod 12)</option>
+            <option value="OTHER">Lain-lain</option>
+          </select>
+          <select id="agriFilterNegeri" class="form-select form-select-sm d-none" style="width: auto; min-width: 185px;" onchange="renderAgrimatchSection()">
+            <option value="SEMUA">Semua Negeri / HQ / IPP</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KAD KPI KHUSUS AGRIMATCH (KPKM) -->
+      <div class="row g-2 mb-3">
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">PERUNTUKAN AGRIMATCH</div>
+                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon" style="background:#f3e8ff; color:#6d28d9;"><i class="bi bi-bank"></i></div>
+              </div>
+              <div class="stat-amount" id="agriKpiPeruntukan">RM 0.00</div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-light text-secondary border" id="agriKpiBilWaran">0 rekod waran</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">STATUS WARAN</div>
+                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-clipboard2-check"></i></div>
+              </div>
+              <div class="d-flex align-items-baseline gap-1 flex-wrap mt-1">
+                <span class="stat-amount text-success" id="agriKpiSelesai">0</span>
+                <span style="font-size:0.64rem;" class="fw-bold text-success">Selesai</span>
+                <span class="text-muted mx-1">|</span>
+                <span class="stat-amount text-primary" id="agriKpiBelum">0</span>
+                <span style="font-size:0.64rem;" class="fw-bold text-primary">Belum</span>
+              </div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-success bg-opacity-10 text-success" id="agriKpiKadarSelesai">Siap: 0.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">PERBELANJAAN</div>
+                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-cash-stack"></i></div>
+              </div>
+              <div class="stat-amount text-primary" id="agriKpiBelanja">RM 0.00</div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-primary bg-opacity-10 text-primary" id="agriKpiPrestasi">Prestasi: 0.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">TANGGUNG SEMASA</div>
+                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning-emphasis"><i class="bi bi-hourglass-split"></i></div>
+              </div>
+              <div class="stat-amount" style="color:#b45309;" id="agriKpiTanggung">RM 0.00</div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-warning bg-opacity-10 text-warning-emphasis" id="agriKpiKomitmen">Komitmen: 0.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-xl">
+          <div class="stat-card">
+            <div>
+              <div class="d-flex justify-content-between align-items-start gap-1">
+                <div>
+                  <div class="stat-label">BAKI WARAN</div>
+                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
+                </div>
+                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check2-circle"></i></div>
+              </div>
+              <div class="stat-amount text-success" id="agriKpiBaki">RM 0.00</div>
+            </div>
+            <div class="mt-1">
+              <span class="stat-pill bg-light text-secondary border">Baki Selepas LO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carian & Penapis Status AGRIMATCH -->
+      <div class="pro-card p-3 mb-3">
+        <div class="row g-2 align-items-end">
+          <div class="col-12 col-md-8">
+            <label class="form-label small fw-bold text-secondary">Carian Waran AGRIMATCH</label>
+            <input type="text" id="agriSearchInput" class="form-control" placeholder="No. Waran / Tajuk AGRIMATCH..." oninput="renderAgrimatchSection()">
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label small fw-bold text-secondary">Status Waran</label>
+            <select id="agriFilterStatus" class="form-select" onchange="renderAgrimatchSection()">
+              <option value="SEMUA">Semua Status</option>
+              <option value="BELUM_SELESAI">Belum Selesai</option>
+              <option value="SELESAI">Selesai</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Senarai Kad Waran AGRIMATCH -->
+      <div id="agrimatchWarrantList"></div>
+    </div>
+
   </div>
 </main>
 
@@ -1119,7 +1296,7 @@
         <div class="mb-4">
           <label class="form-label small fw-bold text-secondary">PROJEK</label>
           <select id="mobRepProjek" class="form-select" onchange="document.getElementById('repProjek').value = this.value">
-            <option value="SEMUA">Semua Projek</option>
+            <option value="SEMUA">Semua Projek DOF</option>
           </select>
         </div>
         <button class="btn btn-success fw-semibold w-100 py-2" data-bs-dismiss="modal" onclick="janaLaporanExcel()">
@@ -1214,7 +1391,7 @@
     <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
       <div class="modal-header border-bottom px-4 py-3">
         <div>
-          <h5 class="modal-title fw-bold mb-0"><i class="bi bi-bell-fill text-danger me-2"></i>Status Kepatuhan Kemaskini Mingguan</h5>
+          <h5 class="modal-title fw-bold mb-0"><i class="bi bi-bell-fill text-danger me-2"></i>Status Kepatuhan Kemaskini Mingguan (DOF)</h5>
           <small class="text-secondary">Pemantauan kemaskini dalam tempoh 7 hari terakhir (tarikh automatik sistem)</small>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -1227,16 +1404,19 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby835NpW09kPfg1_rtrT7A9thI0MS-uTwRmzvW_GKTMdEbWfWBVuTgL_JQbs3rwt8Kd/exec';
+  const AGRIMATCH_PROJECT_NAME = 'AGRIMATCH';
 
   let loginNegeri = '';
   let loginKodAkses = '';
   let isAdminUser = false;
   let isDesktopSidebarOpen = false;
   let allocatedBudgetsMap = {};
-  let allRecords = [];
+  let dofRecords = [];       // Rekod projek-projek DOF sahaja
+  let agrimatchRecords = []; // Rekod projek AGRIMATCH (KPKM) sahaja
   let allAuditLogs = [];
   let complianceList = [];
   let filteredWarrants = [];
+  let filteredAgrimatchWarrants = [];
   let editModal, historyModal, barChartInstance, typeDonutInstance;
   let lineChartNegeriInst, lineChartProjekInst, lineChartWaranInst;
 
@@ -1408,12 +1588,27 @@
       loginKodAkses = kodAkses;
       isAdminUser = (res.role === 'ADMIN');
 
-      ['dashFilterProjek', 'listFilterProjek', 'repProjek', 'mobRepProjek'].forEach(id => {
+      // Asingkan projek DOF daripada AGRIMATCH untuk dropdown penapis DOF
+      const dofProjects = (res.projects || []).filter(p => p.trim().toUpperCase() !== AGRIMATCH_PROJECT_NAME);
+      const hasAgrimatchTab = (res.projects || []).some(p => p.trim().toUpperCase() === AGRIMATCH_PROJECT_NAME);
+
+      ['dashFilterProjek', 'listFilterProjek'].forEach(id => {
         const sel = document.getElementById(id);
-        sel.innerHTML = '<option value="SEMUA">Semua Projek</option>';
-        res.projects.forEach(p => {
+        sel.innerHTML = '<option value="SEMUA">Semua Projek DOF</option>';
+        dofProjects.forEach(p => {
           sel.innerHTML += `<option value="${p.toUpperCase()}">${p.toUpperCase()}</option>`;
         });
+      });
+
+      ['repProjek', 'mobRepProjek'].forEach(id => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = '<option value="SEMUA">Semua Projek DOF</option>';
+        dofProjects.forEach(p => {
+          sel.innerHTML += `<option value="${p.toUpperCase()}">${p.toUpperCase()}</option>`;
+        });
+        if (hasAgrimatchTab) {
+          sel.innerHTML += `<option value="${AGRIMATCH_PROJECT_NAME}">AGRIMATCH (KPKM)</option>`;
+        }
       });
 
       if (isAdminUser) {
@@ -1422,6 +1617,7 @@
         document.getElementById('dashFilterNegeri').classList.remove('d-none');
         document.getElementById('dashFilterProjek').classList.remove('d-none');
         document.getElementById('listNegeriFilterCol').classList.remove('d-none');
+        document.getElementById('agriFilterNegeri').classList.remove('d-none');
         document.getElementById('stateSummaryCard').classList.remove('d-none');
         document.getElementById('sidebarUserLabel').textContent = 'ADMIN (HQ)';
       } else {
@@ -1430,6 +1626,7 @@
         document.getElementById('dashFilterNegeri').classList.add('d-none');
         document.getElementById('dashFilterProjek').classList.add('d-none');
         document.getElementById('listNegeriFilterCol').classList.add('d-none');
+        document.getElementById('agriFilterNegeri').classList.add('d-none');
         document.getElementById('stateSummaryCard').classList.add('d-none');
         document.getElementById('kpiDiberiCol').classList.add('d-none');
         document.getElementById('sidebarUserLabel').textContent = loginNegeri;
@@ -1469,37 +1666,70 @@
         return;
       }
 
-      allocatedBudgetsMap = res.allocatedMap || {};
-      allRecords = res.records;
+      // Kecualikan AGRIMATCH daripada peta Peruntukan Diberi DOF
+      const rawAllocMap = res.allocatedMap || {};
+      allocatedBudgetsMap = {};
+      Object.keys(rawAllocMap).forEach(k => {
+        if (k.trim().toUpperCase() !== AGRIMATCH_PROJECT_NAME) {
+          allocatedBudgetsMap[k] = rawAllocMap[k];
+        }
+      });
+
+      // Pisahkan rekod kepada DOF dan AGRIMATCH (KPKM)
+      const allFetched = res.records || [];
+      dofRecords = allFetched.filter(r => (r.project || '').trim().toUpperCase() !== AGRIMATCH_PROJECT_NAME);
+      agrimatchRecords = allFetched.filter(r => (r.project || '').trim().toUpperCase() === AGRIMATCH_PROJECT_NAME);
+
       allAuditLogs = res.auditLogs || [];
       complianceList = res.complianceList || [];
 
-      const uniqueYears = [...new Set(allRecords.map(r => r.tahun).filter(Boolean))].sort();
+      // Dropdown Tahun & Negeri untuk DOF
+      const uniqueDofYears = [...new Set(dofRecords.map(r => r.tahun).filter(Boolean))].sort();
       ['dashFilterTahun', 'listFilterTahun'].forEach(id => {
         const sel = document.getElementById(id);
         const cur = sel.value;
         sel.innerHTML = '<option value="SEMUA">Semua Tahun</option>';
-        uniqueYears.forEach(yr => {
+        uniqueDofYears.forEach(yr => {
           sel.innerHTML += `<option value="${yr}">Tahun ${yr}</option>`;
         });
-        if (uniqueYears.includes(cur)) sel.value = cur;
+        if (uniqueDofYears.includes(cur)) sel.value = cur;
       });
 
-      const uniqueStates = [...new Set(allRecords.map(r => r.negeri))].sort();
+      const uniqueDofStates = [...new Set(dofRecords.map(r => r.negeri))].sort();
       ['dashFilterNegeri', 'listFilterNegeri'].forEach(id => {
         const sel = document.getElementById(id);
         const currentVal = sel.value;
         sel.innerHTML = '<option value="SEMUA">Semua Negeri / HQ / IPP</option>';
-        uniqueStates.forEach(st => {
+        uniqueDofStates.forEach(st => {
           sel.innerHTML += `<option value="${st}">${st}</option>`;
         });
-        if (uniqueStates.includes(currentVal)) sel.value = currentVal;
+        if (uniqueDofStates.includes(currentVal)) sel.value = currentVal;
       });
+
+      // Dropdown Tahun & Negeri untuk AGRIMATCH (KPKM)
+      const uniqueAgriYears = [...new Set(agrimatchRecords.map(r => r.tahun).filter(Boolean))].sort();
+      const agriYearSel = document.getElementById('agriFilterTahun');
+      const curAgriYr = agriYearSel.value;
+      agriYearSel.innerHTML = '<option value="SEMUA">Semua Tahun</option>';
+      uniqueAgriYears.forEach(yr => {
+        agriYearSel.innerHTML += `<option value="${yr}">Tahun ${yr}</option>`;
+      });
+      if (uniqueAgriYears.includes(curAgriYr)) agriYearSel.value = curAgriYr;
+
+      const uniqueAgriStates = [...new Set(agrimatchRecords.map(r => r.negeri))].sort();
+      const agriNegSel = document.getElementById('agriFilterNegeri');
+      const curAgriNeg = agriNegSel.value;
+      agriNegSel.innerHTML = '<option value="SEMUA">Semua Negeri / HQ / IPP</option>';
+      uniqueAgriStates.forEach(st => {
+        agriNegSel.innerHTML += `<option value="${st}">${st}</option>`;
+      });
+      if (uniqueAgriStates.includes(curAgriNeg)) agriNegSel.value = curAgriNeg;
 
       setupNotificationsAndBanner();
       syncLineChartDropdowns();
       renderDashboard();
       renderWarrantCards();
+      renderAgrimatchSection();
       renderAuditTable();
     } catch (err) {
       showLoader(false);
@@ -1513,7 +1743,7 @@
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
     const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
 
-    const scopedRecords = allRecords.filter(r => {
+    const scopedRecords = dofRecords.filter(r => {
       const mT = (fTahun === 'SEMUA' || r.tahun === fTahun);
       const mJ = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
       const mN = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
@@ -1537,7 +1767,7 @@
     const lineProjSel = document.getElementById('lineFilterProjek');
     const prevProj = lineProjSel.value;
     const availProjs = [...new Set(scopedRecords.map(r => r.project))].sort();
-    lineProjSel.innerHTML = fProjek === 'SEMUA' ? '<option value="SEMUA">Semua Projek</option>' : '';
+    lineProjSel.innerHTML = fProjek === 'SEMUA' ? '<option value="SEMUA">Semua Projek DOF</option>' : '';
     availProjs.forEach(pr => {
       lineProjSel.innerHTML += `<option value="${pr}">${pr}</option>`;
     });
@@ -1578,7 +1808,7 @@
     if (isAdminUser) {
       if (nonCompliant.length > 0) {
         banner.classList.remove('d-none');
-        bannerText.innerHTML = `PERHATIAN ADMIN: Terdapat <strong>${nonCompliant.length} pusat tanggungjawab</strong> belum mengemaskini laporan minggu semasa (${nonCompliant.map(x => x.negeri).join(', ')}).`;
+        bannerText.innerHTML = `PERHATIAN ADMIN: Terdapat <strong>${nonCompliant.length} pusat tanggungjawab</strong> belum mengemaskini laporan DOF minggu semasa (${nonCompliant.map(x => x.negeri).join(', ')}).`;
       } else {
         banner.classList.add('d-none');
       }
@@ -1586,7 +1816,7 @@
       const myInfo = complianceList.find(c => c.negeri === loginNegeri);
       if (myInfo && myInfo.overdueActiveCount > 0) {
         banner.classList.remove('d-none');
-        bannerText.innerHTML = `PERINGATAN MINGGUAN: ${loginNegeri} mempunyai <strong>${myInfo.overdueActiveCount} waran belum selesai</strong> yang belum dikemaskini minggu ini. Sila kemaskini selewat-lewatnya pada hari Jumaat.`;
+        bannerText.innerHTML = `PERINGATAN MINGGUAN: ${loginNegeri} mempunyai <strong>${myInfo.overdueActiveCount} waran DOF belum selesai</strong> yang belum dikemaskini minggu ini. Sila kemaskini selewat-lewatnya pada hari Jumaat.`;
       } else {
         banner.classList.add('d-none');
       }
@@ -1700,7 +1930,7 @@
     document.getElementById('badgeTahunWarrant').textContent = badgeGabungan;
     document.getElementById('stateBreakdownTitle').textContent = `Perbandingan Prestasi Semua Negeri / HQ / IPP (${badgeGabungan})`;
 
-    const data = allRecords.filter(r => {
+    const data = dofRecords.filter(r => {
       const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
       const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
       const matchNegeri = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
@@ -1711,7 +1941,6 @@
     let totPeruntukan = 0, totBelanja = 0, totTanggung = 0, totBaki = 0;
     let countSelesai = 0, countBelumSelesai = 0;
 
-    // Pengiraan kategori: PO, QT, Waran SPEKS (Kod 91), Waran EFT (Kod 12), dan Lain-lain
     const typeStats = {
       PO: { count: 0, peruntukan: 0, belanja: 0 },
       QT: { count: 0, peruntukan: 0, belanja: 0 },
@@ -1734,7 +1963,6 @@
       typeStats[cat].belanja += r.belanja;
     });
 
-    // Kemas kini ringkasan teks & carta donat
     document.getElementById('typePoCount').textContent = `(${typeStats.PO.count})`;
     document.getElementById('typePoVal').textContent = formatRM(typeStats.PO.peruntukan);
     document.getElementById('typePoBelanja').textContent = `Belanja: ${formatRM(typeStats.PO.belanja)}`;
@@ -2156,7 +2384,7 @@
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
     const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
 
-    const matchingRecords = allRecords.filter(r => {
+    const matchingRecords = dofRecords.filter(r => {
       if (fTahun !== 'SEMUA' && r.tahun !== fTahun) return false;
       if (fJenis !== 'SEMUA' && getWarrantCategory(r.noWaran) !== fJenis) return false;
       if (fNegeri !== 'SEMUA' && r.negeri !== fNegeri) return false;
@@ -2334,6 +2562,83 @@
     return isNaN(n) ? 0 : n;
   }
 
+  // Pembina HTML Kad Waran (Digunakan untuk DOF dan AGRIMATCH)
+  function buildWarrantCardHtml(w, idx, sourceType) {
+    const isDone = (w.kategoriStatus === 'SELESAI');
+    const badgeStatus = isDone
+      ? '<span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Selesai</span>'
+      : '<span class="badge bg-primary bg-opacity-10 text-primary">Belum Selesai</span>';
+    const cardClass = isDone ? 'is-completed' : '';
+    const catLabel = getWarrantCategoryLabel(getWarrantCategory(w.noWaran));
+    const projBadgeClass = (sourceType === 'AGRIMATCH') ? 'badge text-white' : 'badge bg-primary';
+    const projBadgeStyle = (sourceType === 'AGRIMATCH') ? 'style="background:#6d28d9;"' : '';
+
+    return `
+      <div class="warrant-item ${cardClass}">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+          <div>
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+              <span class="badge bg-secondary">Tahun ${w.tahun}</span>
+              <span class="${projBadgeClass}" ${projBadgeStyle}>${w.project}</span>
+              <span class="badge bg-light text-dark border">${w.negeri}</span>
+              <span class="badge bg-info bg-opacity-10 text-dark border">${catLabel}</span>
+              <span class="small text-secondary font-monospace">${w.noWaran || ''}</span>
+              ${badgeStatus}
+            </div>
+            <h6 class="fw-bold text-dark mb-0 mt-1" style="font-size: 1rem;">${w.tajukWaran || w.tajukProjek}</h6>
+            <div class="small text-secondary">${w.tajukProjek}</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-light border fw-semibold" onclick="openHistory('${w.noWaran}', '${w.project}')">
+              <i class="bi bi-clock-history me-1"></i> Sejarah
+            </button>
+            <button class="btn btn-sm btn-outline-primary fw-semibold px-3" onclick="openEdit(${idx}, '${sourceType}')">
+              <i class="bi bi-pencil-square me-1"></i> Kemaskini
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-6 col-md-2">
+            <div class="financial-box">
+              <div class="fin-label">Peruntukan</div>
+              <div class="fin-num text-dark">${formatRM(w.peruntukan)}</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <div class="financial-box">
+              <div class="fin-label">Perbelanjaan</div>
+              <div class="fin-num text-primary">${formatRM(w.belanja)}</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <div class="financial-box">
+              <div class="fin-label">Tanggung</div>
+              <div class="fin-num" style="color:#b45309;">${formatRM(w.tanggung)}</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="financial-box">
+              <div class="fin-label">Baki [Terima - (Belanja+Tanggung)]</div>
+              <div class="fin-num text-success">${formatRM(w.bakiSebenar)}</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="financial-box">
+              <div class="fin-label">Prestasi Perbelanjaan</div>
+              <div class="mt-1">${buildProgressBar(w.prestasiPct)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small text-secondary border-top pt-2">
+          <div><i class="bi bi-chat-left-text me-1"></i><strong class="text-dark">Catatan:</strong> ${w.catatan || '<em>Tiada catatan</em>'}</div>
+          <div class="font-monospace" style="font-size:0.76rem;"><i class="bi bi-clock me-1"></i>Kemaskini Terakhir: ${w.tarikhKemaskini || '-'}</div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderWarrantCards() {
     const searchQuery = (document.getElementById('listSearchInput').value || '').toLowerCase().trim();
     const fTahun = document.getElementById('listFilterTahun').value;
@@ -2342,7 +2647,7 @@
     const fNegeri = isAdminUser ? document.getElementById('listFilterNegeri').value : 'SEMUA';
     const fStatus = document.getElementById('listFilterStatus').value;
 
-    filteredWarrants = allRecords.filter(r => {
+    filteredWarrants = dofRecords.filter(r => {
       const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
       const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
       const matchProjek = (fProjek === 'SEMUA' || r.project === fProjek);
@@ -2357,83 +2662,70 @@
 
     const container = document.getElementById('warrantList');
     if (filteredWarrants.length === 0) {
-      container.innerHTML = `<div class="pro-card p-4 text-center text-secondary">Tiada rekod waran ditemui bagi tapisan ini.</div>`;
+      container.innerHTML = `<div class="pro-card p-4 text-center text-secondary">Tiada rekod waran DOF ditemui bagi tapisan ini.</div>`;
       return;
     }
 
-    container.innerHTML = filteredWarrants.map((w, idx) => {
-      const isDone = (w.kategoriStatus === 'SELESAI');
-      const badgeStatus = isDone
-        ? '<span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Selesai</span>'
-        : '<span class="badge bg-primary bg-opacity-10 text-primary">Belum Selesai</span>';
-      const cardClass = isDone ? 'is-completed' : '';
-      const catLabel = getWarrantCategoryLabel(getWarrantCategory(w.noWaran));
+    container.innerHTML = filteredWarrants.map((w, idx) => buildWarrantCardHtml(w, idx, 'DOF')).join('');
+  }
 
-      return `
-        <div class="warrant-item ${cardClass}">
-          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-            <div>
-              <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-                <span class="badge bg-secondary">Tahun ${w.tahun}</span>
-                <span class="badge bg-primary">${w.project}</span>
-                <span class="badge bg-light text-dark border">${w.negeri}</span>
-                <span class="badge bg-info bg-opacity-10 text-dark border">${catLabel}</span>
-                <span class="small text-secondary font-monospace">${w.noWaran || ''}</span>
-                ${badgeStatus}
-              </div>
-              <h6 class="fw-bold text-dark mb-0 mt-1" style="font-size: 1rem;">${w.tajukWaran || w.tajukProjek}</h6>
-              <div class="small text-secondary">${w.tajukProjek}</div>
-            </div>
-            <div class="d-flex gap-2">
-              <button class="btn btn-sm btn-light border fw-semibold" onclick="openHistory('${w.noWaran}', '${w.project}')">
-                <i class="bi bi-clock-history me-1"></i> Sejarah
-              </button>
-              <button class="btn btn-sm btn-outline-primary fw-semibold px-3" onclick="openEdit(${idx})">
-                <i class="bi bi-pencil-square me-1"></i> Kemaskini
-              </button>
-            </div>
-          </div>
+  // Paparan Khas AGRIMATCH (KPKM)
+  function renderAgrimatchSection() {
+    const fTahun = document.getElementById('agriFilterTahun').value;
+    const fJenis = document.getElementById('agriFilterJenis').value;
+    const fNegeri = isAdminUser ? document.getElementById('agriFilterNegeri').value : 'SEMUA';
+    const fStatus = document.getElementById('agriFilterStatus').value;
+    const searchQuery = (document.getElementById('agriSearchInput').value || '').toLowerCase().trim();
 
-          <div class="row g-2 mb-3">
-            <div class="col-6 col-md-2">
-              <div class="financial-box">
-                <div class="fin-label">Peruntukan</div>
-                <div class="fin-num text-dark">${formatRM(w.peruntukan)}</div>
-              </div>
-            </div>
-            <div class="col-6 col-md-2">
-              <div class="financial-box">
-                <div class="fin-label">Perbelanjaan</div>
-                <div class="fin-num text-primary">${formatRM(w.belanja)}</div>
-              </div>
-            </div>
-            <div class="col-6 col-md-2">
-              <div class="financial-box">
-                <div class="fin-label">Tanggung</div>
-                <div class="fin-num" style="color:#b45309;">${formatRM(w.tanggung)}</div>
-              </div>
-            </div>
-            <div class="col-6 col-md-3">
-              <div class="financial-box">
-                <div class="fin-label">Baki [Terima - (Belanja+Tanggung)]</div>
-                <div class="fin-num text-success">${formatRM(w.bakiSebenar)}</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="financial-box">
-                <div class="fin-label">Prestasi Perbelanjaan</div>
-                <div class="mt-1">${buildProgressBar(w.prestasiPct)}</div>
-              </div>
-            </div>
-          </div>
+    const labelTahun = (fTahun === 'SEMUA') ? 'Semua Tahun' : `Tahun ${fTahun}`;
+    document.querySelectorAll('.agri-year-badge').forEach(el => {
+      el.textContent = labelTahun;
+    });
 
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small text-secondary border-top pt-2">
-            <div><i class="bi bi-chat-left-text me-1"></i><strong class="text-dark">Catatan:</strong> ${w.catatan || '<em>Tiada catatan</em>'}</div>
-            <div class="font-monospace" style="font-size:0.76rem;"><i class="bi bi-clock me-1"></i>Kemaskini Terakhir: ${w.tarikhKemaskini || '-'}</div>
-          </div>
-        </div>
-      `;
-    }).join('');
+    filteredAgrimatchWarrants = agrimatchRecords.filter(r => {
+      const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
+      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
+      const matchNegeri = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
+      const matchStatus = (fStatus === 'SEMUA' || r.kategoriStatus === fStatus);
+      const matchSearch = !searchQuery ||
+        (r.noWaran || '').toLowerCase().includes(searchQuery) ||
+        (r.tajukWaran || '').toLowerCase().includes(searchQuery) ||
+        (r.tajukProjek || '').toLowerCase().includes(searchQuery);
+      return matchTahun && matchJenis && matchNegeri && matchStatus && matchSearch;
+    });
+
+    let totP = 0, totB = 0, totT = 0, totBaki = 0, cSelesai = 0, cBelum = 0;
+    filteredAgrimatchWarrants.forEach(r => {
+      totP += r.peruntukan;
+      totB += r.belanja;
+      totT += r.tanggung;
+      totBaki += r.bakiSebenar;
+      if (r.kategoriStatus === 'SELESAI') cSelesai++;
+      else cBelum++;
+    });
+
+    const pctB = totP > 0 ? (totB / totP) * 100 : 0;
+    const pctKom = totP > 0 ? ((totB + totT) / totP) * 100 : 0;
+    const pctSiap = filteredAgrimatchWarrants.length > 0 ? (cSelesai / filteredAgrimatchWarrants.length) * 100 : 0;
+
+    document.getElementById('agriKpiPeruntukan').textContent = formatRM(totP);
+    document.getElementById('agriKpiBilWaran').textContent = `${filteredAgrimatchWarrants.length} rekod waran`;
+    document.getElementById('agriKpiSelesai').textContent = cSelesai;
+    document.getElementById('agriKpiBelum').textContent = cBelum;
+    document.getElementById('agriKpiKadarSelesai').textContent = `Siap: ${pctSiap.toFixed(1)}%`;
+    document.getElementById('agriKpiBelanja').textContent = formatRM(totB);
+    document.getElementById('agriKpiPrestasi').textContent = `Prestasi: ${pctB.toFixed(1)}%`;
+    document.getElementById('agriKpiTanggung').textContent = formatRM(totT);
+    document.getElementById('agriKpiKomitmen').textContent = `Komitmen: ${pctKom.toFixed(1)}%`;
+    document.getElementById('agriKpiBaki').textContent = formatRM(totBaki);
+
+    const container = document.getElementById('agrimatchWarrantList');
+    if (filteredAgrimatchWarrants.length === 0) {
+      container.innerHTML = `<div class="pro-card p-4 text-center text-secondary">Tiada rekod waran AGRIMATCH (KPKM) ditemui bagi PTJ / tapisan ini.</div>`;
+      return;
+    }
+
+    container.innerHTML = filteredAgrimatchWarrants.map((w, idx) => buildWarrantCardHtml(w, idx, 'AGRIMATCH')).join('');
   }
 
   async function janaLaporanExcel() {
@@ -2529,8 +2821,8 @@
     historyModal.show();
   }
 
-  function openEdit(idx) {
-    const w = filteredWarrants[idx];
+  function openEdit(idx, sourceType = 'DOF') {
+    const w = (sourceType === 'AGRIMATCH') ? filteredAgrimatchWarrants[idx] : filteredWarrants[idx];
     document.getElementById('editProjectName').value = w.project;
     document.getElementById('editRowIndex').value = w.rowIndex;
     document.getElementById('editNoWaran').value = w.noWaran;
@@ -2632,7 +2924,8 @@
     loginKodAkses = '';
     isAdminUser = false;
     allocatedBudgetsMap = {};
-    allRecords = [];
+    dofRecords = [];
+    agrimatchRecords = [];
     allAuditLogs = [];
     complianceList = [];
     document.getElementById('kodAksesInput').value = '';
@@ -2644,7 +2937,6 @@
     document.getElementById('kpiDiberiCol').classList.add('d-none');
     document.getElementById('stateSummaryCard').classList.add('d-none');
 
-    // Sembunyikan semula Navigasi Sisi & Bawah
     document.getElementById('desktopSidebarToggleBtn').classList.add('d-none');
     document.getElementById('desktopSidebar').classList.add('d-none');
     document.getElementById('mobileBottomNav').classList.add('d-none');
