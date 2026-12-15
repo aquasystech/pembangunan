@@ -1229,7 +1229,7 @@
           </div>
           <div class="col-md-6">
             <label class="form-label small fw-bold text-secondary">No. EFT/ Bank Draft/ Cek/ TT (Rujuk Baucer/ Arahan Pembayaran)</label>
-            <input type="text" id="procNoBaucar" class="form-control fw-semibold" placeholder="Contoh: BV-2026-0088" oninput="previewProcurementStatus()">
+            <input type="text" id="procNoBaucar" class="form-control fw-semibold" placeholder="Contoh: 202611261784937647" oninput="previewProcurementStatus()">
           </div>
         </div>
 
@@ -2708,9 +2708,9 @@
     }
 
     if (noBaucar !== '') {
-      hint.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Status Perolehan akan direkodkan secara automatik sebagai <strong>SELESAI</strong> kerana No. Baucar Bayaran telah diisi.</span>`;
+      hint.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Status Perolehan akan direkodkan secara automatik sebagai <strong>SELESAI</strong> kerana No. EFT telah diisi.</span>`;
     } else {
-      hint.innerHTML = `<span class="text-primary">Status Perolehan akan direkodkan sebagai <strong>DALAM PROSES (BELUM SELESAI)</strong> sehingga No. Baucar Bayaran diisi.</span>`;
+      hint.innerHTML = `<span class="text-primary">Status Perolehan akan direkodkan sebagai <strong>DALAM PROSES (BELUM SELESAI)</strong> sehingga No. EFT diisi.</span>`;
     }
   }
 
