@@ -32,13 +32,16 @@
     .top-navbar {
       background: linear-gradient(135deg, #1e3a8a 0%, #3b286d 52%, #991b1b 100%);
       color: #ffffff;
+      width: 100%;
+      left: 0;
+      right: 0;
       padding: 0.85rem 0;
       border-bottom: 1px solid rgba(255,255,255,0.14);
       margin-bottom: 1.25rem;
       box-shadow: 0 4px 14px rgba(30, 58, 138, 0.18);
       position: sticky;
       top: 0;
-      z-index: 1030;
+      z-index: 1050;
     }
 
     .dof-logo-nav {
@@ -58,14 +61,15 @@
       left: 0;
       bottom: 0;
       width: var(--sidebar-width);
-      background: #ffffff;
-      border-right: 1px solid var(--border-subtle);
-      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.06);
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.22);
       z-index: 1040;
       padding: 5.3rem 0.9rem 1rem 0.9rem;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
+      color: #e2e8f0;
     }
 
     .sidebar-nav-btn {
@@ -78,30 +82,38 @@
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
-      color: #475569;
+      color: #cbd5e1;
       font-weight: 600;
       font-size: 0.85rem;
       transition: all 0.18s ease;
     }
     .sidebar-nav-btn:hover {
-      background: #f1f5f9;
-      color: #0f172a;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
     }
     .sidebar-nav-btn.active {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border-color: #bfdbfe;
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #60a5fa;
       font-weight: 700;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
     }
     .sidebar-nav-btn i {
       font-size: 1.05rem;
     }
 
     .sidebar-report-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 12px;
       padding: 0.85rem;
+      color: #f8fafc;
+    }
+    .sidebar-report-box .text-dark {
+      color: #ffffff !important;
+    }
+    .sidebar-report-box .form-label {
+      color: #cbd5e1 !important;
     }
 
     @media (min-width: 992px) {
@@ -562,8 +574,8 @@
     </button>
   </div>
 
-  <div class="mt-auto pt-3 border-top small text-secondary">
-    <div class="fw-bold text-dark" id="sidebarUserLabel">-</div>
+  <div class="mt-auto pt-3 border-top border-secondary small text-light opacity-75">
+    <div class="fw-bold text-white" id="sidebarUserLabel">-</div>
     <div style="font-size:0.72rem;">Bahagian Akuakultur (DOF)</div>
   </div>
 </aside>
