@@ -97,11 +97,6 @@
       border-color: #bfdbfe;
       font-weight: 700;
     }
-    .sidebar-nav-btn.is-kpkm.active {
-      background: #f5f3ff;
-      color: #6d28d9;
-      border-color: #ddd6fe;
-    }
     .sidebar-nav-btn i {
       font-size: 1.05rem;
     }
@@ -113,7 +108,6 @@
       padding: 0.85rem;
     }
 
-    /* Pelarasan Ruang Utama Desktop Apabila Sidebar Dibuka */
     @media (min-width: 992px) {
       body.has-sidebar-open main.app-main-container {
         margin-left: var(--sidebar-width);
@@ -169,22 +163,18 @@
         gap: 2px;
         border-radius: 10px;
         padding: 4px 2px;
-        font-size: 0.61rem;
+        font-size: 0.65rem;
         font-weight: 600;
-        line-height: 1.12;
+        line-height: 1.15;
         text-align: center;
       }
       .mobile-bottom-btn i {
-        font-size: 1.12rem;
+        font-size: 1.15rem;
       }
       .mobile-bottom-btn.active {
         color: #1d4ed8;
         background: #eff6ff;
         font-weight: 700;
-      }
-      .mobile-bottom-btn.is-kpkm.active {
-        color: #6d28d9;
-        background: #f5f3ff;
       }
     }
 
@@ -253,16 +243,6 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
-    /* Sepanduk Header Khas AGRIMATCH (KPKM) */
-    .kpkm-header-banner {
-      background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.16);
-    }
-
     /* Kad KPI Dipadatkan Supaya Jimat Ruang */
     .stat-card {
       background: var(--surface);
@@ -322,7 +302,6 @@
       line-height: 1.2;
     }
 
-    /* Item Ringkasan Kategori PO / QT / Waran SPEKS / Waran EFT */
     .type-row-item {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -421,12 +400,13 @@
       }
     }
 
+    /* Kad Induk Waran & Senarai Perolehan di Dalamnya */
     .warrant-item {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 1.25rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
     }
     .warrant-item.is-completed {
       background: #fafdfb;
@@ -439,16 +419,29 @@
       padding: 0.65rem 0.8rem;
     }
     .fin-label {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #64748b;
       text-transform: uppercase;
     }
     .fin-num {
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
+    }
+    .procurement-subtable th {
+      background-color: #f1f5f9;
+      color: #475569;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.55rem 0.6rem;
+    }
+    .procurement-subtable td {
+      font-size: 0.81rem;
+      padding: 0.65rem 0.6rem;
+      vertical-align: middle;
     }
 
     .form-control, .form-select {
@@ -515,7 +508,7 @@
   </div>
 </header>
 
-<!-- PANEL MENU NAVIGASI SISI KIRI -->
+<!-- PANEL MENU NAVIGASI SISI KIRI (AGRIMATCH DIGABUNGKAN DALAM SENARAI PROJEK UTAMA) -->
 <aside id="desktopSidebar" class="desktop-sidebar is-hidden d-none">
   <div class="d-flex justify-content-end align-items-center pb-2 mb-2 border-bottom">
     <button class="btn btn-sm btn-light border" onclick="toggleDesktopSidebar()" title="Sembunyikan Menu">
@@ -536,14 +529,6 @@
       <i class="bi bi-clock-history"></i>
       <span>Log Penggunaan</span>
     </button>
-
-    <hr class="my-1 border-secondary-subtle">
-
-    <!-- BUTTON KHAS AGRIMATCH (KPKM) DI MENU NAVIGASI -->
-    <button class="sidebar-nav-btn is-kpkm" data-nav-target="tab-agrimatch" onclick="switchMainSection('tab-agrimatch')">
-      <i class="bi bi-building-check text-purple" style="color:#6d28d9;"></i>
-      <span>AGRIMATCH (KPKM)</span>
-    </button>
   </div>
 
   <!-- PENJANA LAPORAN RASMI (ADMIN SAHAJA) -->
@@ -562,7 +547,7 @@
     <div class="mb-2">
       <label class="form-label mb-1" style="font-size: 0.7rem; font-weight: 700; color: #64748b;">PROJEK</label>
       <select id="repProjek" class="form-select form-select-sm">
-        <option value="SEMUA">Semua Projek DOF</option>
+        <option value="SEMUA">Semua Projek</option>
       </select>
     </div>
     <button class="btn btn-sm btn-success fw-semibold w-100 mt-1" onclick="janaLaporanExcel()">
@@ -585,10 +570,6 @@
   <button class="mobile-bottom-btn" data-nav-target="tab-warrants" onclick="switchMainSection('tab-warrants')">
     <i class="bi bi-list-check"></i>
     <span>Status<br>Perbelanjaan</span>
-  </button>
-  <button class="mobile-bottom-btn is-kpkm" data-nav-target="tab-agrimatch" onclick="switchMainSection('tab-agrimatch')">
-    <i class="bi bi-building-check" style="color:#6d28d9;"></i>
-    <span>AGRIMATCH<br>(KPKM)</span>
   </button>
   <button class="mobile-bottom-btn" data-nav-target="tab-audit" onclick="switchMainSection('tab-audit')">
     <i class="bi bi-clock-history"></i>
@@ -646,7 +627,7 @@
   <!-- DASHBOARD UTAMA -->
   <div id="dashboardSection" class="d-none">
 
-    <!-- SEPANDUK PERINGATAN BERDENYUT (PERUNTUKAN DOF) -->
+    <!-- SEPANDUK PERINGATAN BERDENYUT -->
     <div id="pulseReminderBox" class="pulse-reminder-banner d-none">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div class="d-flex align-items-center gap-2">
@@ -666,14 +647,14 @@
     <div id="reportResultAlert" class="alert alert-success mb-3 py-2 small d-none"></div>
 
     <!-- ===================================================================
-         SEKSYEN 1: RINGKASAN EKSEKUTIF (PERUNTUKAN DOF SAHAJA)
+         SEKSYEN 1: RINGKASAN EKSEKUTIF
          =================================================================== -->
     <div id="sec-tab-overview" class="main-section-pane">
 
       <!-- Bar Penapis Utama Dashboard -->
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <div class="small fw-bold text-secondary">
-          <i class="bi bi-funnel me-1"></i> Tapis Paparan Analisis (Peruntukan DOF):
+          <i class="bi bi-funnel me-1"></i> Tapis Paparan Analisis:
         </div>
         <div class="d-flex align-items-center gap-2 flex-wrap">
           <select id="dashFilterTahun" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 125px;" onchange="handleMainFilterChange()">
@@ -690,13 +671,13 @@
           <select id="dashFilterNegeri" class="form-select form-select-sm d-none" style="width: auto; min-width: 185px;" onchange="handleMainFilterChange()">
             <option value="SEMUA">Semua Negeri / HQ / IPP</option>
           </select>
-          <select id="dashFilterProjek" class="form-select form-select-sm d-none" style="width: auto; min-width: 145px;" onchange="handleMainFilterChange()">
-            <option value="SEMUA">Semua Projek DOF</option>
+          <select id="dashFilterProjek" class="form-select form-select-sm" style="width: auto; min-width: 145px;" onchange="handleMainFilterChange()">
+            <option value="SEMUA">Semua Projek</option>
           </select>
         </div>
       </div>
 
-      <!-- BARIS KAD KPI PADAT 1 BARIS (DOF SAHAJA) -->
+      <!-- BARIS KAD KPI PADAT 1 BARIS -->
       <div class="row g-2 mb-3">
         <div class="col-12 col-sm-6 col-md-4 col-xl d-none" id="kpiDiberiCol">
           <div class="stat-card">
@@ -729,7 +710,7 @@
               <div class="stat-amount" id="kpiPeruntukan">RM 0.00</div>
             </div>
             <div class="mt-1">
-              <span class="stat-pill bg-light text-secondary border" id="kpiBilWaran">0 rekod waran</span>
+              <span class="stat-pill bg-light text-secondary border" id="kpiBilWaran">0 waran • 0 perolehan</span>
             </div>
           </div>
         </div>
@@ -739,7 +720,7 @@
             <div>
               <div class="d-flex justify-content-between align-items-start gap-1">
                 <div>
-                  <div class="stat-label">STATUS WARAN</div>
+                  <div class="stat-label">STATUS PEROLEHAN</div>
                   <span class="kpi-year-tag kpi-year-badge">Semua Tahun</span>
                 </div>
                 <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-clipboard2-check"></i></div>
@@ -807,7 +788,7 @@
               <div class="stat-amount text-success" id="kpiBaki">RM 0.00</div>
             </div>
             <div class="mt-1">
-              <span class="stat-pill bg-light text-secondary border">Baki Selepas LO</span>
+              <span class="stat-pill bg-light text-secondary border">Baki Selepas Komitmen</span>
             </div>
           </div>
         </div>
@@ -820,7 +801,7 @@
             <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
               <div>
                 <h6 class="fw-bold mb-0" id="chartTitle">Graf Bar Perbandingan Kewangan Mengikut Projek (Semua Tahun)</h6>
-                <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung (DOF)</small>
+                <small class="text-secondary">Perbandingan Peruntukan Diterima, Perbelanjaan dan Tanggung</small>
               </div>
               <span class="badge bg-light text-secondary border" id="chartYearBadge">Semua Tahun</span>
             </div>
@@ -925,7 +906,7 @@
             <div class="mb-2">
               <h6 class="fw-bold mb-1" style="font-size: 0.88rem;" id="lineProjekTitle">Prestasi Perbelanjaan Mengikut Projek (Semua Tahun)</h6>
               <select id="lineFilterProjek" class="form-select form-select-sm" onchange="renderAllLineCharts()">
-                <option value="SEMUA">Semua Projek DOF</option>
+                <option value="SEMUA">Semua Projek</option>
               </select>
             </div>
             <div style="height: 245px; width: 100%;">
@@ -963,7 +944,7 @@
             <thead>
               <tr>
                 <th style="width: 14%;" onclick="sortTable('proj', 'project')">Projek <span class="sort-indicator" data-sort="proj-project">▲</span></th>
-                <th class="text-center" style="width: 14%;" onclick="sortTable('proj', 'count')">Bil Waran &amp; Status <span class="sort-indicator" data-sort="proj-count">⇅</span></th>
+                <th class="text-center" style="width: 14%;" onclick="sortTable('proj', 'count')">Bil Waran &amp; Perolehan <span class="sort-indicator" data-sort="proj-count">⇅</span></th>
                 <th class="text-end" style="width: 15%;" onclick="sortTable('proj', 'peruntukan')">Peruntukan Diterima (RM) <span class="sort-indicator" data-sort="proj-peruntukan">⇅</span></th>
                 <th class="text-end" style="width: 15%;" onclick="sortTable('proj', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="proj-belanja">⇅</span></th>
                 <th class="text-end" style="width: 14%;" onclick="sortTable('proj', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="proj-tanggung">⇅</span></th>
@@ -991,7 +972,7 @@
             <thead>
               <tr>
                 <th style="width: 18%;" onclick="sortTable('state', 'negeri')">Negeri / HQ / IPP <span class="sort-indicator" data-sort="state-negeri">▲</span></th>
-                <th class="text-center" style="width: 13%;" onclick="sortTable('state', 'count')">Bil Waran &amp; Status <span class="sort-indicator" data-sort="state-count">⇅</span></th>
+                <th class="text-center" style="width: 13%;" onclick="sortTable('state', 'count')">Bil Waran &amp; Perolehan <span class="sort-indicator" data-sort="state-count">⇅</span></th>
                 <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'peruntukan')">Peruntukan (RM) <span class="sort-indicator" data-sort="state-peruntukan">⇅</span></th>
                 <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="state-belanja">⇅</span></th>
                 <th class="text-end" style="width: 13%;" onclick="sortTable('state', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="state-tanggung">⇅</span></th>
@@ -1021,7 +1002,7 @@
                 <th style="width: 15%;" onclick="sortTable('warrant', 'noWaran')">No. Waran <span class="sort-indicator" data-sort="warrant-noWaran">⇅</span></th>
                 <th style="width: 9%;" onclick="sortTable('warrant', 'project')">Projek <span class="sort-indicator" data-sort="warrant-project">▲</span></th>
                 <th style="width: 13%;" onclick="sortTable('warrant', 'negeri')">Negeri / PTJ <span class="sort-indicator" data-sort="warrant-negeri">⇅</span></th>
-                <th style="width: 17%;" onclick="sortTable('warrant', 'tajuk')">Tajuk Waran <span class="sort-indicator" data-sort="warrant-tajuk">⇅</span></th>
+                <th style="width: 17%;" onclick="sortTable('warrant', 'tajuk')">Tajuk Projek / Waran <span class="sort-indicator" data-sort="warrant-tajuk">⇅</span></th>
                 <th class="text-end" style="width: 10%;" onclick="sortTable('warrant', 'peruntukan')">Peruntukan (RM) <span class="sort-indicator" data-sort="warrant-peruntukan">⇅</span></th>
                 <th class="text-end" style="width: 10%;" onclick="sortTable('warrant', 'belanja')">Perbelanjaan (RM) <span class="sort-indicator" data-sort="warrant-belanja">⇅</span></th>
                 <th class="text-end" style="width: 9%;" onclick="sortTable('warrant', 'tanggung')">Tanggung (RM) <span class="sort-indicator" data-sort="warrant-tanggung">⇅</span></th>
@@ -1037,14 +1018,14 @@
     </div>
 
     <!-- ===================================================================
-         SEKSYEN 2: KEMASKINI STATUS PERBELANJAAN (PERUNTUKAN DOF SAHAJA)
+         SEKSYEN 2: KEMASKINI STATUS PERBELANJAAN (1 WARAN -> BANYAK PEROLEHAN)
          =================================================================== -->
     <div id="sec-tab-warrants" class="main-section-pane d-none">
       <div class="pro-card p-3 mb-4">
         <div class="row g-2 align-items-end">
           <div class="col-12 col-md-3">
             <label class="form-label small fw-bold text-secondary">Carian Pantas</label>
-            <input type="text" id="listSearchInput" class="form-control" placeholder="No. Waran / Tajuk..." oninput="renderWarrantCards()">
+            <input type="text" id="listSearchInput" class="form-control" placeholder="No. Waran / Tajuk Perolehan / Syarikat..." oninput="renderWarrantCards()">
           </div>
           <div class="col-6 col-md-2">
             <label class="form-label small fw-bold text-secondary">Tahun</label>
@@ -1066,7 +1047,7 @@
           <div class="col-6 col-md-2">
             <label class="form-label small fw-bold text-secondary">Projek</label>
             <select id="listFilterProjek" class="form-select" onchange="renderWarrantCards()">
-              <option value="SEMUA">Semua Projek DOF</option>
+              <option value="SEMUA">Semua Projek</option>
             </select>
           </div>
           <div class="col-6 col-md-3" id="listNegeriFilterCol">
@@ -1076,7 +1057,7 @@
             </select>
           </div>
           <div class="col-12 col-md-3">
-            <label class="form-label small fw-bold text-secondary">Status Waran</label>
+            <label class="form-label small fw-bold text-secondary">Status Waran / Perolehan</label>
             <select id="listFilterStatus" class="form-select" onchange="renderWarrantCards()">
               <option value="SEMUA">Semua Status</option>
               <option value="BELUM_SELESAI">Belum Selesai</option>
@@ -1097,7 +1078,7 @@
         <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
           <div>
             <h6 class="fw-bold mb-0">Log Penggunaan dan Sejarah Kemaskini Data</h6>
-            <small class="text-secondary">Setiap kemaskini akan menimpa rekod semasa sambil menyimpan sejarah perubahan di sini (klik tajuk lajur untuk susun)</small>
+            <small class="text-secondary">Setiap penambahan dan kemaskini direkodkan di sini (klik tajuk lajur untuk susun)</small>
           </div>
           <span class="badge bg-dark" id="auditCountBadge">0 rekod sejarah</span>
         </div>
@@ -1120,155 +1101,6 @@
           </table>
         </div>
       </div>
-    </div>
-
-    <!-- ===================================================================
-         SEKSYEN 4: AGRIMATCH (KPKM) — DIASINGKAN SEPENUHNYA DARIPADA DOF
-         =================================================================== -->
-    <div id="sec-tab-agrimatch" class="main-section-pane d-none">
-      <div class="kpkm-header-banner d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div>
-          <span class="badge bg-white text-dark fw-bold mb-1">PERUNTUKAN KPKM</span>
-          <h5 class="fw-bold mb-0">Pengurusan Peruntukan AGRIMATCH (KPKM)</h5>
-          <div class="small text-white-50">Rekod di bawah paparan ini diasingkan daripada jumlah peruntukan pembangunan DOF.</div>
-        </div>
-        <div class="d-flex align-items-center gap-2 flex-wrap">
-          <select id="agriFilterTahun" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 125px;" onchange="renderAgrimatchSection()">
-            <option value="SEMUA">Semua Tahun</option>
-          </select>
-          <select id="agriFilterJenis" class="form-select form-select-sm fw-semibold" style="width: auto; min-width: 165px;" onchange="renderAgrimatchSection()">
-            <option value="SEMUA">Semua Jenis Waran</option>
-            <option value="PO">PO</option>
-            <option value="QT">QT</option>
-            <option value="SPEKS">Waran SPEKS (Kod 91)</option>
-            <option value="EFT">Waran EFT (Kod 12)</option>
-            <option value="OTHER">Lain-lain</option>
-          </select>
-          <select id="agriFilterNegeri" class="form-select form-select-sm d-none" style="width: auto; min-width: 185px;" onchange="renderAgrimatchSection()">
-            <option value="SEMUA">Semua Negeri / HQ / IPP</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- KAD KPI KHUSUS AGRIMATCH (KPKM) -->
-      <div class="row g-2 mb-3">
-        <div class="col-12 col-sm-6 col-md-4 col-xl">
-          <div class="stat-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-1">
-                <div>
-                  <div class="stat-label">PERUNTUKAN AGRIMATCH</div>
-                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
-                </div>
-                <div class="stat-icon" style="background:#f3e8ff; color:#6d28d9;"><i class="bi bi-bank"></i></div>
-              </div>
-              <div class="stat-amount" id="agriKpiPeruntukan">RM 0.00</div>
-            </div>
-            <div class="mt-1">
-              <span class="stat-pill bg-light text-secondary border" id="agriKpiBilWaran">0 rekod waran</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-md-4 col-xl">
-          <div class="stat-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-1">
-                <div>
-                  <div class="stat-label">STATUS WARAN</div>
-                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
-                </div>
-                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-clipboard2-check"></i></div>
-              </div>
-              <div class="d-flex align-items-baseline gap-1 flex-wrap mt-1">
-                <span class="stat-amount text-success" id="agriKpiSelesai">0</span>
-                <span style="font-size:0.64rem;" class="fw-bold text-success">Selesai</span>
-                <span class="text-muted mx-1">|</span>
-                <span class="stat-amount text-primary" id="agriKpiBelum">0</span>
-                <span style="font-size:0.64rem;" class="fw-bold text-primary">Belum</span>
-              </div>
-            </div>
-            <div class="mt-1">
-              <span class="stat-pill bg-success bg-opacity-10 text-success" id="agriKpiKadarSelesai">Siap: 0.0%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-md-4 col-xl">
-          <div class="stat-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-1">
-                <div>
-                  <div class="stat-label">PERBELANJAAN</div>
-                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
-                </div>
-                <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-cash-stack"></i></div>
-              </div>
-              <div class="stat-amount text-primary" id="agriKpiBelanja">RM 0.00</div>
-            </div>
-            <div class="mt-1">
-              <span class="stat-pill bg-primary bg-opacity-10 text-primary" id="agriKpiPrestasi">Prestasi: 0.0%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-md-4 col-xl">
-          <div class="stat-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-1">
-                <div>
-                  <div class="stat-label">TANGGUNG SEMASA</div>
-                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
-                </div>
-                <div class="stat-icon bg-warning bg-opacity-10 text-warning-emphasis"><i class="bi bi-hourglass-split"></i></div>
-              </div>
-              <div class="stat-amount" style="color:#b45309;" id="agriKpiTanggung">RM 0.00</div>
-            </div>
-            <div class="mt-1">
-              <span class="stat-pill bg-warning bg-opacity-10 text-warning-emphasis" id="agriKpiKomitmen">Komitmen: 0.0%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-md-4 col-xl">
-          <div class="stat-card">
-            <div>
-              <div class="d-flex justify-content-between align-items-start gap-1">
-                <div>
-                  <div class="stat-label">BAKI WARAN</div>
-                  <span class="kpi-year-tag agri-year-badge">Semua Tahun</span>
-                </div>
-                <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-check2-circle"></i></div>
-              </div>
-              <div class="stat-amount text-success" id="agriKpiBaki">RM 0.00</div>
-            </div>
-            <div class="mt-1">
-              <span class="stat-pill bg-light text-secondary border">Baki Selepas LO</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Carian & Penapis Status AGRIMATCH -->
-      <div class="pro-card p-3 mb-3">
-        <div class="row g-2 align-items-end">
-          <div class="col-12 col-md-8">
-            <label class="form-label small fw-bold text-secondary">Carian Waran AGRIMATCH</label>
-            <input type="text" id="agriSearchInput" class="form-control" placeholder="No. Waran / Tajuk AGRIMATCH..." oninput="renderAgrimatchSection()">
-          </div>
-          <div class="col-12 col-md-4">
-            <label class="form-label small fw-bold text-secondary">Status Waran</label>
-            <select id="agriFilterStatus" class="form-select" onchange="renderAgrimatchSection()">
-              <option value="SEMUA">Semua Status</option>
-              <option value="BELUM_SELESAI">Belum Selesai</option>
-              <option value="SELESAI">Selesai</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Senarai Kad Waran AGRIMATCH -->
-      <div id="agrimatchWarrantList"></div>
     </div>
 
   </div>
@@ -1296,7 +1128,7 @@
         <div class="mb-4">
           <label class="form-label small fw-bold text-secondary">PROJEK</label>
           <select id="mobRepProjek" class="form-select" onchange="document.getElementById('repProjek').value = this.value">
-            <option value="SEMUA">Semua Projek DOF</option>
+            <option value="SEMUA">Semua Projek</option>
           </select>
         </div>
         <button class="btn btn-success fw-semibold w-100 py-2" data-bs-dismiss="modal" onclick="janaLaporanExcel()">
@@ -1307,62 +1139,109 @@
   </div>
 </div>
 
-<!-- MODAL KEMASKINI -->
-<div class="modal fade" id="editModal" tabindex="-1">
+<!-- MODAL TAMBAH / KEMASKINI PEROLEHAN DI BAWAH WARAN -->
+<div class="modal fade" id="procurementModal" tabindex="-1">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
       <div class="modal-header border-bottom px-4 py-3">
         <div>
-          <h5 class="modal-title fw-bold mb-0">Kemaskini Rekod Perbelanjaan</h5>
-          <small class="text-secondary" id="modalNoWaran"></small>
+          <h5 class="modal-title fw-bold mb-0" id="procModalTitle">Tambah Tajuk Perolehan Baharu</h5>
+          <small class="text-secondary" id="procModalSub"></small>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
-        <input type="hidden" id="editProjectName">
-        <input type="hidden" id="editRowIndex">
-        <input type="hidden" id="editNoWaran">
-        <input type="hidden" id="editPeruntukanRaw">
+        <input type="hidden" id="procMode">
+        <input type="hidden" id="procProjectName">
+        <input type="hidden" id="procRowIndex">
+        <input type="hidden" id="procNoWaran">
+        <input type="hidden" id="procWarrantNegeri">
+        <input type="hidden" id="procBakiTersediaRaw">
 
-        <div class="p-3 rounded-3 mb-4" style="background:#f8fafc; border:1px solid #e2e8f0;">
-          <div class="fw-bold text-dark mb-1" id="modalTajuk"></div>
-          <div class="small text-secondary">Peruntukan Diterima: <strong class="text-dark" id="modalPeruntukan"></strong></div>
+        <!-- Ringkasan Maklumat Induk Waran (Terkunci / Automatik) -->
+        <div class="p-3 rounded-3 mb-3" style="background:#f8fafc; border:1px solid #e2e8f0;">
+          <div class="fw-bold text-dark mb-1" id="procWarrantTitleDisplay"></div>
+          <div class="small text-secondary d-flex flex-wrap gap-3">
+            <span>Peruntukan Waran: <strong class="text-dark" id="procPeruntukanDisplay">RM 0.00</strong></span>
+            <span>Baki Semasa Waran: <strong class="text-success" id="procBakiDisplay">RM 0.00</strong></span>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-secondary">Tarikh Waran</label>
+            <input type="date" id="procTarikhWaran" class="form-control">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-secondary">Jenis Perolehan <span class="text-danger">*</span></label>
+            <select id="procJenisPerolehan" class="form-select fw-semibold">
+              <option value="Perolehan Terus">Perolehan Terus</option>
+              <option value="Sebut Harga">Sebut Harga</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-secondary">No. Rujukan Dokumen / SST</label>
+            <input type="text" id="procNoRujukan" class="form-control" placeholder="Contoh: LO-2026-001">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-secondary">Tajuk Perolehan <span class="text-danger">*</span></label>
+          <input type="text" id="procTajukPerolehan" class="form-control" placeholder="Masukkan tajuk kerja / bekalan / perkhidmatan...">
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-secondary">Tarikh Dokumen / SST</label>
+            <input type="date" id="procTarikhDokumen" class="form-control">
+          </div>
+          <div class="col-md-8">
+            <label class="form-label small fw-bold text-secondary">Nama Syarikat Pembekal / Kontraktor</label>
+            <input type="text" id="procNamaPembekal" class="form-control" placeholder="Nama syarikat pembekal / kontraktor...">
+          </div>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-secondary">Tarikh Kerja Siap (Isi bila perolehan siap)</label>
+            <input type="date" id="procTarikhSiap" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-secondary">No. Baucar Bayaran (Isi bila perolehan siap)</label>
+            <input type="text" id="procNoBaucar" class="form-control fw-semibold" placeholder="Contoh: BV-2026-0088" oninput="previewProcurementStatus()">
+          </div>
         </div>
 
         <div class="row g-3 mb-3">
           <div class="col-md-6">
-            <label class="form-label small fw-bold text-secondary">Perbelanjaan Terkini (RM)</label>
-            <input type="number" step="0.01" min="0" id="editBelanja" class="form-control form-control-lg fw-bold" oninput="previewStatusRule()">
+            <label class="form-label small fw-bold text-secondary">Perbelanjaan (RM) (Isi setiap kali perolehan siap)</label>
+            <input type="number" step="0.01" min="0" id="procBelanja" class="form-control form-control-lg fw-bold" value="0" oninput="previewProcurementStatus()">
           </div>
           <div class="col-md-6">
-            <label class="form-label small fw-bold text-secondary">Tanggungan Terkini (RM)</label>
-            <input type="number" step="0.01" min="0" id="editTanggung" class="form-control form-control-lg fw-bold" oninput="previewStatusRule()">
+            <label class="form-label small fw-bold text-secondary">Tanggung (RM)</label>
+            <input type="number" step="0.01" min="0" id="procTanggung" class="form-control form-control-lg fw-bold" value="0" oninput="previewProcurementStatus()">
           </div>
         </div>
 
-        <div id="tanggungWarningBox" class="alert alert-danger py-2 small d-none mb-3">
-          <i class="bi bi-x-octagon-fill me-1"></i> <strong>Tidak Dibenarkan:</strong> Pilihan <em>"Waran Ini Telah Selesai Sepenuhnya"</em> hanya boleh ditandakan apabila ruang <strong>Tanggungan Terkini</strong> dikosongkan atau disifarkan (RM 0.00). Sila selesaikan atau sifarkan tanggungan terlebih dahulu.
+        <div id="procBaucarWarningBox" class="alert alert-danger py-2 small d-none mb-3">
+          <i class="bi bi-x-octagon-fill me-1"></i> <strong>Perhatian:</strong> Sila sifarkan <strong>Tanggung (RM 0.00)</strong> apabila <strong>No. Baucar Bayaran</strong> telah diisi.
         </div>
 
         <div class="p-3 rounded-3 mb-3" style="background:#f8fafc; border:1px solid #cbd5e1;">
-          <div class="form-check form-switch mb-1">
-            <input class="form-check-input" type="checkbox" id="editSelesai" onchange="handleSelesaiToggle()">
-            <label class="form-check-label fw-bold text-dark" for="editSelesai">
-              Waran Ini Telah Selesai Sepenuhnya
-            </label>
-          </div>
-          <div class="small" id="statusRuleHint"></div>
+          <div class="small" id="procStatusHint"></div>
         </div>
 
         <div>
           <label class="form-label small fw-bold text-secondary">Catatan Perbelanjaan / Perancangan Peruntukan</label>
-          <textarea id="editCatatan" class="form-control" rows="3" placeholder="Masukkan status terkini atau perancangan baki..."></textarea>
+          <textarea id="procCatatan" class="form-control" rows="2" placeholder="Masukkan catatan tambahan jika ada..."></textarea>
         </div>
       </div>
       <div class="modal-footer border-top px-4 py-3">
         <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
-        <button type="button" class="btn btn-primary fw-semibold px-4" onclick="saveUpdate()">
-          <i class="bi bi-check2 me-1"></i> Simpan Kemaskini
+        <button type="button" class="btn btn-primary fw-semibold px-4" onclick="saveProcurement()">
+          <i class="bi bi-check2 me-1"></i> Simpan Rekod
         </button>
       </div>
     </div>
@@ -1391,7 +1270,7 @@
     <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
       <div class="modal-header border-bottom px-4 py-3">
         <div>
-          <h5 class="modal-title fw-bold mb-0"><i class="bi bi-bell-fill text-danger me-2"></i>Status Kepatuhan Kemaskini Mingguan (DOF)</h5>
+          <h5 class="modal-title fw-bold mb-0"><i class="bi bi-bell-fill text-danger me-2"></i>Status Kepatuhan Kemaskini Mingguan</h5>
           <small class="text-secondary">Pemantauan kemaskini dalam tempoh 7 hari terakhir (tarikh automatik sistem)</small>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -1404,20 +1283,18 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby835NpW09kPfg1_rtrT7A9thI0MS-uTwRmzvW_GKTMdEbWfWBVuTgL_JQbs3rwt8Kd/exec';
-  const AGRIMATCH_PROJECT_NAME = 'AGRIMATCH';
 
   let loginNegeri = '';
   let loginKodAkses = '';
   let isAdminUser = false;
   let isDesktopSidebarOpen = false;
   let allocatedBudgetsMap = {};
-  let dofRecords = [];       // Rekod projek-projek DOF sahaja
-  let agrimatchRecords = []; // Rekod projek AGRIMATCH (KPKM) sahaja
+  let allRecords = [];
+  let warrantGroups = [];
+  let filteredWarrantGroups = [];
   let allAuditLogs = [];
   let complianceList = [];
-  let filteredWarrants = [];
-  let filteredAgrimatchWarrants = [];
-  let editModal, historyModal, barChartInstance, typeDonutInstance;
+  let procurementModal, historyModal, barChartInstance, typeDonutInstance;
   let lineChartNegeriInst, lineChartProjekInst, lineChartWaranInst;
 
   const sortState = {
@@ -1455,7 +1332,58 @@
     return 'Lain-lain';
   }
 
-  // Penukaran Seksyen Utama (Desktop Sidebar + Smartphone Bottom Navigation)
+  // Kumpulkan baris perolehan menjadi Kad Induk Waran (1 Waran -> Banyak Perolehan)
+  function buildWarrantGroups(recordsList) {
+    const map = {};
+    recordsList.forEach(r => {
+      const key = `${r.project}__${r.negeri}__${r.noWaran}`;
+      if (!map[key]) {
+        map[key] = {
+          key: key,
+          tahun: r.tahun,
+          project: r.project,
+          negeri: r.negeri,
+          noWaran: r.noWaran,
+          tarikhWaran: r.tarikhWaran || '',
+          tajukProjek: r.tajukProjek || '',
+          tajukWaran: r.tajukWaran || '',
+          anchorRowIndex: r.rowIndex,
+          peruntukan: 0,
+          totalBelanja: 0,
+          totalTanggung: 0,
+          bakiSebenar: 0,
+          bakiSelepasBelanja: 0,
+          prestasiPct: 0,
+          latestKemaskini: r.tarikhKemaskini || '-',
+          procurements: []
+        };
+      }
+      const g = map[key];
+      if (r.peruntukan > g.peruntukan) {
+        g.peruntukan = r.peruntukan;
+      }
+      if (!g.tarikhWaran && r.tarikhWaran) g.tarikhWaran = r.tarikhWaran;
+      if (r.tarikhKemaskini && r.tarikhKemaskini !== '-') g.latestKemaskini = r.tarikhKemaskini;
+
+      if (r.tajukPerolehan || r.belanja > 0 || r.tanggung > 0 || r.noBaucarBayaran) {
+        g.totalBelanja += r.belanja;
+        g.totalTanggung += r.tanggung;
+        g.procurements.push(r);
+      }
+    });
+
+    return Object.values(map).map(g => {
+      g.bakiSebenar = g.peruntukan - (g.totalBelanja + g.totalTanggung);
+      g.bakiSelepasBelanja = g.peruntukan - g.totalBelanja;
+      g.prestasiPct = g.peruntukan > 0 ? (g.totalBelanja / g.peruntukan) * 100 : 0;
+
+      const hasProc = g.procurements.length > 0;
+      const allProcDone = hasProc && g.procurements.every(p => p.kategoriStatus === 'SELESAI');
+      g.kategoriStatus = allProcDone ? 'SELESAI' : 'BELUM_SELESAI';
+      return g;
+    });
+  }
+
   function switchMainSection(targetId) {
     document.querySelectorAll('.main-section-pane').forEach(pane => {
       pane.classList.add('d-none');
@@ -1474,7 +1402,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Hide / Unhide Menu Navigasi Sisi Kiri untuk Paparan Komputer
   function toggleDesktopSidebar(forceState) {
     const sidebar = document.getElementById('desktopSidebar');
     if (typeof forceState === 'boolean') {
@@ -1517,7 +1444,7 @@
   }
 
   window.onload = async function() {
-    editModal = new bootstrap.Modal(document.getElementById('editModal'));
+    procurementModal = new bootstrap.Modal(document.getElementById('procurementModal'));
     historyModal = new bootstrap.Modal(document.getElementById('historyModal'));
     showLoader(true);
     try {
@@ -1588,45 +1515,27 @@
       loginKodAkses = kodAkses;
       isAdminUser = (res.role === 'ADMIN');
 
-      // Asingkan projek DOF daripada AGRIMATCH untuk dropdown penapis DOF
-      const dofProjects = (res.projects || []).filter(p => p.trim().toUpperCase() !== AGRIMATCH_PROJECT_NAME);
-      const hasAgrimatchTab = (res.projects || []).some(p => p.trim().toUpperCase() === AGRIMATCH_PROJECT_NAME);
-
-      ['dashFilterProjek', 'listFilterProjek'].forEach(id => {
+      const projectList = res.projects || [];
+      ['dashFilterProjek', 'listFilterProjek', 'repProjek', 'mobRepProjek'].forEach(id => {
         const sel = document.getElementById(id);
-        sel.innerHTML = '<option value="SEMUA">Semua Projek DOF</option>';
-        dofProjects.forEach(p => {
+        sel.innerHTML = '<option value="SEMUA">Semua Projek</option>';
+        projectList.forEach(p => {
           sel.innerHTML += `<option value="${p.toUpperCase()}">${p.toUpperCase()}</option>`;
         });
-      });
-
-      ['repProjek', 'mobRepProjek'].forEach(id => {
-        const sel = document.getElementById(id);
-        sel.innerHTML = '<option value="SEMUA">Semua Projek DOF</option>';
-        dofProjects.forEach(p => {
-          sel.innerHTML += `<option value="${p.toUpperCase()}">${p.toUpperCase()}</option>`;
-        });
-        if (hasAgrimatchTab) {
-          sel.innerHTML += `<option value="${AGRIMATCH_PROJECT_NAME}">AGRIMATCH (KPKM)</option>`;
-        }
       });
 
       if (isAdminUser) {
         document.getElementById('sidebarReportBox').classList.remove('d-none');
         document.getElementById('mobileReportNavBtn').classList.remove('d-none');
         document.getElementById('dashFilterNegeri').classList.remove('d-none');
-        document.getElementById('dashFilterProjek').classList.remove('d-none');
         document.getElementById('listNegeriFilterCol').classList.remove('d-none');
-        document.getElementById('agriFilterNegeri').classList.remove('d-none');
         document.getElementById('stateSummaryCard').classList.remove('d-none');
         document.getElementById('sidebarUserLabel').textContent = 'ADMIN (HQ)';
       } else {
         document.getElementById('sidebarReportBox').classList.add('d-none');
         document.getElementById('mobileReportNavBtn').classList.add('d-none');
         document.getElementById('dashFilterNegeri').classList.add('d-none');
-        document.getElementById('dashFilterProjek').classList.add('d-none');
         document.getElementById('listNegeriFilterCol').classList.add('d-none');
-        document.getElementById('agriFilterNegeri').classList.add('d-none');
         document.getElementById('stateSummaryCard').classList.add('d-none');
         document.getElementById('kpiDiberiCol').classList.add('d-none');
         document.getElementById('sidebarUserLabel').textContent = loginNegeri;
@@ -1638,7 +1547,6 @@
       document.getElementById('refreshBtn').classList.remove('d-none');
       document.getElementById('notifBellBtn').classList.remove('d-none');
 
-      // Aktifkan Navigasi Sisi (Desktop) dan Navigasi Bawah (Smartphone)
       document.getElementById('desktopSidebarToggleBtn').classList.remove('d-none');
       document.getElementById('desktopSidebar').classList.remove('d-none');
       document.getElementById('mobileBottomNav').classList.remove('d-none');
@@ -1666,70 +1574,38 @@
         return;
       }
 
-      // Kecualikan AGRIMATCH daripada peta Peruntukan Diberi DOF
-      const rawAllocMap = res.allocatedMap || {};
-      allocatedBudgetsMap = {};
-      Object.keys(rawAllocMap).forEach(k => {
-        if (k.trim().toUpperCase() !== AGRIMATCH_PROJECT_NAME) {
-          allocatedBudgetsMap[k] = rawAllocMap[k];
-        }
-      });
-
-      // Pisahkan rekod kepada DOF dan AGRIMATCH (KPKM)
-      const allFetched = res.records || [];
-      dofRecords = allFetched.filter(r => (r.project || '').trim().toUpperCase() !== AGRIMATCH_PROJECT_NAME);
-      agrimatchRecords = allFetched.filter(r => (r.project || '').trim().toUpperCase() === AGRIMATCH_PROJECT_NAME);
-
+      allocatedBudgetsMap = res.allocatedMap || {};
+      allRecords = res.records || [];
+      warrantGroups = buildWarrantGroups(allRecords);
       allAuditLogs = res.auditLogs || [];
       complianceList = res.complianceList || [];
 
-      // Dropdown Tahun & Negeri untuk DOF
-      const uniqueDofYears = [...new Set(dofRecords.map(r => r.tahun).filter(Boolean))].sort();
+      const uniqueYears = [...new Set(allRecords.map(r => r.tahun).filter(Boolean))].sort();
       ['dashFilterTahun', 'listFilterTahun'].forEach(id => {
         const sel = document.getElementById(id);
         const cur = sel.value;
         sel.innerHTML = '<option value="SEMUA">Semua Tahun</option>';
-        uniqueDofYears.forEach(yr => {
+        uniqueYears.forEach(yr => {
           sel.innerHTML += `<option value="${yr}">Tahun ${yr}</option>`;
         });
-        if (uniqueDofYears.includes(cur)) sel.value = cur;
+        if (uniqueYears.includes(cur)) sel.value = cur;
       });
 
-      const uniqueDofStates = [...new Set(dofRecords.map(r => r.negeri))].sort();
+      const uniqueStates = [...new Set(allRecords.map(r => r.negeri))].sort();
       ['dashFilterNegeri', 'listFilterNegeri'].forEach(id => {
         const sel = document.getElementById(id);
         const currentVal = sel.value;
         sel.innerHTML = '<option value="SEMUA">Semua Negeri / HQ / IPP</option>';
-        uniqueDofStates.forEach(st => {
+        uniqueStates.forEach(st => {
           sel.innerHTML += `<option value="${st}">${st}</option>`;
         });
-        if (uniqueDofStates.includes(currentVal)) sel.value = currentVal;
+        if (uniqueStates.includes(currentVal)) sel.value = currentVal;
       });
-
-      // Dropdown Tahun & Negeri untuk AGRIMATCH (KPKM)
-      const uniqueAgriYears = [...new Set(agrimatchRecords.map(r => r.tahun).filter(Boolean))].sort();
-      const agriYearSel = document.getElementById('agriFilterTahun');
-      const curAgriYr = agriYearSel.value;
-      agriYearSel.innerHTML = '<option value="SEMUA">Semua Tahun</option>';
-      uniqueAgriYears.forEach(yr => {
-        agriYearSel.innerHTML += `<option value="${yr}">Tahun ${yr}</option>`;
-      });
-      if (uniqueAgriYears.includes(curAgriYr)) agriYearSel.value = curAgriYr;
-
-      const uniqueAgriStates = [...new Set(agrimatchRecords.map(r => r.negeri))].sort();
-      const agriNegSel = document.getElementById('agriFilterNegeri');
-      const curAgriNeg = agriNegSel.value;
-      agriNegSel.innerHTML = '<option value="SEMUA">Semua Negeri / HQ / IPP</option>';
-      uniqueAgriStates.forEach(st => {
-        agriNegSel.innerHTML += `<option value="${st}">${st}</option>`;
-      });
-      if (uniqueAgriStates.includes(curAgriNeg)) agriNegSel.value = curAgriNeg;
 
       setupNotificationsAndBanner();
       syncLineChartDropdowns();
       renderDashboard();
       renderWarrantCards();
-      renderAgrimatchSection();
       renderAuditTable();
     } catch (err) {
       showLoader(false);
@@ -1741,9 +1617,9 @@
     const fTahun = document.getElementById('dashFilterTahun').value;
     const fJenis = document.getElementById('dashFilterJenis').value;
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
-    const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
+    const fProjek = document.getElementById('dashFilterProjek').value;
 
-    const scopedRecords = dofRecords.filter(r => {
+    const scopedRecords = allRecords.filter(r => {
       const mT = (fTahun === 'SEMUA' || r.tahun === fTahun);
       const mJ = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
       const mN = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
@@ -1767,7 +1643,7 @@
     const lineProjSel = document.getElementById('lineFilterProjek');
     const prevProj = lineProjSel.value;
     const availProjs = [...new Set(scopedRecords.map(r => r.project))].sort();
-    lineProjSel.innerHTML = fProjek === 'SEMUA' ? '<option value="SEMUA">Semua Projek DOF</option>' : '';
+    lineProjSel.innerHTML = fProjek === 'SEMUA' ? '<option value="SEMUA">Semua Projek</option>' : '';
     availProjs.forEach(pr => {
       lineProjSel.innerHTML += `<option value="${pr}">${pr}</option>`;
     });
@@ -1816,7 +1692,7 @@
       const myInfo = complianceList.find(c => c.negeri === loginNegeri);
       if (myInfo && myInfo.overdueActiveCount > 0) {
         banner.classList.remove('d-none');
-        bannerText.innerHTML = `PERINGATAN MINGGUAN: ${loginNegeri} mempunyai <strong>${myInfo.overdueActiveCount} waran DOF belum selesai</strong> yang belum dikemaskini minggu ini. Sila kemaskini selewat-lewatnya pada hari Jumaat.`;
+        bannerText.innerHTML = `PERINGATAN MINGGUAN: ${loginNegeri} mempunyai <strong>${myInfo.overdueActiveCount} perolehan belum selesai</strong> yang belum dikemaskini minggu ini. Sila kemaskini selewat-lewatnya pada hari Jumaat.`;
       } else {
         banner.classList.add('d-none');
       }
@@ -1827,7 +1703,7 @@
       <div class="d-flex justify-content-between align-items-center p-2 mb-2 rounded-3 border ${c.compliant ? 'bg-light' : 'bg-danger bg-opacity-10 border-danger'}">
         <div>
           <div class="fw-bold text-dark">${c.negeri}</div>
-          <div class="small text-secondary">Kemaskini Terakhir: ${c.latestStr} • Waran Belum Selesai: ${c.activeCount}</div>
+          <div class="small text-secondary">Kemaskini Terakhir: ${c.latestStr} • Perolehan Belum Selesai: ${c.activeCount}</div>
         </div>
         <div>
           ${c.compliant
@@ -1907,7 +1783,7 @@
     const fTahun = document.getElementById('dashFilterTahun').value;
     const fJenis = document.getElementById('dashFilterJenis').value;
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
-    const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
+    const fProjek = document.getElementById('dashFilterProjek').value;
 
     const labelTahun = (fTahun === 'SEMUA') ? 'Semua Tahun' : `Tahun ${fTahun}`;
     const labelJenis = (fJenis === 'SEMUA') ? '' : ` • ${getWarrantCategoryLabel(fJenis)}`;
@@ -1930,16 +1806,16 @@
     document.getElementById('badgeTahunWarrant').textContent = badgeGabungan;
     document.getElementById('stateBreakdownTitle').textContent = `Perbandingan Prestasi Semua Negeri / HQ / IPP (${badgeGabungan})`;
 
-    const data = dofRecords.filter(r => {
-      const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
-      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
-      const matchNegeri = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
-      const matchProjek = (fProjek === 'SEMUA' || r.project === fProjek);
+    const groups = warrantGroups.filter(g => {
+      const matchTahun = (fTahun === 'SEMUA' || g.tahun === fTahun);
+      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(g.noWaran) === fJenis);
+      const matchNegeri = (fNegeri === 'SEMUA' || g.negeri === fNegeri);
+      const matchProjek = (fProjek === 'SEMUA' || g.project === fProjek);
       return matchTahun && matchJenis && matchNegeri && matchProjek;
     });
 
     let totPeruntukan = 0, totBelanja = 0, totTanggung = 0, totBaki = 0;
-    let countSelesai = 0, countBelumSelesai = 0;
+    let countProcSelesai = 0, countProcBelum = 0, totalProcCount = 0;
 
     const typeStats = {
       PO: { count: 0, peruntukan: 0, belanja: 0 },
@@ -1949,18 +1825,22 @@
       OTHER: { count: 0, peruntukan: 0, belanja: 0 }
     };
 
-    data.forEach(r => {
-      totPeruntukan += r.peruntukan;
-      totBelanja += r.belanja;
-      totTanggung += r.tanggung;
-      totBaki += r.bakiSebenar;
-      if (r.kategoriStatus === 'SELESAI') countSelesai++;
-      else countBelumSelesai++;
+    groups.forEach(g => {
+      totPeruntukan += g.peruntukan;
+      totBelanja += g.totalBelanja;
+      totTanggung += g.totalTanggung;
+      totBaki += g.bakiSebenar;
 
-      const cat = getWarrantCategory(r.noWaran);
+      g.procurements.forEach(p => {
+        totalProcCount++;
+        if (p.kategoriStatus === 'SELESAI') countProcSelesai++;
+        else countProcBelum++;
+      });
+
+      const cat = getWarrantCategory(g.noWaran);
       typeStats[cat].count++;
-      typeStats[cat].peruntukan += r.peruntukan;
-      typeStats[cat].belanja += r.belanja;
+      typeStats[cat].peruntukan += g.peruntukan;
+      typeStats[cat].belanja += g.totalBelanja;
     });
 
     document.getElementById('typePoCount').textContent = `(${typeStats.PO.count})`;
@@ -2009,13 +1889,13 @@
 
     const pctBelanja = totPeruntukan > 0 ? (totBelanja / totPeruntukan) * 100 : 0;
     const pctKomitmen = totPeruntukan > 0 ? ((totBelanja + totTanggung) / totPeruntukan) * 100 : 0;
-    const kadarSiapWaran = data.length > 0 ? (countSelesai / data.length) * 100 : 0;
+    const kadarSiap = totalProcCount > 0 ? (countProcSelesai / totalProcCount) * 100 : 0;
 
     document.getElementById('kpiPeruntukan').textContent = formatRM(totPeruntukan);
-    document.getElementById('kpiBilWaran').textContent = `${data.length} rekod waran`;
-    document.getElementById('kpiSelesaiBig').textContent = countSelesai;
-    document.getElementById('kpiBelumSelesaiBig').textContent = countBelumSelesai;
-    document.getElementById('kpiKadarSelesai').textContent = `Siap: ${kadarSiapWaran.toFixed(1)}% (${data.length} waran)`;
+    document.getElementById('kpiBilWaran').textContent = `${groups.length} waran • ${totalProcCount} perolehan`;
+    document.getElementById('kpiSelesaiBig').textContent = countProcSelesai;
+    document.getElementById('kpiBelumSelesaiBig').textContent = countProcBelum;
+    document.getElementById('kpiKadarSelesai').textContent = `Siap: ${kadarSiap.toFixed(1)}% (${totalProcCount} perolehan)`;
     document.getElementById('kpiBelanja').textContent = formatRM(totBelanja);
     document.getElementById('kpiPrestasi').textContent = `Prestasi: ${pctBelanja.toFixed(1)}%`;
     document.getElementById('kpiTanggung').textContent = formatRM(totTanggung);
@@ -2026,22 +1906,25 @@
     if (isAdminUser && fNegeri === 'SEMUA' && fJenis === 'SEMUA') {
       Object.keys(allocatedBudgetsMap).forEach(k => {
         if (fProjek === 'SEMUA' || fProjek === k) {
-          projMap[k] = { project: k, count: 0, selesai: 0, belum: 0, peruntukan: 0, belanja: 0, tanggung: 0, baki: 0, pct: 0 };
+          projMap[k] = { project: k, count: 0, procCount: 0, selesai: 0, belum: 0, peruntukan: 0, belanja: 0, tanggung: 0, baki: 0, pct: 0 };
         }
       });
     }
 
-    data.forEach(r => {
-      if (!projMap[r.project]) {
-        projMap[r.project] = { project: r.project, count: 0, selesai: 0, belum: 0, peruntukan: 0, belanja: 0, tanggung: 0, baki: 0, pct: 0 };
+    groups.forEach(g => {
+      if (!projMap[g.project]) {
+        projMap[g.project] = { project: g.project, count: 0, procCount: 0, selesai: 0, belum: 0, peruntukan: 0, belanja: 0, tanggung: 0, baki: 0, pct: 0 };
       }
-      projMap[r.project].count++;
-      if (r.kategoriStatus === 'SELESAI') projMap[r.project].selesai++;
-      else projMap[r.project].belum++;
-      projMap[r.project].peruntukan += r.peruntukan;
-      projMap[r.project].belanja += r.belanja;
-      projMap[r.project].tanggung += r.tanggung;
-      projMap[r.project].baki += r.bakiSebenar;
+      projMap[g.project].count++;
+      projMap[g.project].procCount += g.procurements.length;
+      g.procurements.forEach(p => {
+        if (p.kategoriStatus === 'SELESAI') projMap[g.project].selesai++;
+        else projMap[g.project].belum++;
+      });
+      projMap[g.project].peruntukan += g.peruntukan;
+      projMap[g.project].belanja += g.totalBelanja;
+      projMap[g.project].tanggung += g.totalTanggung;
+      projMap[g.project].baki += g.bakiSebenar;
     });
 
     currentProjRows = Object.values(projMap).map(m => {
@@ -2057,15 +1940,18 @@
 
     if (isAdminUser) {
       const stateMap = {};
-      data.forEach(r => {
-        if (!stateMap[r.negeri]) stateMap[r.negeri] = { negeri: r.negeri, count: 0, selesai: 0, belum: 0, peruntukan: 0, belanja: 0, tanggung: 0, baki: 0, pct: 0 };
-        stateMap[r.negeri].count++;
-        if (r.kategoriStatus === 'SELESAI') stateMap[r.negeri].selesai++;
-        else stateMap[r.negeri].belum++;
-        stateMap[r.negeri].peruntukan += r.peruntukan;
-        stateMap[r.negeri].belanja += r.belanja;
-        stateMap[r.negeri].tanggung += r.tanggung;
-        stateMap[r.negeri].baki += r.bakiSebenar;
+      groups.forEach(g => {
+        if (!stateMap[g.negeri]) stateMap[g.negeri] = { negeri: g.negeri, count: 0, procCount: 0, selesai: 0, belum: 0, peruntukan: 0, belanja: 0, tanggung: 0, baki: 0, pct: 0 };
+        stateMap[g.negeri].count++;
+        stateMap[g.negeri].procCount += g.procurements.length;
+        g.procurements.forEach(p => {
+          if (p.kategoriStatus === 'SELESAI') stateMap[g.negeri].selesai++;
+          else stateMap[g.negeri].belum++;
+        });
+        stateMap[g.negeri].peruntukan += g.peruntukan;
+        stateMap[g.negeri].belanja += g.totalBelanja;
+        stateMap[g.negeri].tanggung += g.totalTanggung;
+        stateMap[g.negeri].baki += g.bakiSebenar;
       });
 
       currentStateRows = Object.values(stateMap).map(m => {
@@ -2076,17 +1962,17 @@
       renderStateTableRows();
     }
 
-    currentWarrantRows = data.map(w => ({
-      noWaran: w.noWaran || '-',
-      kategoriStatus: w.kategoriStatus,
-      project: w.project,
-      negeri: w.negeri,
-      tajuk: w.tajukWaran || w.tajukProjek || '-',
-      peruntukan: w.peruntukan,
-      belanja: w.belanja,
-      tanggung: w.tanggung,
-      bakiSebenar: w.bakiSebenar,
-      prestasiPct: w.prestasiPct
+    currentWarrantRows = groups.map(g => ({
+      noWaran: g.noWaran || '-',
+      kategoriStatus: g.kategoriStatus,
+      project: g.project,
+      negeri: g.negeri,
+      tajuk: `${g.tajukWaran || g.tajukProjek || '-'} (${g.procurements.length} perolehan)`,
+      peruntukan: g.peruntukan,
+      belanja: g.totalBelanja,
+      tanggung: g.totalTanggung,
+      bakiSebenar: g.bakiSebenar,
+      prestasiPct: g.prestasiPct
     }));
 
     renderWarrantTableRows();
@@ -2150,7 +2036,7 @@
             callbacks: {
               label: function(ctx) {
                 const idx = ctx.dataIndex;
-                return `${ctx.label}: ${formatRM(ctx.parsed)} (${counts[idx]} rekod)`;
+                return `${ctx.label}: ${formatRM(ctx.parsed)} (${counts[idx]} waran)`;
               }
             }
           }
@@ -2164,10 +2050,11 @@
     const sorted = applySortComparator(currentProjRows, st.key, st.dir);
     updateSortIcons('proj', st.key, st.dir);
 
-    let sumProjCount = 0, sumProjSelesai = 0, sumProjBelum = 0, sumProjTerima = 0, sumProjBelanja = 0, sumProjTanggung = 0, sumProjBaki = 0;
+    let sumProjCount = 0, sumProjProc = 0, sumProjSelesai = 0, sumProjBelum = 0, sumProjTerima = 0, sumProjBelanja = 0, sumProjTanggung = 0, sumProjBaki = 0;
 
     document.getElementById('projectSummaryBody').innerHTML = sorted.map(m => {
       sumProjCount += m.count;
+      sumProjProc += m.procCount;
       sumProjSelesai += m.selesai;
       sumProjBelum += m.belum;
       sumProjTerima += m.peruntukan;
@@ -2179,7 +2066,7 @@
         <tr>
           <td><span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2 py-1">${m.project}</span></td>
           <td class="text-center">
-            <div class="fw-bold text-dark">${m.count}</div>
+            <div class="fw-bold text-dark">${m.count} Waran • ${m.procCount} Perolehan</div>
             <div class="mini-status-sub">
               <span class="text-success">${m.selesai} Selesai</span> | <span class="text-primary">${m.belum} Belum</span>
             </div>
@@ -2198,7 +2085,7 @@
       <tr>
         <td>JUMLAH</td>
         <td class="text-center">
-          <div>${sumProjCount}</div>
+          <div>${sumProjCount} Waran • ${sumProjProc} Perolehan</div>
           <div class="mini-status-sub">
             <span class="text-success">${sumProjSelesai} Selesai</span> | <span class="text-primary">${sumProjBelum} Belum</span>
           </div>
@@ -2218,10 +2105,11 @@
     const sorted = applySortComparator(currentStateRows, st.key, st.dir);
     updateSortIcons('state', st.key, st.dir);
 
-    let sumStCount = 0, sumStSelesai = 0, sumStBelum = 0, sumStPeruntukan = 0, sumStBelanja = 0, sumStTanggung = 0, sumStBaki = 0;
+    let sumStCount = 0, sumStProc = 0, sumStSelesai = 0, sumStBelum = 0, sumStPeruntukan = 0, sumStBelanja = 0, sumStTanggung = 0, sumStBaki = 0;
 
     document.getElementById('stateSummaryBody').innerHTML = sorted.map(m => {
       sumStCount += m.count;
+      sumStProc += m.procCount;
       sumStSelesai += m.selesai;
       sumStBelum += m.belum;
       sumStPeruntukan += m.peruntukan;
@@ -2233,7 +2121,7 @@
         <tr>
           <td class="fw-bold text-dark">${m.negeri}</td>
           <td class="text-center">
-            <div class="fw-bold text-dark">${m.count}</div>
+            <div class="fw-bold text-dark">${m.count} Waran • ${m.procCount} Perolehan</div>
             <div class="mini-status-sub">
               <span class="text-success">${m.selesai} Selesai</span> | <span class="text-primary">${m.belum} Belum</span>
             </div>
@@ -2253,7 +2141,7 @@
       <tr>
         <td>JUMLAH</td>
         <td class="text-center">
-          <div>${sumStCount}</div>
+          <div>${sumStCount} Waran • ${sumStProc} Perolehan</div>
           <div class="mini-status-sub">
             <span class="text-success">${sumStSelesai} Selesai</span> | <span class="text-primary">${sumStBelum} Belum</span>
           </div>
@@ -2382,66 +2270,38 @@
     const fTahun = document.getElementById('dashFilterTahun').value;
     const fJenis = document.getElementById('dashFilterJenis').value;
     const fNegeri = isAdminUser ? document.getElementById('dashFilterNegeri').value : 'SEMUA';
-    const fProjek = isAdminUser ? document.getElementById('dashFilterProjek').value : 'SEMUA';
+    const fProjek = document.getElementById('dashFilterProjek').value;
 
-    const matchingRecords = dofRecords.filter(r => {
-      if (fTahun !== 'SEMUA' && r.tahun !== fTahun) return false;
-      if (fJenis !== 'SEMUA' && getWarrantCategory(r.noWaran) !== fJenis) return false;
-      if (fNegeri !== 'SEMUA' && r.negeri !== fNegeri) return false;
-      if (fProjek !== 'SEMUA' && r.project !== fProjek) return false;
+    const matchingGroups = warrantGroups.filter(g => {
+      if (fTahun !== 'SEMUA' && g.tahun !== fTahun) return false;
+      if (fJenis !== 'SEMUA' && getWarrantCategory(g.noWaran) !== fJenis) return false;
+      if (fNegeri !== 'SEMUA' && g.negeri !== fNegeri) return false;
+      if (fProjek !== 'SEMUA' && g.project !== fProjek) return false;
 
       if (selectedEntityValue !== 'SEMUA') {
-        if (groupByField === 'NEGERI' && r.negeri !== selectedEntityValue) return false;
-        if (groupByField === 'PROJEK' && r.project !== selectedEntityValue) return false;
-        if (groupByField === 'WARAN' && r.noWaran !== selectedEntityValue) return false;
+        if (groupByField === 'NEGERI' && g.negeri !== selectedEntityValue) return false;
+        if (groupByField === 'PROJEK' && g.project !== selectedEntityValue) return false;
+        if (groupByField === 'WARAN' && g.noWaran !== selectedEntityValue) return false;
       }
       return true;
     });
 
-    const totalPeruntukanDiterima = matchingRecords.reduce((sum, r) => sum + r.peruntukan, 0);
-
-    const recordMap = {};
-    matchingRecords.forEach(r => {
-      recordMap[`${r.project}__${r.noWaran}`] = r;
-    });
+    const totalPeruntukanDiterima = matchingGroups.reduce((sum, g) => sum + g.peruntukan, 0);
 
     const events = [];
-    const warrantsWithAudit = new Set();
+    matchingGroups.forEach(g => {
+      const key = `${g.project}__${g.noWaran}`;
+      const dateOnly = (g.latestKemaskini || '').split(' ')[0];
+      if (!dateOnly || dateOnly === '-') return;
 
-    allAuditLogs.forEach(log => {
-      const key = `${log.projek}__${log.noWaran}`;
-      const rec = recordMap[key];
-      if (!rec) return;
-
-      const dateOnly = (log.tarikhMasa || '').split(' ')[0];
-      if (!dateOnly) return;
-
-      const entityName = groupByField === 'NEGERI' ? rec.negeri : (groupByField === 'PROJEK' ? rec.project : rec.noWaran);
-      if (!entityName) return;
-
-      warrantsWithAudit.add(key);
-      events.push({
-        date: dateOnly,
-        entity: entityName,
-        warrantKey: key,
-        komitmen: parseNumClient(log.belanjaBaru) + parseNumClient(log.tanggungBaru)
-      });
-    });
-
-    matchingRecords.forEach(rec => {
-      const key = `${rec.project}__${rec.noWaran}`;
-      if (warrantsWithAudit.has(key)) return;
-      const dateOnly = (rec.tarikhKemaskini || '').split(' ')[0];
-      if (!dateOnly) return;
-
-      const entityName = groupByField === 'NEGERI' ? rec.negeri : (groupByField === 'PROJEK' ? rec.project : rec.noWaran);
+      const entityName = groupByField === 'NEGERI' ? g.negeri : (groupByField === 'PROJEK' ? g.project : g.noWaran);
       if (!entityName) return;
 
       events.push({
         date: dateOnly,
         entity: entityName,
         warrantKey: key,
-        komitmen: rec.belanja + rec.tanggung
+        komitmen: g.totalBelanja + g.totalTanggung
       });
     });
 
@@ -2556,89 +2416,7 @@
     lineChartWaranInst = renderSingleLineChart('lineChartWaran', lineChartWaranInst, buildMultiLineConfig('WARAN', selWaran));
   }
 
-  function parseNumClient(val) {
-    if (typeof val === 'number') return val;
-    const n = parseFloat(String(val || '0').replace(/[^0-9.-]+/g, ''));
-    return isNaN(n) ? 0 : n;
-  }
-
-  // Pembina HTML Kad Waran (Digunakan untuk DOF dan AGRIMATCH)
-  function buildWarrantCardHtml(w, idx, sourceType) {
-    const isDone = (w.kategoriStatus === 'SELESAI');
-    const badgeStatus = isDone
-      ? '<span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Selesai</span>'
-      : '<span class="badge bg-primary bg-opacity-10 text-primary">Belum Selesai</span>';
-    const cardClass = isDone ? 'is-completed' : '';
-    const catLabel = getWarrantCategoryLabel(getWarrantCategory(w.noWaran));
-    const projBadgeClass = (sourceType === 'AGRIMATCH') ? 'badge text-white' : 'badge bg-primary';
-    const projBadgeStyle = (sourceType === 'AGRIMATCH') ? 'style="background:#6d28d9;"' : '';
-
-    return `
-      <div class="warrant-item ${cardClass}">
-        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-          <div>
-            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-              <span class="badge bg-secondary">Tahun ${w.tahun}</span>
-              <span class="${projBadgeClass}" ${projBadgeStyle}>${w.project}</span>
-              <span class="badge bg-light text-dark border">${w.negeri}</span>
-              <span class="badge bg-info bg-opacity-10 text-dark border">${catLabel}</span>
-              <span class="small text-secondary font-monospace">${w.noWaran || ''}</span>
-              ${badgeStatus}
-            </div>
-            <h6 class="fw-bold text-dark mb-0 mt-1" style="font-size: 1rem;">${w.tajukWaran || w.tajukProjek}</h6>
-            <div class="small text-secondary">${w.tajukProjek}</div>
-          </div>
-          <div class="d-flex gap-2">
-            <button class="btn btn-sm btn-light border fw-semibold" onclick="openHistory('${w.noWaran}', '${w.project}')">
-              <i class="bi bi-clock-history me-1"></i> Sejarah
-            </button>
-            <button class="btn btn-sm btn-outline-primary fw-semibold px-3" onclick="openEdit(${idx}, '${sourceType}')">
-              <i class="bi bi-pencil-square me-1"></i> Kemaskini
-            </button>
-          </div>
-        </div>
-
-        <div class="row g-2 mb-3">
-          <div class="col-6 col-md-2">
-            <div class="financial-box">
-              <div class="fin-label">Peruntukan</div>
-              <div class="fin-num text-dark">${formatRM(w.peruntukan)}</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-2">
-            <div class="financial-box">
-              <div class="fin-label">Perbelanjaan</div>
-              <div class="fin-num text-primary">${formatRM(w.belanja)}</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-2">
-            <div class="financial-box">
-              <div class="fin-label">Tanggung</div>
-              <div class="fin-num" style="color:#b45309;">${formatRM(w.tanggung)}</div>
-            </div>
-          </div>
-          <div class="col-6 col-md-3">
-            <div class="financial-box">
-              <div class="fin-label">Baki [Terima - (Belanja+Tanggung)]</div>
-              <div class="fin-num text-success">${formatRM(w.bakiSebenar)}</div>
-            </div>
-          </div>
-          <div class="col-12 col-md-3">
-            <div class="financial-box">
-              <div class="fin-label">Prestasi Perbelanjaan</div>
-              <div class="mt-1">${buildProgressBar(w.prestasiPct)}</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small text-secondary border-top pt-2">
-          <div><i class="bi bi-chat-left-text me-1"></i><strong class="text-dark">Catatan:</strong> ${w.catatan || '<em>Tiada catatan</em>'}</div>
-          <div class="font-monospace" style="font-size:0.76rem;"><i class="bi bi-clock me-1"></i>Kemaskini Terakhir: ${w.tarikhKemaskini || '-'}</div>
-        </div>
-      </div>
-    `;
-  }
-
+  // Paparan Kad Induk Waran -> Banyak Perolehan di Bawahnya
   function renderWarrantCards() {
     const searchQuery = (document.getElementById('listSearchInput').value || '').toLowerCase().trim();
     const fTahun = document.getElementById('listFilterTahun').value;
@@ -2647,85 +2425,336 @@
     const fNegeri = isAdminUser ? document.getElementById('listFilterNegeri').value : 'SEMUA';
     const fStatus = document.getElementById('listFilterStatus').value;
 
-    filteredWarrants = dofRecords.filter(r => {
-      const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
-      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
-      const matchProjek = (fProjek === 'SEMUA' || r.project === fProjek);
-      const matchNegeri = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
-      const matchStatus = (fStatus === 'SEMUA' || r.kategoriStatus === fStatus);
+    filteredWarrantGroups = warrantGroups.filter(g => {
+      const matchTahun = (fTahun === 'SEMUA' || g.tahun === fTahun);
+      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(g.noWaran) === fJenis);
+      const matchProjek = (fProjek === 'SEMUA' || g.project === fProjek);
+      const matchNegeri = (fNegeri === 'SEMUA' || g.negeri === fNegeri);
+      const matchStatus = (fStatus === 'SEMUA' || g.kategoriStatus === fStatus);
+
+      const matchProcSearch = g.procurements.some(p =>
+        (p.tajukPerolehan || '').toLowerCase().includes(searchQuery) ||
+        (p.namaPembekal || '').toLowerCase().includes(searchQuery) ||
+        (p.noRujukanDokumen || '').toLowerCase().includes(searchQuery) ||
+        (p.noBaucarBayaran || '').toLowerCase().includes(searchQuery)
+      );
+
       const matchSearch = !searchQuery ||
-        (r.noWaran || '').toLowerCase().includes(searchQuery) ||
-        (r.tajukWaran || '').toLowerCase().includes(searchQuery) ||
-        (r.tajukProjek || '').toLowerCase().includes(searchQuery);
+        (g.noWaran || '').toLowerCase().includes(searchQuery) ||
+        (g.tajukWaran || '').toLowerCase().includes(searchQuery) ||
+        (g.tajukProjek || '').toLowerCase().includes(searchQuery) ||
+        matchProcSearch;
+
       return matchTahun && matchJenis && matchProjek && matchNegeri && matchStatus && matchSearch;
     });
 
     const container = document.getElementById('warrantList');
-    if (filteredWarrants.length === 0) {
-      container.innerHTML = `<div class="pro-card p-4 text-center text-secondary">Tiada rekod waran DOF ditemui bagi tapisan ini.</div>`;
+    if (filteredWarrantGroups.length === 0) {
+      container.innerHTML = `<div class="pro-card p-4 text-center text-secondary">Tiada rekod waran ditemui bagi tapisan ini.</div>`;
       return;
     }
 
-    container.innerHTML = filteredWarrants.map((w, idx) => buildWarrantCardHtml(w, idx, 'DOF')).join('');
+    container.innerHTML = filteredWarrantGroups.map((g, gIdx) => {
+      const isDone = (g.kategoriStatus === 'SELESAI');
+      const badgeStatus = isDone
+        ? '<span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Semua Perolehan Selesai</span>'
+        : '<span class="badge bg-primary bg-opacity-10 text-primary">Aktif / Dalam Proses</span>';
+      const cardClass = isDone ? 'is-completed' : '';
+      const catLabel = getWarrantCategoryLabel(getWarrantCategory(g.noWaran));
+
+      let procTableHtml = '';
+      if (g.procurements.length === 0) {
+        procTableHtml = `
+          <div class="p-3 rounded-3 text-center small text-secondary" style="background:#f8fafc; border:1px dashed #cbd5e1;">
+            Belum ada tajuk perolehan didaftarkan di bawah waran ini. Klik butang <strong>+ Tambah Perolehan</strong> untuk mula merekod.
+          </div>
+        `;
+      } else {
+        const rowsHtml = g.procurements.map((p, pIdx) => {
+          const pBadge = (p.kategoriStatus === 'SELESAI')
+            ? '<span class="badge bg-success">SELESAI</span>'
+            : '<span class="badge bg-warning text-dark">DALAM PROSES</span>';
+
+          return `
+            <tr>
+              <td>
+                <div class="fw-bold text-dark">${p.tajukPerolehan || '-'}</div>
+                <div class="small text-secondary">
+                  <span class="badge bg-light text-dark border me-1">${p.jenisPerolehan || '-'}</span>
+                  ${p.namaPembekal ? `<i class="bi bi-building me-1"></i>${p.namaPembekal}` : ''}
+                </div>
+                ${p.noRujukanDokumen ? `<div class="small text-muted">Ruj/SST: ${p.noRujukanDokumen} ${p.tarikhDokumen ? `(${p.tarikhDokumen})` : ''}</div>` : ''}
+              </td>
+              <td>
+                ${p.noBaucarBayaran ? `<div class="fw-semibold text-success font-monospace">Baucar: ${p.noBaucarBayaran}</div>` : '<div class="small text-muted">Tiada baucar</div>'}
+                ${p.tarikhKerjaSiap ? `<div class="small text-secondary">Siap: ${p.tarikhKerjaSiap}</div>` : ''}
+              </td>
+              <td class="text-end fw-bold text-primary">${formatNum(p.belanja)}</td>
+              <td class="text-end fw-bold" style="color:#b45309;">${formatNum(p.tanggung)}</td>
+              <td class="text-center">${pBadge}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary fw-semibold" onclick="openEditProcurementModal(${gIdx}, ${pIdx})">
+                  <i class="bi bi-pencil-square me-1"></i> Kemaskini
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        procTableHtml = `
+          <div class="table-responsive rounded-3 border">
+            <table class="table procurement-subtable mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 34%;">Tajuk Perolehan &amp; Pembekal</th>
+                  <th style="width: 18%;">Baucar &amp; Tarikh Siap</th>
+                  <th class="text-end" style="width: 13%;">Belanja (RM)</th>
+                  <th class="text-end" style="width: 13%;">Tanggung (RM)</th>
+                  <th class="text-center" style="width: 11%;">Status</th>
+                  <th class="text-end" style="width: 11%;">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="warrant-item ${cardClass}">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+            <div>
+              <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                <span class="badge bg-secondary">Tahun ${g.tahun}</span>
+                <span class="badge bg-primary">${g.project}</span>
+                <span class="badge bg-light text-dark border">${g.negeri}</span>
+                <span class="badge bg-info bg-opacity-10 text-dark border">${catLabel}</span>
+                <span class="small fw-bold text-dark font-monospace">${g.noWaran || ''}</span>
+                ${g.tarikhWaran ? `<span class="small text-secondary">(${g.tarikhWaran})</span>` : ''}
+                ${badgeStatus}
+              </div>
+              <h6 class="fw-bold text-dark mb-0 mt-1" style="font-size: 1rem;">${g.tajukWaran || g.tajukProjek}</h6>
+              <div class="small text-secondary">${g.tajukProjek}</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-sm btn-light border fw-semibold" onclick="openHistory('${g.noWaran}', '${g.project}')">
+                <i class="bi bi-clock-history me-1"></i> Sejarah
+              </button>
+              <button class="btn btn-sm btn-primary fw-semibold px-3" onclick="openAddProcurementModal(${gIdx})">
+                <i class="bi bi-plus-circle me-1"></i> Tambah Perolehan
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Kewangan Induk Waran -->
+          <div class="row g-2 mb-3">
+            <div class="col-6 col-md-2">
+              <div class="financial-box">
+                <div class="fin-label">Peruntukan Waran</div>
+                <div class="fin-num text-dark">${formatRM(g.peruntukan)}</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-2">
+              <div class="financial-box">
+                <div class="fin-label">Jumlah Belanja</div>
+                <div class="fin-num text-primary">${formatRM(g.totalBelanja)}</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-2">
+              <div class="financial-box">
+                <div class="fin-label">Jumlah Tanggung</div>
+                <div class="fin-num" style="color:#b45309;">${formatRM(g.totalTanggung)}</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="financial-box">
+                <div class="fin-label">Baki [Waran - (Belanja+Tanggung)]</div>
+                <div class="fin-num text-success">${formatRM(g.bakiSebenar)}</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-3">
+              <div class="financial-box">
+                <div class="fin-label">Prestasi Perbelanjaan</div>
+                <div class="mt-1">${buildProgressBar(g.prestasiPct)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Senarai Pecahan Perolehan di Bawah Waran -->
+          <div class="mb-2">
+            <div class="small fw-bold text-secondary mb-2">
+              <i class="bi bi-diagram-3 me-1"></i> Pecahan Perolehan Di Bawah Waran Ini (${g.procurements.length} item):
+            </div>
+            ${procTableHtml}
+          </div>
+
+          <div class="d-flex justify-content-end align-items-center small text-secondary pt-1">
+            <div class="font-monospace" style="font-size:0.75rem;"><i class="bi bi-clock me-1"></i>Kemaskini Terakhir: ${g.latestKemaskini}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
-  // Paparan Khas AGRIMATCH (KPKM)
-  function renderAgrimatchSection() {
-    const fTahun = document.getElementById('agriFilterTahun').value;
-    const fJenis = document.getElementById('agriFilterJenis').value;
-    const fNegeri = isAdminUser ? document.getElementById('agriFilterNegeri').value : 'SEMUA';
-    const fStatus = document.getElementById('agriFilterStatus').value;
-    const searchQuery = (document.getElementById('agriSearchInput').value || '').toLowerCase().trim();
+  // Buka Modal Tambah Perolehan Baharu di Bawah Waran
+  function openAddProcurementModal(gIdx) {
+    const g = filteredWarrantGroups[gIdx];
+    document.getElementById('procMode').value = 'ADD';
+    document.getElementById('procProjectName').value = g.project;
+    document.getElementById('procRowIndex').value = g.anchorRowIndex;
+    document.getElementById('procNoWaran').value = g.noWaran;
+    document.getElementById('procWarrantNegeri').value = g.negeri;
+    document.getElementById('procBakiTersediaRaw').value = g.bakiSebenar;
 
-    const labelTahun = (fTahun === 'SEMUA') ? 'Semua Tahun' : `Tahun ${fTahun}`;
-    document.querySelectorAll('.agri-year-badge').forEach(el => {
-      el.textContent = labelTahun;
-    });
+    document.getElementById('procModalTitle').textContent = 'Tambah Tajuk Perolehan Baharu';
+    document.getElementById('procModalSub').textContent = `Tahun ${g.tahun} • Projek ${g.project} • ${g.negeri} • Waran ${g.noWaran}`;
+    document.getElementById('procWarrantTitleDisplay').textContent = g.tajukWaran || g.tajukProjek;
+    document.getElementById('procPeruntukanDisplay').textContent = formatRM(g.peruntukan);
+    document.getElementById('procBakiDisplay').textContent = formatRM(g.bakiSebenar);
 
-    filteredAgrimatchWarrants = agrimatchRecords.filter(r => {
-      const matchTahun = (fTahun === 'SEMUA' || r.tahun === fTahun);
-      const matchJenis = (fJenis === 'SEMUA' || getWarrantCategory(r.noWaran) === fJenis);
-      const matchNegeri = (fNegeri === 'SEMUA' || r.negeri === fNegeri);
-      const matchStatus = (fStatus === 'SEMUA' || r.kategoriStatus === fStatus);
-      const matchSearch = !searchQuery ||
-        (r.noWaran || '').toLowerCase().includes(searchQuery) ||
-        (r.tajukWaran || '').toLowerCase().includes(searchQuery) ||
-        (r.tajukProjek || '').toLowerCase().includes(searchQuery);
-      return matchTahun && matchJenis && matchNegeri && matchStatus && matchSearch;
-    });
+    document.getElementById('procTarikhWaran').value = toInputDateFormat(g.tarikhWaran);
+    document.getElementById('procJenisPerolehan').value = 'Perolehan Terus';
+    document.getElementById('procTajukPerolehan').value = '';
+    document.getElementById('procNoRujukan').value = '';
+    document.getElementById('procTarikhDokumen').value = '';
+    document.getElementById('procNamaPembekal').value = '';
+    document.getElementById('procTarikhSiap').value = '';
+    document.getElementById('procNoBaucar').value = '';
+    document.getElementById('procBelanja').value = 0;
+    document.getElementById('procTanggung').value = 0;
+    document.getElementById('procCatatan').value = '';
 
-    let totP = 0, totB = 0, totT = 0, totBaki = 0, cSelesai = 0, cBelum = 0;
-    filteredAgrimatchWarrants.forEach(r => {
-      totP += r.peruntukan;
-      totB += r.belanja;
-      totT += r.tanggung;
-      totBaki += r.bakiSebenar;
-      if (r.kategoriStatus === 'SELESAI') cSelesai++;
-      else cBelum++;
-    });
+    document.getElementById('procBaucarWarningBox').classList.add('d-none');
+    previewProcurementStatus();
+    procurementModal.show();
+  }
 
-    const pctB = totP > 0 ? (totB / totP) * 100 : 0;
-    const pctKom = totP > 0 ? ((totB + totT) / totP) * 100 : 0;
-    const pctSiap = filteredAgrimatchWarrants.length > 0 ? (cSelesai / filteredAgrimatchWarrants.length) * 100 : 0;
+  // Buka Modal Kemaskini Perolehan Sedia Ada
+  function openEditProcurementModal(gIdx, pIdx) {
+    const g = filteredWarrantGroups[gIdx];
+    const p = g.procurements[pIdx];
+    const bakiDenganItemIni = g.bakiSebenar + p.belanja + p.tanggung;
 
-    document.getElementById('agriKpiPeruntukan').textContent = formatRM(totP);
-    document.getElementById('agriKpiBilWaran').textContent = `${filteredAgrimatchWarrants.length} rekod waran`;
-    document.getElementById('agriKpiSelesai').textContent = cSelesai;
-    document.getElementById('agriKpiBelum').textContent = cBelum;
-    document.getElementById('agriKpiKadarSelesai').textContent = `Siap: ${pctSiap.toFixed(1)}%`;
-    document.getElementById('agriKpiBelanja').textContent = formatRM(totB);
-    document.getElementById('agriKpiPrestasi').textContent = `Prestasi: ${pctB.toFixed(1)}%`;
-    document.getElementById('agriKpiTanggung').textContent = formatRM(totT);
-    document.getElementById('agriKpiKomitmen').textContent = `Komitmen: ${pctKom.toFixed(1)}%`;
-    document.getElementById('agriKpiBaki').textContent = formatRM(totBaki);
+    document.getElementById('procMode').value = 'EDIT';
+    document.getElementById('procProjectName').value = p.project;
+    document.getElementById('procRowIndex').value = p.rowIndex;
+    document.getElementById('procNoWaran').value = p.noWaran;
+    document.getElementById('procWarrantNegeri').value = p.negeri;
+    document.getElementById('procBakiTersediaRaw').value = bakiDenganItemIni;
 
-    const container = document.getElementById('agrimatchWarrantList');
-    if (filteredAgrimatchWarrants.length === 0) {
-      container.innerHTML = `<div class="pro-card p-4 text-center text-secondary">Tiada rekod waran AGRIMATCH (KPKM) ditemui bagi PTJ / tapisan ini.</div>`;
+    document.getElementById('procModalTitle').textContent = 'Kemaskini Rekod Perolehan';
+    document.getElementById('procModalSub').textContent = `Tahun ${p.tahun} • Projek ${p.project} • ${p.negeri} • Waran ${p.noWaran}`;
+    document.getElementById('procWarrantTitleDisplay').textContent = g.tajukWaran || g.tajukProjek;
+    document.getElementById('procPeruntukanDisplay').textContent = formatRM(g.peruntukan);
+    document.getElementById('procBakiDisplay').textContent = formatRM(g.bakiSebenar);
+
+    document.getElementById('procTarikhWaran').value = toInputDateFormat(p.tarikhWaran || g.tarikhWaran);
+    document.getElementById('procJenisPerolehan').value = p.jenisPerolehan || 'Perolehan Terus';
+    document.getElementById('procTajukPerolehan').value = p.tajukPerolehan || '';
+    document.getElementById('procNoRujukan').value = p.noRujukanDokumen || '';
+    document.getElementById('procTarikhDokumen').value = toInputDateFormat(p.tarikhDokumen);
+    document.getElementById('procNamaPembekal').value = p.namaPembekal || '';
+    document.getElementById('procTarikhSiap').value = toInputDateFormat(p.tarikhKerjaSiap);
+    document.getElementById('procNoBaucar').value = p.noBaucarBayaran || '';
+    document.getElementById('procBelanja').value = p.belanja;
+    document.getElementById('procTanggung').value = p.tanggung;
+    document.getElementById('procCatatan').value = p.catatan || '';
+
+    document.getElementById('procBaucarWarningBox').classList.add('d-none');
+    previewProcurementStatus();
+    procurementModal.show();
+  }
+
+  function previewProcurementStatus() {
+    const noBaucar = (document.getElementById('procNoBaucar').value || '').trim();
+    const tanggung = parseFloat(document.getElementById('procTanggung').value) || 0;
+    const hint = document.getElementById('procStatusHint');
+    const warnBox = document.getElementById('procBaucarWarningBox');
+
+    if (noBaucar !== '' && tanggung > 0) {
+      warnBox.classList.remove('d-none');
+    } else {
+      warnBox.classList.add('d-none');
+    }
+
+    if (noBaucar !== '') {
+      hint.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Status Perolehan akan direkodkan secara automatik sebagai <strong>SELESAI</strong> kerana No. Baucar Bayaran telah diisi.</span>`;
+    } else {
+      hint.innerHTML = `<span class="text-primary">Status Perolehan akan direkodkan sebagai <strong>DALAM PROSES (BELUM SELESAI)</strong> sehingga No. Baucar Bayaran diisi.</span>`;
+    }
+  }
+
+  async function saveProcurement() {
+    const mode = document.getElementById('procMode').value;
+    const tajukPerolehan = (document.getElementById('procTajukPerolehan').value || '').trim();
+    const noBaucar = (document.getElementById('procNoBaucar').value || '').trim();
+    const tanggung = parseFloat(document.getElementById('procTanggung').value) || 0;
+
+    if (!tajukPerolehan) {
+      alert('Sila masukkan Tajuk Perolehan.');
+      return;
+    }
+    if (noBaucar !== '' && tanggung > 0) {
+      document.getElementById('procBaucarWarningBox').classList.remove('d-none');
       return;
     }
 
-    container.innerHTML = filteredAgrimatchWarrants.map((w, idx) => buildWarrantCardHtml(w, idx, 'AGRIMATCH')).join('');
+    const payload = {
+      projectName: document.getElementById('procProjectName').value,
+      loginNegeri: loginNegeri,
+      kodAkses: loginKodAkses,
+      anchorRowIndex: document.getElementById('procRowIndex').value,
+      rowIndex: document.getElementById('procRowIndex').value,
+      noWaran: document.getElementById('procNoWaran').value,
+      warrantNegeri: document.getElementById('procWarrantNegeri').value,
+      tarikhWaran: fromInputDateFormat(document.getElementById('procTarikhWaran').value),
+      jenisPerolehan: document.getElementById('procJenisPerolehan').value,
+      tajukPerolehan: tajukPerolehan,
+      noRujukanDokumen: document.getElementById('procNoRujukan').value,
+      tarikhDokumen: fromInputDateFormat(document.getElementById('procTarikhDokumen').value),
+      namaPembekal: document.getElementById('procNamaPembekal').value,
+      tarikhKerjaSiap: fromInputDateFormat(document.getElementById('procTarikhSiap').value),
+      noBaucarBayaran: noBaucar,
+      perbelanjaan: document.getElementById('procBelanja').value,
+      tanggung: document.getElementById('procTanggung').value,
+      catatan: document.getElementById('procCatatan').value
+    };
+
+    const actionName = (mode === 'ADD') ? 'addProcurement' : 'updateProcurement';
+
+    showLoader(true);
+    try {
+      const res = await callApi(actionName, payload);
+      showLoader(false);
+      if (res.success) {
+        procurementModal.hide();
+        await loadAllDashboardData(true);
+      } else {
+        alert('Gagal menyimpan rekod: ' + res.message);
+      }
+    } catch (err) {
+      showLoader(false);
+      alert('Gagal menyimpan rekod: ' + err.message);
+    }
+  }
+
+  function toInputDateFormat(ddmmyyyy) {
+    if (!ddmmyyyy) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(ddmmyyyy)) return ddmmyyyy;
+    const parts = ddmmyyyy.split('/');
+    if (parts.length === 3) {
+      return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
+    }
+    return '';
+  }
+
+  function fromInputDateFormat(yyyymmdd) {
+    if (!yyyymmdd) return '';
+    const parts = yyyymmdd.split('-');
+    if (parts.length === 3) {
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+    return yyyymmdd;
   }
 
   async function janaLaporanExcel() {
@@ -2809,6 +2838,7 @@
             <span class="fw-bold text-dark small"><i class="bi bi-person-badge me-1"></i>${l.pengguna}</span>
             <span class="small text-secondary font-monospace">${l.tarikhMasa}</span>
           </div>
+          <div class="small fw-semibold text-dark mb-1">${l.tajukProjek || '-'}</div>
           <div class="small mb-1">
             Perbelanjaan: <span class="text-decoration-line-through text-muted">RM ${l.belanjaLama}</span> <i class="bi bi-arrow-right mx-1"></i> <strong class="text-primary">RM ${l.belanjaBaru}</strong>
             <span class="mx-2">|</span>
@@ -2821,111 +2851,13 @@
     historyModal.show();
   }
 
-  function openEdit(idx, sourceType = 'DOF') {
-    const w = (sourceType === 'AGRIMATCH') ? filteredAgrimatchWarrants[idx] : filteredWarrants[idx];
-    document.getElementById('editProjectName').value = w.project;
-    document.getElementById('editRowIndex').value = w.rowIndex;
-    document.getElementById('editNoWaran').value = w.noWaran;
-    document.getElementById('editPeruntukanRaw').value = w.peruntukan;
-    document.getElementById('modalNoWaran').textContent = `Tahun ${w.tahun} • Projek ${w.project} • ${w.negeri} • ${w.noWaran}`;
-    document.getElementById('modalTajuk').textContent = w.tajukWaran || w.tajukProjek;
-    document.getElementById('modalPeruntukan').textContent = formatRM(w.peruntukan);
-    document.getElementById('editBelanja').value = w.belanja;
-    document.getElementById('editTanggung').value = w.tanggung;
-    document.getElementById('editSelesai').checked = (w.statusWaren === 'SELESAI');
-    document.getElementById('editCatatan').value = w.catatan || '';
-
-    document.getElementById('tanggungWarningBox').classList.add('d-none');
-    previewStatusRule();
-    editModal.show();
-  }
-
-  function handleSelesaiToggle() {
-    const tanggungVal = (document.getElementById('editTanggung').value || '').trim();
-    const tanggungNum = parseFloat(tanggungVal) || 0;
-    const selesaiCheckbox = document.getElementById('editSelesai');
-    const tangWarning = document.getElementById('tanggungWarningBox');
-
-    if (selesaiCheckbox.checked && tanggungNum > 0) {
-      selesaiCheckbox.checked = false;
-      tangWarning.classList.remove('d-none');
-    } else {
-      tangWarning.classList.add('d-none');
-    }
-    previewStatusRule();
-  }
-
-  function previewStatusRule() {
-    const peruntukan = parseFloat(document.getElementById('editPeruntukanRaw').value) || 0;
-    const belanja = parseFloat(document.getElementById('editBelanja').value) || 0;
-    const tanggung = parseFloat(document.getElementById('editTanggung').value) || 0;
-    const selesaiCheckbox = document.getElementById('editSelesai');
-    const hint = document.getElementById('statusRuleHint');
-    const tangWarning = document.getElementById('tanggungWarningBox');
-
-    if (selesaiCheckbox.checked && tanggung > 0) {
-      selesaiCheckbox.checked = false;
-      tangWarning.classList.remove('d-none');
-    } else if (tanggung === 0) {
-      tangWarning.classList.add('d-none');
-    }
-
-    const isSelesai = selesaiCheckbox.checked;
-    const pct = peruntukan > 0 ? (belanja / peruntukan) * 100 : 0;
-
-    if (isSelesai) {
-      hint.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>Waran akan direkodkan sebagai <strong>SELESAI</strong> (Prestasi semasa: ${pct.toFixed(1)}%).</span>`;
-    } else {
-      hint.innerHTML = `<span class="text-primary">Waran akan direkodkan sebagai <strong>BELUM SELESAI</strong>. Kosongkan Tanggungan Terkini (RM 0.00) untuk menandakan waran selesai.</span>`;
-    }
-  }
-
-  async function saveUpdate() {
-    const tanggung = parseFloat(document.getElementById('editTanggung').value) || 0;
-    const isSelesai = document.getElementById('editSelesai').checked;
-
-    if (isSelesai && tanggung > 0) {
-      document.getElementById('editSelesai').checked = false;
-      document.getElementById('tanggungWarningBox').classList.remove('d-none');
-      previewStatusRule();
-      return;
-    }
-
-    const payload = {
-      projectName: document.getElementById('editProjectName').value,
-      loginNegeri: loginNegeri,
-      kodAkses: loginKodAkses,
-      rowIndex: document.getElementById('editRowIndex').value,
-      noWaran: document.getElementById('editNoWaran').value,
-      perbelanjaan: document.getElementById('editBelanja').value,
-      tanggung: document.getElementById('editTanggung').value,
-      isSelesai: isSelesai,
-      catatan: document.getElementById('editCatatan').value
-    };
-
-    showLoader(true);
-    try {
-      const res = await callApi('updateWarrant', payload);
-      showLoader(false);
-      if (res.success) {
-        editModal.hide();
-        await loadAllDashboardData(true);
-      } else {
-        alert('Gagal mengemaskini: ' + res.message);
-      }
-    } catch (err) {
-      showLoader(false);
-      alert('Gagal mengemaskini: ' + err.message);
-    }
-  }
-
   function logout() {
     loginNegeri = '';
     loginKodAkses = '';
     isAdminUser = false;
     allocatedBudgetsMap = {};
-    dofRecords = [];
-    agrimatchRecords = [];
+    allRecords = [];
+    warrantGroups = [];
     allAuditLogs = [];
     complianceList = [];
     document.getElementById('kodAksesInput').value = '';
