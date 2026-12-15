@@ -19,7 +19,7 @@
       --text-primary: #0f172a;
       --text-secondary: #64748b;
       --accent-navy: #0f172a;
-      --sidebar-width: 275px;
+      --sidebar-width: 265px;
     }
 
     body {
@@ -50,7 +50,7 @@
     }
 
     /* =====================================================================
-       NAVIGASI SISI KIRI (DESKTOP: BOLEH HIDE / UNHIDE)
+       NAVIGASI SISI KIRI (DESKTOP: DIKUNCI TERBUKA SECARA TETAP)
        ===================================================================== */
     .desktop-sidebar {
       position: fixed;
@@ -60,16 +60,12 @@
       width: var(--sidebar-width);
       background: #ffffff;
       border-right: 1px solid var(--border-subtle);
-      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
-      z-index: 1045;
-      padding: 1rem 0.9rem;
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.06);
+      z-index: 1040;
+      padding: 5.3rem 0.9rem 1rem 0.9rem;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .desktop-sidebar.is-hidden {
-      transform: translateX(-100%);
     }
 
     .sidebar-nav-btn {
@@ -109,16 +105,12 @@
     }
 
     @media (min-width: 992px) {
-      body.has-sidebar-open main.app-main-container {
+      body.has-sidebar-locked main.app-main-container {
         margin-left: var(--sidebar-width);
         width: calc(100% - var(--sidebar-width));
         max-width: none;
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-        transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-      main.app-main-container {
-        transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        padding-left: 1.4rem;
+        padding-right: 1.4rem;
       }
       .mobile-bottom-nav {
         display: none !important;
@@ -129,8 +121,7 @@
        BAR NAVIGASI BAWAH (SMARTPHONE < 992px)
        ===================================================================== */
     @media (max-width: 991.98px) {
-      .desktop-sidebar,
-      #desktopSidebarToggleBtn {
+      .desktop-sidebar {
         display: none !important;
       }
       body.logged-in-mobile {
@@ -400,47 +391,72 @@
       }
     }
 
-    /* Kad Induk Waran & Senarai Perolehan di Dalamnya */
+    /* =====================================================================
+       KAD INDUK WARAN: SUSUNAN KOTAK A (INFO) & KOTAK B (BUTTON TINDAKAN)
+       ===================================================================== */
     .warrant-item {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 1.25rem;
-      margin-bottom: 1.15rem;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.1rem;
     }
     .warrant-item.is-completed {
       background: #fafdfb;
       border-color: #bbf7d0;
     }
+    .warrant-box-a {
+      padding-right: 0.5rem;
+    }
+    .warrant-box-b {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.85rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    @media (min-width: 992px) {
+      .warrant-box-a {
+        border-right: 1px dashed #cbd5e1;
+        padding-right: 1.1rem;
+      }
+    }
+
     .financial-box {
       background: #f8fafc;
       border: 1px solid #f1f5f9;
-      border-radius: 10px;
-      padding: 0.65rem 0.8rem;
+      border-radius: 9px;
+      padding: 0.5rem 0.65rem;
     }
     .fin-label {
-      font-size: 0.66rem;
+      font-size: 0.61rem;
       font-weight: 700;
       color: #64748b;
       text-transform: uppercase;
+      line-height: 1.15;
     }
     .fin-num {
-      font-size: 0.88rem;
+      font-size: 0.83rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       margin-top: 2px;
     }
+
     .procurement-subtable th {
       background-color: #f1f5f9;
       color: #475569;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 0.55rem 0.6rem;
+      padding: 0.45rem 0.55rem;
     }
     .procurement-subtable td {
-      font-size: 0.81rem;
-      padding: 0.65rem 0.6rem;
+      font-size: 0.78rem;
+      padding: 0.55rem 0.55rem;
       vertical-align: middle;
     }
 
@@ -474,12 +490,8 @@
 <header class="top-navbar">
   <div class="container-fluid px-3 px-lg-4">
     <div class="row align-items-center g-2">
-      <!-- Kiri: Butang Hide/Unhide Menu Navigasi untuk Komputer -->
-      <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-start align-items-center">
-        <button id="desktopSidebarToggleBtn" class="btn btn-sm btn-outline-light fw-semibold d-none" onclick="toggleDesktopSidebar()" title="Sembunyi / Papar Menu Navigasi">
-          <i class="bi bi-layout-sidebar-inset me-1"></i> Menu Navigasi
-        </button>
-      </div>
+      <!-- Kiri: Ruang Seimbang -->
+      <div class="col-12 col-lg-3 d-none d-lg-flex align-items-center"></div>
 
       <!-- Tengah: Logo DOF + Tajuk Sistem -->
       <div class="col-12 col-lg-6 text-center">
@@ -508,14 +520,8 @@
   </div>
 </header>
 
-<!-- PANEL MENU NAVIGASI SISI KIRI (AGRIMATCH DIGABUNGKAN DALAM SENARAI PROJEK UTAMA) -->
-<aside id="desktopSidebar" class="desktop-sidebar is-hidden d-none">
-  <div class="d-flex justify-content-end align-items-center pb-2 mb-2 border-bottom">
-    <button class="btn btn-sm btn-light border" onclick="toggleDesktopSidebar()" title="Sembunyikan Menu">
-      <i class="bi bi-chevron-left"></i>
-    </button>
-  </div>
-
+<!-- PANEL MENU NAVIGASI SISI KIRI (DIKUNCI TERBUKA SECARA TETAP PADA DESKTOP) -->
+<aside id="desktopSidebar" class="desktop-sidebar d-none">
   <div class="d-flex flex-column gap-2">
     <button class="sidebar-nav-btn active" data-nav-target="tab-overview" onclick="switchMainSection('tab-overview')">
       <i class="bi bi-grid-1x2"></i>
@@ -1287,7 +1293,6 @@
   let loginNegeri = '';
   let loginKodAkses = '';
   let isAdminUser = false;
-  let isDesktopSidebarOpen = false;
   let allocatedBudgetsMap = {};
   let allRecords = [];
   let warrantGroups = [];
@@ -1400,23 +1405,6 @@
     });
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function toggleDesktopSidebar(forceState) {
-    const sidebar = document.getElementById('desktopSidebar');
-    if (typeof forceState === 'boolean') {
-      isDesktopSidebarOpen = forceState;
-    } else {
-      isDesktopSidebarOpen = !isDesktopSidebarOpen;
-    }
-
-    if (isDesktopSidebarOpen) {
-      sidebar.classList.remove('is-hidden');
-      document.body.classList.add('has-sidebar-open');
-    } else {
-      sidebar.classList.add('is-hidden');
-      document.body.classList.remove('has-sidebar-open');
-    }
   }
 
   async function callApi(action, payload = {}) {
@@ -1547,11 +1535,10 @@
       document.getElementById('refreshBtn').classList.remove('d-none');
       document.getElementById('notifBellBtn').classList.remove('d-none');
 
-      document.getElementById('desktopSidebarToggleBtn').classList.remove('d-none');
+      // Kunci Menu Navigasi Sisi Kiri Terbuka Secara Tetap pada Desktop
       document.getElementById('desktopSidebar').classList.remove('d-none');
       document.getElementById('mobileBottomNav').classList.remove('d-none');
-      document.body.classList.add('logged-in-mobile');
-      toggleDesktopSidebar(false);
+      document.body.classList.add('has-sidebar-locked', 'logged-in-mobile');
 
       switchMainSection('tab-overview');
       await loadAllDashboardData(true);
@@ -2416,7 +2403,9 @@
     lineChartWaranInst = renderSingleLineChart('lineChartWaran', lineChartWaranInst, buildMultiLineConfig('WARAN', selWaran));
   }
 
-  // Paparan Kad Induk Waran -> Banyak Perolehan di Bawahnya
+  // =========================================================================
+  // PAPARAN KAD INDUK WARAN: KOTAK A (INFO WARAN & PEROLEHAN) | KOTAK B (BUTTON)
+  // =========================================================================
   function renderWarrantCards() {
     const searchQuery = (document.getElementById('listSearchInput').value || '').toLowerCase().trim();
     const fTahun = document.getElementById('listFilterTahun').value;
@@ -2462,15 +2451,16 @@
       const cardClass = isDone ? 'is-completed' : '';
       const catLabel = getWarrantCategoryLabel(getWarrantCategory(g.noWaran));
 
+      // Kandungan Jadual Pecahan Perolehan di dalam Kotak A
       let procTableHtml = '';
       if (g.procurements.length === 0) {
         procTableHtml = `
-          <div class="p-3 rounded-3 text-center small text-secondary" style="background:#f8fafc; border:1px dashed #cbd5e1;">
-            Belum ada tajuk perolehan didaftarkan di bawah waran ini. Klik butang <strong>+ Tambah Perolehan</strong> untuk mula merekod.
+          <div class="p-2 px-3 rounded-3 text-center small text-secondary" style="background:#f8fafc; border:1px dashed #cbd5e1;">
+            Belum ada tajuk perolehan didaftarkan. Klik <strong>+ Tambah Perolehan</strong> di sebelah kanan untuk mula merekod.
           </div>
         `;
       } else {
-        const rowsHtml = g.procurements.map((p, pIdx) => {
+        const rowsHtml = g.procurements.map((p) => {
           const pBadge = (p.kategoriStatus === 'SELESAI')
             ? '<span class="badge bg-success">SELESAI</span>'
             : '<span class="badge bg-warning text-dark">DALAM PROSES</span>';
@@ -2492,11 +2482,6 @@
               <td class="text-end fw-bold text-primary">${formatNum(p.belanja)}</td>
               <td class="text-end fw-bold" style="color:#b45309;">${formatNum(p.tanggung)}</td>
               <td class="text-center">${pBadge}</td>
-              <td class="text-end">
-                <button class="btn btn-sm btn-outline-primary fw-semibold" onclick="openEditProcurementModal(${gIdx}, ${pIdx})">
-                  <i class="bi bi-pencil-square me-1"></i> Kemaskini
-                </button>
-              </td>
             </tr>
           `;
         }).join('');
@@ -2506,12 +2491,11 @@
             <table class="table procurement-subtable mb-0">
               <thead>
                 <tr>
-                  <th style="width: 34%;">Tajuk Perolehan &amp; Pembekal</th>
-                  <th style="width: 18%;">Baucar &amp; Tarikh Siap</th>
+                  <th style="width: 40%;">Tajuk Perolehan &amp; Pembekal</th>
+                  <th style="width: 22%;">Baucar &amp; Tarikh Siap</th>
                   <th class="text-end" style="width: 13%;">Belanja (RM)</th>
                   <th class="text-end" style="width: 13%;">Tanggung (RM)</th>
-                  <th class="text-center" style="width: 11%;">Status</th>
-                  <th class="text-end" style="width: 11%;">Tindakan</th>
+                  <th class="text-center" style="width: 12%;">Status</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
@@ -2520,76 +2504,109 @@
         `;
       }
 
+      // Butang Kemaskini Bagi Setiap Item Perolehan di Dalam Kotak B
+      let procActionButtonsHtml = '';
+      if (g.procurements.length > 0) {
+        procActionButtonsHtml = `
+          <div class="border-top pt-2">
+            <div class="fin-label mb-1">Kemaskini Perolehan (${g.procurements.length})</div>
+            <div class="d-flex flex-column gap-1">
+              ${g.procurements.map((p, pIdx) => {
+                const shortTitle = (p.tajukPerolehan && p.tajukPerolehan !== '-')
+                  ? (p.tajukPerolehan.length > 22 ? p.tajukPerolehan.substring(0, 22) + '...' : p.tajukPerolehan)
+                  : `Perolehan #${pIdx + 1}`;
+                return `
+                  <button class="btn btn-sm btn-outline-primary fw-semibold w-100 text-start d-flex justify-content-between align-items-center" onclick="openEditProcurementModal(${gIdx}, ${pIdx})" title="${p.tajukPerolehan || 'Kemaskini Perolehan'}">
+                    <span class="text-truncate me-1" style="font-size:0.75rem;">${pIdx + 1}. ${shortTitle}</span>
+                    <i class="bi bi-pencil-square flex-shrink-0"></i>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
       return `
         <div class="warrant-item ${cardClass}">
-          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-            <div>
-              <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-                <span class="badge bg-secondary">Tahun ${g.tahun}</span>
-                <span class="badge bg-primary">${g.project}</span>
-                <span class="badge bg-light text-dark border">${g.negeri}</span>
-                <span class="badge bg-info bg-opacity-10 text-dark border">${catLabel}</span>
-                <span class="small fw-bold text-dark font-monospace">${g.noWaran || ''}</span>
-                ${g.tarikhWaran ? `<span class="small text-secondary">(${g.tarikhWaran})</span>` : ''}
-                ${badgeStatus}
+          <div class="row g-3 align-items-stretch">
+            <!-- KOTAK A: MAKLUMAT WARAN & PECAHAN PEROLEHAN -->
+            <div class="col-12 col-lg-9 warrant-box-a">
+              <div class="mb-2">
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                  <span class="badge bg-secondary">Tahun ${g.tahun}</span>
+                  <span class="badge bg-primary">${g.project}</span>
+                  <span class="badge bg-light text-dark border">${g.negeri}</span>
+                  <span class="badge bg-info bg-opacity-10 text-dark border">${catLabel}</span>
+                  <span class="small fw-bold text-dark font-monospace">${g.noWaran || ''}</span>
+                  ${g.tarikhWaran ? `<span class="small text-secondary">(${g.tarikhWaran})</span>` : ''}
+                  ${badgeStatus}
+                </div>
+                <h6 class="fw-bold text-dark mb-0 mt-1" style="font-size: 0.96rem;">${g.tajukWaran || g.tajukProjek}</h6>
+                <div class="small text-secondary" style="font-size: 0.78rem;">${g.tajukProjek}</div>
               </div>
-              <h6 class="fw-bold text-dark mb-0 mt-1" style="font-size: 1rem;">${g.tajukWaran || g.tajukProjek}</h6>
-              <div class="small text-secondary">${g.tajukProjek}</div>
-            </div>
-            <div class="d-flex gap-2 flex-wrap">
-              <button class="btn btn-sm btn-light border fw-semibold" onclick="openHistory('${g.noWaran}', '${g.project}')">
-                <i class="bi bi-clock-history me-1"></i> Sejarah
-              </button>
-              <button class="btn btn-sm btn-primary fw-semibold px-3" onclick="openAddProcurementModal(${gIdx})">
-                <i class="bi bi-plus-circle me-1"></i> Tambah Perolehan
-              </button>
-            </div>
-          </div>
 
-          <!-- Ringkasan Kewangan Induk Waran -->
-          <div class="row g-2 mb-3">
-            <div class="col-6 col-md-2">
-              <div class="financial-box">
-                <div class="fin-label">Peruntukan Waran</div>
-                <div class="fin-num text-dark">${formatRM(g.peruntukan)}</div>
+              <!-- Ringkasan Kewangan Induk Waran -->
+              <div class="row g-2 mb-2">
+                <div class="col-6 col-md-2">
+                  <div class="financial-box">
+                    <div class="fin-label">Peruntukan Waran</div>
+                    <div class="fin-num text-dark">${formatRM(g.peruntukan)}</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-2">
+                  <div class="financial-box">
+                    <div class="fin-label">Jumlah Belanja</div>
+                    <div class="fin-num text-primary">${formatRM(g.totalBelanja)}</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-2">
+                  <div class="financial-box">
+                    <div class="fin-label">Jumlah Tanggung</div>
+                    <div class="fin-num" style="color:#b45309;">${formatRM(g.totalTanggung)}</div>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="financial-box">
+                    <div class="fin-label">Baki [Waran - (Belanja+Tanggung)]</div>
+                    <div class="fin-num text-success">${formatRM(g.bakiSebenar)}</div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-3">
+                  <div class="financial-box">
+                    <div class="fin-label">Prestasi Perbelanjaan</div>
+                    <div class="mt-1">${buildProgressBar(g.prestasiPct)}</div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="col-6 col-md-2">
-              <div class="financial-box">
-                <div class="fin-label">Jumlah Belanja</div>
-                <div class="fin-num text-primary">${formatRM(g.totalBelanja)}</div>
-              </div>
-            </div>
-            <div class="col-6 col-md-2">
-              <div class="financial-box">
-                <div class="fin-label">Jumlah Tanggung</div>
-                <div class="fin-num" style="color:#b45309;">${formatRM(g.totalTanggung)}</div>
-              </div>
-            </div>
-            <div class="col-6 col-md-3">
-              <div class="financial-box">
-                <div class="fin-label">Baki [Waran - (Belanja+Tanggung)]</div>
-                <div class="fin-num text-success">${formatRM(g.bakiSebenar)}</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-3">
-              <div class="financial-box">
-                <div class="fin-label">Prestasi Perbelanjaan</div>
-                <div class="mt-1">${buildProgressBar(g.prestasiPct)}</div>
-              </div>
-            </div>
-          </div>
 
-          <!-- Senarai Pecahan Perolehan di Bawah Waran -->
-          <div class="mb-2">
-            <div class="small fw-bold text-secondary mb-2">
-              <i class="bi bi-diagram-3 me-1"></i> Pecahan Perolehan Di Bawah Waran Ini (${g.procurements.length} item):
+              <!-- Senarai Pecahan Perolehan di Bawah Waran -->
+              <div>
+                <div class="small fw-bold text-secondary mb-1" style="font-size: 0.75rem;">
+                  <i class="bi bi-diagram-3 me-1"></i> Pecahan Perolehan Di Bawah Waran Ini (${g.procurements.length} item):
+                </div>
+                ${procTableHtml}
+              </div>
             </div>
-            ${procTableHtml}
-          </div>
 
-          <div class="d-flex justify-content-end align-items-center small text-secondary pt-1">
-            <div class="font-monospace" style="font-size:0.75rem;"><i class="bi bi-clock me-1"></i>Kemaskini Terakhir: ${g.latestKemaskini}</div>
+            <!-- KOTAK B: RUANG KHUSUS BUTTON TINDAKAN -->
+            <div class="col-12 col-lg-3">
+              <div class="warrant-box-b">
+                <div class="d-flex flex-column gap-2">
+                  <button class="btn btn-sm btn-primary fw-semibold w-100 py-2" onclick="openAddProcurementModal(${gIdx})">
+                    <i class="bi bi-plus-circle me-1"></i> Tambah Perolehan
+                  </button>
+                  <button class="btn btn-sm btn-light border fw-semibold w-100" onclick="openHistory('${g.noWaran}', '${g.project}')">
+                    <i class="bi bi-clock-history me-1"></i> Sejarah
+                  </button>
+                  ${procActionButtonsHtml}
+                </div>
+
+                <div class="border-top pt-2 text-secondary font-monospace" style="font-size:0.7rem;">
+                  <i class="bi bi-clock me-1"></i>Kemaskini Terakhir:<br>${g.latestKemaskini}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -2869,12 +2886,11 @@
     document.getElementById('kpiDiberiCol').classList.add('d-none');
     document.getElementById('stateSummaryCard').classList.add('d-none');
 
-    document.getElementById('desktopSidebarToggleBtn').classList.add('d-none');
     document.getElementById('desktopSidebar').classList.add('d-none');
     document.getElementById('mobileBottomNav').classList.add('d-none');
     document.getElementById('sidebarReportBox').classList.add('d-none');
     document.getElementById('mobileReportNavBtn').classList.add('d-none');
-    document.body.classList.remove('has-sidebar-open', 'logged-in-mobile');
+    document.body.classList.remove('has-sidebar-locked', 'logged-in-mobile');
 
     document.getElementById('loginSection').classList.remove('d-none');
   }
