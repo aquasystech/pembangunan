@@ -1233,6 +1233,13 @@
           </div>
         </div>
 
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-secondary">Muat Naik Salinan Baucar/ Arahan Pembayaran (PDF / JPG / PNG - Maks 5MB)</label>
+          <input type="file" id="procBaucarFile" class="form-control" accept=".pdf,image/jpeg,image/png">
+          <input type="hidden" id="procExistingBaucarUrl">
+          <div id="procExistingBaucarLink" class="mt-1 small"></div>
+        </div>
+
         <div class="row g-3 mb-3">
           <div class="col-md-6">
             <label class="form-label small fw-bold text-secondary">Perbelanjaan (RM) (Isi setiap kali perolehan siap)</label>
@@ -2491,6 +2498,7 @@
               <td>
                 ${p.noBaucarBayaran ? `<div class="fw-semibold text-success font-monospace">Baucar: ${p.noBaucarBayaran}</div>` : '<div class="small text-muted">Tiada baucar</div>'}
                 ${p.tarikhKerjaSiap ? `<div class="small text-secondary">Siap: ${p.tarikhKerjaSiap}</div>` : ''}
+                ${p.baucarFileUrl ? `<a href="${p.baucarFileUrl}" target="_blank" class="btn btn-sm btn-outline-success py-0 px-2 mt-1 fw-semibold" style="font-size:0.7rem;"><i class="bi bi-file-earmark-pdf me-1"></i>Lihat Baucar</a>` : ''}
               </td>
               <td class="text-end fw-bold text-primary">${formatNum(p.belanja)}</td>
               <td class="text-end fw-bold" style="color:#b45309;">${formatNum(p.tanggung)}</td>
@@ -2650,6 +2658,9 @@
     document.getElementById('procNamaPembekal').value = '';
     document.getElementById('procTarikhSiap').value = '';
     document.getElementById('procNoBaucar').value = '';
+    document.getElementById('procBaucarFile').value = '';
+    document.getElementById('procExistingBaucarUrl').value = '';
+    document.getElementById('procExistingBaucarLink').innerHTML = '';
     document.getElementById('procBelanja').value = 0;
     document.getElementById('procTanggung').value = 0;
     document.getElementById('procCatatan').value = '';
@@ -2686,6 +2697,11 @@
     document.getElementById('procNamaPembekal').value = p.namaPembekal || '';
     document.getElementById('procTarikhSiap').value = toInputDateFormat(p.tarikhKerjaSiap);
     document.getElementById('procNoBaucar').value = p.noBaucarBayaran || '';
+    document.getElementById('procBaucarFile').value = '';
+    document.getElementById('procExistingBaucarUrl').value = p.baucarFileUrl || '';
+    document.getElementById('procExistingBaucarLink').innerHTML = p.baucarFileUrl
+      ? `<a href="${p.baucarFileUrl}" target="_blank" class="text-success fw-semibold text-decoration-none"><i class="bi bi-file-earmark-check me-1"></i>Lihat Baucar Sedia Ada</a> <span class="text-muted">(Pilih fail baharu di atas untuk ganti)</span>`
+      : '';
     document.getElementById('procBelanja').value = p.belanja;
     document.getElementById('procTanggung').value = p.tanggung;
     document.getElementById('procCatatan').value = p.catatan || '';
@@ -2729,6 +2745,28 @@
       return;
     }
 
+    const fileInput = document.getElementById('procBaucarFile');
+    let baucarFileObj = null;
+
+    if (fileInput && fileInput.files && fileInput.files.length > 0) {
+      const file = fileInput.files[0];
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Saiz fail baucar melebihi had 5MB. Sila muat naik fail yang lebih kecil.');
+        return;
+      }
+      const base64Str = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = error => reject(error);
+        reader.readAsDataURL(file);
+      });
+      baucarFileObj = {
+        fileName: file.name,
+        mimeType: file.type,
+        base64Data: base64Str
+      };
+    }
+
     const payload = {
       projectName: document.getElementById('procProjectName').value,
       loginNegeri: loginNegeri,
@@ -2745,6 +2783,8 @@
       namaPembekal: document.getElementById('procNamaPembekal').value,
       tarikhKerjaSiap: fromInputDateFormat(document.getElementById('procTarikhSiap').value),
       noBaucarBayaran: noBaucar,
+      existingBaucarUrl: document.getElementById('procExistingBaucarUrl').value,
+      baucarFile: baucarFileObj,
       perbelanjaan: document.getElementById('procBelanja').value,
       tanggung: document.getElementById('procTanggung').value,
       catatan: document.getElementById('procCatatan').value
